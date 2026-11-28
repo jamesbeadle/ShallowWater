@@ -1,6 +1,6 @@
 # Refactor audit
 
-Generated 2026-11-16 12:20 UTC.
+Generated 2026-11-28 05:38 UTC.
 
 ## Headline
 
@@ -78,7 +78,7 @@ Each element scores 100% with no offenders and falls in a straight line to 0% wh
 | fileLength.worstFileLines | 0 | 0 | held |
 | functionShape.functionsOverLimit | 0 | 0 | held |
 | functionShape.elseBlocks | 0 | 0 | held |
-| duplication.duplicatedPercentage | 0.21 | 0.19 | better |
+| duplication.duplicatedPercentage | 0.19 | 0.19 | held |
 | comments.explanatoryCommentLines | 0 | 0 | held |
 | magicValues.inlineHexColours | 0 | 0 | held |
 | inventory.orphanComponents | 0 | 0 | held |
