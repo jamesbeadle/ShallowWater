@@ -27,7 +27,7 @@ The thirteen inns the game stands along the pound, how each was found, and how s
 | The Park Inn | Kettlebrook, Tamworth road at the canal bridge | No | Brick under slate; a guess from its neighbours |
 | The Anchor | Glascote, Glascote road at the canal bridge below the locks | No, pulled down about 2014 | Brick under slate; a guess, and its side of the bridge is not certain |
 | The Three Horseshoes | Fazeley, west side of New Street, off Atherstone Street | Yes | Brick under slate; a guess, no photograph read |
-| The Dolphin | Glascote, Glascote road at the corner of New Street | Yes | Brick under slate; a guess, and which side of the corner it fronts is not certain |
+| The Dolphin | Glascote, north side of the Glascote road opposite New Street | Yes | Brick under slate; a guess. The Campaign for Real Ale's map point falls on the L-shaped block the six-inch draws on the north side of the road, east of the schools, and it is stood there fronting the road |
 | The Lamb | Kettlebrook, west side of Kettlebrook Road below Bole Bridge | No | Brick under slate; a guess. The six-inch sheet sets it some forty yards back from the road; the game fronts it on the road |
 
 Every house is built as a three-bay Georgian front for now. The frontage, eaves, walls and roof of each are one line of `docs/map/traced/inns.json`, to be corrected from photographs taken on the ground. The sign pictures are the plain heraldic subject of each name, not copies of the boards that hung in 1938, of which no record was found.

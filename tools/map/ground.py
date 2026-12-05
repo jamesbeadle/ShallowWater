@@ -24,9 +24,5 @@ def toDecimetres(metres: float) -> float:
     return round(metres, DECIMETRE_PLACES)
 
 
-def flatDecimetres(points: list[tuple[float, float]]) -> list[float]:
-    return [toDecimetres(coordinate) for point in points for coordinate in point]
-
-
 def groundPoint(longitude: float, latitude: float) -> tuple[float, float]:
     return toDecimetres(metresEast(longitude)), toDecimetres(metresNorth(latitude))

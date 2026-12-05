@@ -1,4 +1,5 @@
 using System.Linq;
+using ShallowWater.Game.Bridges;
 using ShallowWater.Game.Fields;
 using ShallowWater.Game.Pound;
 using UnityEngine;
@@ -31,6 +32,7 @@ namespace ShallowWater.Unity.Map
             foreach (var railway in MapLines.ReadIfPresent(MapLayers.Railway)) keptClear.AroundTheRailway(railway);
             foreach (var road in RoadsLayer.OnTheMap()) keptClear.AroundRoad(road);
             FarmsLayer.KeepTheHedgesOff(keptClear, pound);
+            foreach (var approach in BridgesLayer.Approaches(pound)) keptClear.AroundBridgeApproach(approach, BridgeApproaches.EmbankmentReachMetres);
             return keptClear;
         }
     }

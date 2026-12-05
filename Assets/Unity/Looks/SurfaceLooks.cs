@@ -37,6 +37,8 @@ namespace ShallowWater.Unity.Looks
             { Surface.Limewash, BrickLook.Limewashed },
             { Surface.Brickwork, BrickLook.Plain },
             { Surface.Voussoirs, BrickLook.Arches },
+            { Surface.ArchRing, ArchLook.Ring },
+            { Surface.ArchSoffit, ArchLook.Soffit },
             { Surface.Dressing, () => StoneLook.Of(StonePalette.Dressing, StoneLook.DressingMetres) },
             { Surface.Window, JoineryLook.Windows },
             { Surface.Door, JoineryLook.Doors },

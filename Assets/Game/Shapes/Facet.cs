@@ -22,8 +22,13 @@ namespace ShallowWater.Game.Shapes
         {
             var first = shape.PointCount;
             for (var corner = 0; corner < corners.Count; corner++) shape.Add(corners[corner], places[corner], fitting);
-            var isFacingTheViewer = FacingSeenFrom(corners, seenFrom) > TowardsTheViewer;
+            var isFacingTheViewer = IsSeenFrom(corners, seenFrom);
             for (var corner = 1; corner + 1 < corners.Count; corner++) AddFanTriangle(shape, first, first + corner, isFacingTheViewer);
+        }
+
+        public static bool IsSeenFrom(IReadOnlyList<WorldPoint> corners, WorldPoint seenFrom)
+        {
+            return FacingSeenFrom(corners, seenFrom) > TowardsTheViewer;
         }
 
         private static void AddFanTriangle(Shape shape, int first, int near, bool isFacingTheViewer)

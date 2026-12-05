@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using ShallowWater.Game.Ground;
 using ShallowWater.Game.Shapes;
@@ -15,6 +16,7 @@ namespace ShallowWater.Game.Roads
         private const int FewestSteps = 1;
 
         private readonly RoadClass roadClass;
+        private readonly List<Span> carriedByBridges = new List<Span>();
 
         public Road(GroundLine line, RoadClass roadClass, int index)
         {
@@ -30,6 +32,7 @@ namespace ShallowWater.Game.Roads
         public GroundLine Line => Centreline.Line;
         public double LengthMetres => Centreline.LengthMetres;
         public Span Whole => new Span(StartMetres, LengthMetres);
+        public IReadOnlyList<Span> OnTheGround => Whole.Outside(carriedByBridges);
         public Surface Surface => roadClass.Surface;
         public double WidthMetres => roadClass.WidthMetres;
         public double HalfWidthMetres => roadClass.HalfWidthMetres;
@@ -37,6 +40,16 @@ namespace ShallowWater.Game.Roads
         public bool HasVerges => roadClass.HasVerges;
         public bool HasCentreLine => roadClass.HasCentreLine;
         public bool HasTelegraphPoles => roadClass.HasTelegraphPoles;
+
+        public void LeaveToABridge(Span carried)
+        {
+            carriedByBridges.Add(carried);
+        }
+
+        public bool IsCarriedAt(double along)
+        {
+            return carriedByBridges.Any(carried => carried.IsAround(along));
+        }
 
         public GroundPoint At(double along, double across)
         {

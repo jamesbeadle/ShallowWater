@@ -52,6 +52,11 @@ namespace ShallowWater.Game.Fields
             segments.Add(clear, clear.SouthWest, clear.NorthEast);
         }
 
+        public void AroundBridgeApproach(GroundLine approach, double reachMetres)
+        {
+            Around(approach, reachMetres);
+        }
+
         public bool IsNear(GroundPoint place)
         {
             return segments.HasAnyNear(place, segment => segment.IsNear(place));
