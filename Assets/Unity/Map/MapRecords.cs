@@ -23,6 +23,7 @@ namespace ShallowWater.Unity.Map
     public sealed class LineRecord
     {
         public string kind;
+        public float width;
         public float[] points;
 
         public GroundLine ToLine()
