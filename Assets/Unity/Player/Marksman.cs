@@ -80,7 +80,7 @@ namespace ShallowWater.Unity.Player
         private void Lower()
         {
             Rifle.Shoulder(isShouldered: false);
-            shouldered.Lower();
+            shouldered.Lower(shore.IsAshore);
             var hand = moorer.Hand;
             hand.TakeUp();
         }

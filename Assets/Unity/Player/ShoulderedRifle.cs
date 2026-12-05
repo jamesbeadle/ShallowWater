@@ -37,9 +37,10 @@ namespace ShallowWater.Unity.Player
             view.Follow(carried.Eye, CameraFraming.Sighting(rifle.Sight));
         }
 
-        public void Lower()
+        public void Lower(bool isAshore)
         {
             carried.Carry();
+            if (!isAshore) return;
             walking.enabled = true;
             view.Follow(figure.Root, CameraFraming.Ashore);
         }
