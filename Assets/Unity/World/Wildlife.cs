@@ -21,7 +21,7 @@ namespace ShallowWater.Unity.World
         {
             var wildlife = new GameObject(HolderName).AddComponent<Wildlife>();
             wildlife.flocks = flocks;
-            foreach (var quarry in flocks.SelectMany(flock => flock.All)) wildlife.Embody(quarry);
+            foreach (var quarry in flocks.SelectMany(flock => flock.Alive)) wildlife.Embody(quarry);
             return wildlife;
         }
 

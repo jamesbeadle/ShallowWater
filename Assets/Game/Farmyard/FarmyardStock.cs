@@ -10,6 +10,7 @@ namespace ShallowWater.Game.Farmyard
         private const int Crows = 2;
         private const int Magpies = 1;
         private const int Rats = 4;
+        public const int QuarryCount = Rooks + Crows + Magpies + Rats;
         private const double OnTheFloor = 0;
 
         public static Flock Stocked(FarmyardShapes farm)

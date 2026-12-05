@@ -1,7 +1,9 @@
 using System;
+using ShallowWater.Game.Missions;
 using ShallowWater.Game.Pound;
 using ShallowWater.Game.Saving;
 using ShallowWater.Unity.Helm;
+using ShallowWater.Unity.Player;
 using ShallowWater.Unity.Sky;
 using UnityEngine;
 using CanalPound = ShallowWater.Game.Pound.Pound;
@@ -17,6 +19,7 @@ namespace ShallowWater.Unity.Saving
         private BoatController boat;
         private DayAndNight day;
         private CanalPound pound;
+        private FarmJob farmJob;
         private float playedSinceAutosave;
 
         public event Action Saved;
@@ -26,6 +29,8 @@ namespace ShallowWater.Unity.Saving
             pound = water;
             day = dayAndNight;
             boat = GetComponent<BoatController>();
+            var farm = GetComponent<FarmHud>();
+            farmJob = farm.Job;
             Application.quitting += SaveOnTheWayOut;
             Application.focusChanged += SaveOnLosingFocus;
         }
@@ -67,7 +72,7 @@ namespace ShallowWater.Unity.Saving
         {
             var motion = boat.Motion;
             var place = Whereabouts.Of(pound, motion.Position);
-            return new SavedGame(motion.Position, motion.Bearing, day.Now, place.Words, DateTime.UtcNow, isAutosave);
+            return new SavedGame(motion.Position, motion.Bearing, day.Now, place.Words, DateTime.UtcNow, isAutosave, farmJob.Progress);
         }
     }
 }

@@ -53,7 +53,7 @@ namespace ShallowWater.Unity.World
         {
             var countryside = FieldsLayer.Lay(pound);
             var periodMap = GroundLayer.Lay(countryside.Fields);
-            LandLinesLayer.Lay(MapLayers.River);
+            RiversLayer.Lay();
             LandLinesLayer.Lay(MapLayers.Railway);
             var roads = RoadsLayer.Lay(pound);
             VillagesLayer.Turf();

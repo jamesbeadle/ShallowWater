@@ -19,7 +19,9 @@ namespace ShallowWater.Unity.Woods
             var floor = new Shape();
             foreach (var wood in woods) floor.Append(WoodFloor.Under(wood));
             Solidity.Harden(ShapeMeshes.Build(FloorName, floor, Finishes.For(Surface.WoodlandFloor)));
-            var trees = woods.SelectMany(WoodPlanting.Within).Concat(standards).ToList();
+            var channels = RiversLayer.Channels();
+            var onDryGround = woods.SelectMany(WoodPlanting.Within).Where(tree => !channels.IsCovering(tree.Position));
+            var trees = onDryGround.Concat(standards).ToList();
             var renderer = new GameObject(WoodsName).AddComponent<WoodsRenderer>();
             renderer.Plant(trees);
             return trees;

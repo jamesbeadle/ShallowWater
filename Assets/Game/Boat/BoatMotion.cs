@@ -28,7 +28,7 @@ namespace ShallowWater.Game.Boat
         public double SpeedMetresPerSecond => Velocity.Dot(Heading);
         public BoatWay Way => new BoatWay(SpeedMetresPerSecond, Velocity.Dot(Starboard), SwingRadiansPerSecond);
         public double Rudder => tiller.Rudder;
-        public double EngineTurns => engine.Turns;
+        public EngineState EngineState => engine.State;
         public double ThrustShare => Thrust / Propeller.FullThrustNewtons;
 
         public void Advance(double seconds, ThrottleNotch notch, double wantedRudder, BoatForces outside)

@@ -18,6 +18,7 @@ namespace ShallowWater.Game.Wildlife
         public IReadOnlyList<Quarry> All => all;
         public IEnumerable<Quarry> Alive => all.Where(quarry => quarry.IsAlive);
         public int Count => all.Count;
+        public IReadOnlyList<int> ShotPlaces => all.Where(quarry => !quarry.IsAlive).Select(quarry => all.IndexOf(quarry)).ToList();
 
         public static Flock Stocked(IEnumerable<Stocking> stockings, int seed)
         {
@@ -29,6 +30,11 @@ namespace ShallowWater.Game.Wildlife
         public bool Has(Quarry quarry)
         {
             return all.Contains(quarry);
+        }
+
+        public void Kill(IEnumerable<int> shotPlaces)
+        {
+            foreach (var place in shotPlaces) all[place].Kill();
         }
 
         public void Live(double seconds)

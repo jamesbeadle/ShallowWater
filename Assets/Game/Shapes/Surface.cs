@@ -10,6 +10,8 @@ namespace ShallowWater.Game.Shapes
         Grass,
         Bank,
         River,
+        Brook,
+        RiverShoal,
         Railway,
         MainRoad,
         Road,

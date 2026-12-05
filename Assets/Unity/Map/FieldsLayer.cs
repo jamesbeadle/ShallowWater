@@ -13,7 +13,8 @@ namespace ShallowWater.Unity.Map
         public static Countryside Lay(Pound pound)
         {
             var unfarmed = MapAreas.ReadIfPresent(MapLayers.Woods).Concat(MapAreas.ReadIfPresent(MapLayers.Villages));
-            var farmland = new Farmland(pound.Line, MapLines.ReadIfPresent(MapLayers.River), KeptClearOf(pound), unfarmed);
+            var rivers = RiversLayer.OnTheMap().Where(water => water.IsARiver).Select(water => water.Line);
+            var farmland = new Farmland(pound.Line, rivers, KeptClearOf(pound), unfarmed);
             var shapes = CountrysideShapes.Of(FieldPlan.Of(farmland), farmland);
             var fields = Gatherings.Of(FieldsName, Solidity.Hardened(ShapeMeshes.BuildEach(FieldsName, shapes.Fields)));
             var hedgerows = shapes.HedgerowTiles.SelectMany(tile => ShapeMeshes.BuildEach(HedgerowsName, tile));
@@ -26,7 +27,7 @@ namespace ShallowWater.Unity.Map
             var keptClear = new KeptClear();
             keptClear.AroundThePound(pound.Line);
             foreach (var canal in MapLines.ReadIfPresent(MapLayers.Canal)) keptClear.AroundCanal(canal);
-            foreach (var river in MapLines.ReadIfPresent(MapLayers.River)) keptClear.AroundTheRiver(river);
+            foreach (var river in RiversLayer.OnTheMap()) keptClear.AroundTheRiver(river);
             foreach (var railway in MapLines.ReadIfPresent(MapLayers.Railway)) keptClear.AroundTheRailway(railway);
             foreach (var road in RoadsLayer.OnTheMap()) keptClear.AroundRoad(road);
             return keptClear;
