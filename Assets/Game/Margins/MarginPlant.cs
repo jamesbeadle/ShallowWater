@@ -4,6 +4,7 @@ namespace ShallowWater.Game.Margins
     {
         Reed,
         Reedmace,
-        Sedge
+        Sedge,
+        Rush
     }
 }
