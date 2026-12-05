@@ -24,7 +24,7 @@ namespace ShallowWater.Game.Shapes
             return shape;
         }
 
-        private static GroundPoint MiterAt(GroundLine line, GroundPoint[] tangents, int index)
+        public static GroundPoint MiterAt(GroundLine line, GroundPoint[] tangents, int index)
         {
             var across = tangents[index].RightAngleClockwise;
             var segment = index < line.SegmentCount ? index : index - 1;
