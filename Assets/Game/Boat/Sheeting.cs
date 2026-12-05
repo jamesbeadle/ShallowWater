@@ -14,11 +14,9 @@ namespace ShallowWater.Game.Boat
         private const double Whole = 1;
         private const double None = 0;
 
-        public static double SpanMetres => (SparrowForm.HoldFrontAlong - SparrowForm.CabinFrontAlong) / SparrowForm.ClothSpans;
-
-        public static IReadOnlyList<WorldPoint> Sagging(double along)
+        public static IReadOnlyList<WorldPoint> Sagging(double along, BoatForm form)
         {
-            var sag = SagAt(along);
+            var sag = SagAt(along, form);
             var gunwale = Hull.GunwaleAt(along);
             var halfBeam = Hull.HalfBeamAt(along);
             var sideTop = gunwale + SparrowForm.SideClothMetres;
@@ -35,7 +33,7 @@ namespace ShallowWater.Game.Boat
             var across = Math.Abs(acrossMetres);
             var isOnThePlank = across <= SparrowForm.TopPlankHalfWidthMetres;
             if (isOnThePlank) return PlankTopMetres;
-            var profile = Sagging(along);
+            var profile = Sagging(along, BoatForm.OfSparrow);
             var slope = profile[StarboardSlope];
             var isAboveTheSlope = across <= slope.East;
             return isAboveTheSlope ? HeightBetween(profile[Ridge], slope, across) : HeightBetween(slope, profile[StarboardEdge], across);
@@ -56,9 +54,9 @@ namespace ShallowWater.Game.Boat
             return (outward * -sag).From(middle);
         }
 
-        private static double SagAt(double along)
+        private static double SagAt(double along, BoatForm form)
         {
-            var intoTheSpan = (along - SparrowForm.CabinFrontAlong) / SpanMetres;
+            var intoTheSpan = (along - form.CabinFrontAlong) / form.ClothSpanMetres;
             var between = Math.Sin(Math.PI * (intoTheSpan - Math.Floor(intoTheSpan)));
             return SparrowForm.ClothSagMetres * between * between;
         }
