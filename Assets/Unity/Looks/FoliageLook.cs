@@ -14,6 +14,12 @@ namespace ShallowWater.Unity.Looks
         private const float BirchLeaf = 2;
         private const float Needles = 3;
         private const float HazelLeaf = 4;
+        private const float AlderLeaf = 5;
+        private const float WillowLeaf = 6;
+        private const float AlderLeafMetres = 0.2f;
+        private const float WillowLeafMetres = 0.2f;
+        private const float AlderAutumn = 0.15f;
+        private const float WillowAutumn = 0.5f;
         private const float OakLeafMetres = 0.22f;
         private const float AshLeafletMetres = 0.2f;
         private const float BirchLeafMetres = 0.14f;
@@ -48,6 +54,16 @@ namespace ShallowWater.Unity.Looks
         public static Material Hazel()
         {
             return Made(WoodsPalette.HazelLeaves, HazelLeaf, HazelLeafMetres, HazelAutumn);
+        }
+
+        public static Material Alder()
+        {
+            return Made(WoodsPalette.AlderLeaves, AlderLeaf, AlderLeafMetres, AlderAutumn);
+        }
+
+        public static Material Willow()
+        {
+            return Made(WoodsPalette.WillowLeaves, WillowLeaf, WillowLeafMetres, WillowAutumn);
         }
 
         private static Material Made(Tones tones, float leafShape, float leafMetres, float autumn)

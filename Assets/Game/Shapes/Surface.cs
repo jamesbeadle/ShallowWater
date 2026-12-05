@@ -96,6 +96,13 @@ namespace ShallowWater.Game.Shapes
         Fur,
         GunStock,
         GunMetal,
-        SignBoard
+        SignBoard,
+        Reeds,
+        Reedmace,
+        Sedge,
+        AlderBark,
+        AlderLeaves,
+        WillowBark,
+        WillowLeaves
     }
 }

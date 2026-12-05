@@ -17,7 +17,10 @@ namespace ShallowWater.Game.Woods
             new TreeForm(BirchHabits.Mature, 3101), new TreeForm(BirchHabits.Mature, 3103),
             new TreeForm(BirchHabits.Young, 3102), new TreeForm(BirchHabits.Young, 3104),
             new TreeForm(PineHabits.Plantation, 4101), new TreeForm(PineHabits.Plantation, 4102), new TreeForm(PineHabits.Plantation, 4103),
-            new TreeForm(HazelHabits.Coppice, 5101), new TreeForm(HazelHabits.Coppice, 5102), new TreeForm(HazelHabits.Coppice, 5103)
+            new TreeForm(HazelHabits.Coppice, 5101), new TreeForm(HazelHabits.Coppice, 5102), new TreeForm(HazelHabits.Coppice, 5103),
+            new TreeForm(AlderHabits.Waterside, 6101), new TreeForm(AlderHabits.Waterside, 6104), new TreeForm(AlderHabits.Stool, 6103),
+            new TreeForm(WillowHabits.Crack, 7103), new TreeForm(WillowHabits.Crack, 7106),
+            new TreeForm(WillowHabits.Pollard, 7102), new TreeForm(WillowHabits.Pollard, 7105)
         };
 
         public static int OneOf(Habit habit, Random random)
@@ -28,8 +31,8 @@ namespace ShallowWater.Game.Woods
 
         public static int StandInFor(int form)
         {
-            var species = All[form].Species;
-            return Enumerable.Range(0, All.Count).First(candidate => All[candidate].Species == species);
+            var shown = All[form];
+            return Enumerable.Range(0, All.Count).First(candidate => All[candidate].IsSeenFarOffAs(shown));
         }
     }
 }

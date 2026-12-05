@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using ShallowWater.Game.Ground;
 using ShallowWater.Game.Woods;
 using UnityEngine;
 
@@ -65,7 +64,7 @@ namespace ShallowWater.Unity.Woods
 
         private static Matrix4x4 PlacementOf(Tree tree)
         {
-            var foot = new Vector3((float)tree.East, (float)Heights.GroundMetres, (float)tree.North);
+            var foot = new Vector3((float)tree.East, (float)tree.FootMetres, (float)tree.North);
             var turn = Quaternion.Euler(0, (float)tree.TurnRadians * Mathf.Rad2Deg, 0);
             return Matrix4x4.TRS(foot, turn, Vector3.one * (float)tree.Scale);
         }
