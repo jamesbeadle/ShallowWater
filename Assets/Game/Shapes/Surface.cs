@@ -96,6 +96,8 @@ namespace ShallowWater.Game.Shapes
         Fur,
         GunStock,
         GunMetal,
-        SignBoard
+        SignBoard,
+        ArchRing,
+        ArchSoffit
     }
 }

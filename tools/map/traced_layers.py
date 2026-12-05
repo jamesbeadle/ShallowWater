@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from .crossings import BRIDGES, bridgeRecords
 from .curves import smoothThrough
 from .ground import toDecimetres
 from .inns import INNS, Inn, standingInns
@@ -20,6 +21,7 @@ LINES = "lines"
 AREAS = "areas"
 VILLAGES = "villages"
 ROADS = "roads"
+POUND = "pound"
 SPACING_METRES = 10
 POINTS_PER_OBSTACLE = 12
 SHARED_POINT = 1
@@ -52,6 +54,10 @@ def streetsIn(tracings: dict[str, dict]) -> tuple[list, list]:
     return villages, roads
 
 
+def poundIn(tracings: dict[str, dict]) -> list[tuple[float, float]]:
+    return curveOf(tracings[POUND][LINES][0])
+
+
 def innRecord(inn: Inn) -> dict:
     record = areaRecord(flatDecimetres(inn.corners), [])
     record["name"] = inn.name
@@ -63,6 +69,8 @@ def tracedLayer(tracing: dict, tracings: dict[str, dict], inns: list[Inn], obsta
         return LINES, [lineRecord(feature["kind"], flatDecimetres(curveOf(feature))) for feature in tracing[LINES]]
     if INNS in tracing:
         return AREAS, [innRecord(inn) for inn in inns]
+    if BRIDGES in tracing:
+        return BRIDGES, bridgeRecords(tracing, poundIn(tracings), streetsIn(tracings)[1])
     if BLOCKS in tracing:
         rows = standingRows(tracing, streetsIn(tracings), [inn.corners for inn in inns], obstacles)
         return AREAS, [areaRecord(flatDecimetres(row), []) for row in rows]

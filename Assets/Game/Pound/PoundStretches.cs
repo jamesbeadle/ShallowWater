@@ -10,11 +10,11 @@ namespace ShallowWater.Game.Pound
 
         private static readonly Reach Hopwas = Reach.From(Landmark.HopwasBridge, -200, 750);
         private static readonly Reach FazeleyToTamworth = Reach.Between(Landmark.FazeleyJunction, -350, Landmark.GlascoteLocks, 0);
-        private static readonly Reach SouthOfHuddlesfordJunction = Reach.From(Landmark.HuddlesfordJunction, 60, 100);
-        private static readonly Reach ByWhittington = Reach.From(Landmark.HuddlesfordJunction, 1140, 80);
+        private static readonly Reach SouthOfHuddlesfordJunction = Reach.From(Landmark.HuddlesfordJunction, 55, 100);
+        private static readonly Reach ByWhittington = Reach.From(Landmark.HuddlesfordJunction, 1120, 80);
         private static readonly Reach UnderHopwasHaysWood = Reach.From(Landmark.HopwasBridge, -950, 100);
-        private static readonly Reach NorthOfHopwasBridge = Reach.From(Landmark.HopwasBridge, -150, 120);
-        private static readonly Reach SouthOfHopwasBridge = Reach.From(Landmark.HopwasBridge, 30, 100);
+        private static readonly Reach NorthOfHopwasBridge = Reach.From(Landmark.HopwasBridge, -120, 90);
+        private static readonly Reach SouthOfHopwasBridge = Reach.From(Landmark.HopwasBridge, 26, 55);
         private static readonly Reach NorthOfFazeleyJunction = Reach.From(Landmark.FazeleyJunction, -230, 180);
         private static readonly Reach BelowGlascoteLocks = Reach.From(Landmark.GlascoteLocks, -140, 100);
 
@@ -34,12 +34,14 @@ namespace ShallowWater.Game.Pound
             var villages = SpansOf(Villages, pound);
             var moorings = SpansOf(Moorings, pound);
             var armMouths = SpansOf(ArmMouths, pound);
-            var cuts = CutsAt(pound, villages.Concat(moorings).Concat(armMouths));
+            var bridgeHoles = pound.Necks.Select(neck => neck.Reach).ToList();
+            var cuts = CutsAt(pound, villages.Concat(moorings).Concat(armMouths).Concat(bridgeHoles));
             var stretches = new List<Stretch>();
             for (var index = 1; index < cuts.Count; index++)
             {
                 var span = new Span(cuts[index - 1], cuts[index]);
-                stretches.Add(new Stretch(span, IsWithin(villages, span), IsWithin(moorings, span), IsWithin(armMouths, span)));
+                var stretch = new Stretch(span, IsWithin(villages, span), IsWithin(moorings, span), IsWithin(armMouths, span));
+                stretches.Add(IsWithin(bridgeHoles, span) ? stretch.ThroughABridgeHole() : stretch);
             }
             return stretches;
         }

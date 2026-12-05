@@ -19,6 +19,7 @@ namespace ShallowWater.Game.Roads
 
         public Roadside RoadsideAt(Road road, double along, double side)
         {
+            if (road.IsCarriedAt(along)) return Roadside.Cleared;
             var centre = road.At(along, OnTheCentreline);
             var isInAVillage = villages.Any(village => village.IsAround(centre));
             var roadside = isInAVillage ? Roadside.Street : Roadside.Hedgerow;

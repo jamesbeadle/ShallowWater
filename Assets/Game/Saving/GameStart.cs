@@ -8,6 +8,7 @@ namespace ShallowWater.Game.Saving
     public sealed class GameStart
     {
         private const double MooredOffTheBankMetres = 0.3;
+        private const double BelowHopwasBridgeMetres = 60;
 
         private readonly SavedGame saved;
 
@@ -33,10 +34,10 @@ namespace ShallowWater.Game.Saving
 
         private static BoatMotion MooredAtHopwas(CanalPound pound)
         {
-            var bridge = pound.AlongOf(Landmark.HopwasBridge);
-            var againstTheTowpath = PoundLimits.TowpathSide * (pound.HalfWidth - BoatSize.BeamMetres / 2 - MooredOffTheBankMetres);
-            var mooring = pound.GroundPointAt(new WaterPosition(bridge, againstTheTowpath));
-            return new BoatMotion(mooring, pound.BearingAt(bridge));
+            var berth = pound.AlongOf(Landmark.HopwasBridge) + BelowHopwasBridgeMetres;
+            var againstTheTowpath = PoundLimits.TowpathSide * (pound.HalfWidthAt(berth) - BoatSize.BeamMetres / 2 - MooredOffTheBankMetres);
+            var mooring = pound.GroundPointAt(new WaterPosition(berth, againstTheTowpath));
+            return new BoatMotion(mooring, pound.BearingAt(berth));
         }
     }
 }
