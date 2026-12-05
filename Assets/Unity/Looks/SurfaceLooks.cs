@@ -67,16 +67,6 @@ namespace ShallowWater.Unity.Looks
             { Surface.Rope, RopeLook.Cotton },
             { Surface.TarredRope, RopeLook.TarredHemp },
             { Surface.HorseTail, RopeLook.HorseHair },
-            { Surface.OakBark, BarkLook.Oak },
-            { Surface.AshBark, BarkLook.Ash },
-            { Surface.BirchBark, BarkLook.Birch },
-            { Surface.PineBark, BarkLook.Pine },
-            { Surface.OakLeaves, FoliageLook.Oak },
-            { Surface.AshLeaves, FoliageLook.Ash },
-            { Surface.BirchLeaves, FoliageLook.Birch },
-            { Surface.PineNeedles, FoliageLook.Pine },
-            { Surface.HazelBark, BarkLook.Hazel },
-            { Surface.HazelLeaves, FoliageLook.Hazel },
             { Surface.Coat, PeopleLooks.Coat },
             { Surface.Trousers, PeopleLooks.Trousers },
             { Surface.Shirt, PeopleLooks.Shirt },
@@ -95,7 +85,7 @@ namespace ShallowWater.Unity.Looks
         {
             var isKnown = BySurface.TryGetValue(surface, out var look);
             if (isKnown) return look();
-            return FarmLooks.Made(surface);
+            return TreeLooks.Made(surface);
         }
     }
 }
