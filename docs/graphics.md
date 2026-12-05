@@ -87,6 +87,29 @@ In the Unity layer, `SparrowModel` launches her with `Riding` (a gentle roll and
 
 Her wake follows where she has been, not where she is pointing. `WakeTrail` keeps the stern's last 24 places, one every 0.6 seconds, with her speed and the engine's work at each, and hands them to the water. `Kelvin.cginc` finds the nearest point of that trail for every patch of water and draws the Kelvin pattern from it: the transverse waves astern, and the diverging arms spreading at 19.5 degrees from the bow, their wavelength set by her speed and their height by its square, dying away over seven seconds. `Wake.cginc` adds the cushion of water heaped at the bow, the prop wash (streaky foam for a few seconds and churned silt for half a minute, as heavy as the engine was working) and foam on the crests when she goes faster than a walk; the water shader breaks the swell into foam where it reaches the banks. Turn her and the wake bends; stop her and it spreads out and settles.
 
+## The boats the strike has trapped
+
+Twelve boats lie on the pound's moorings, tied up since the planks went in: two below Huddlesford Junction, one by Whittington, one above Hopwas bridge and two below it, four above Fazeley Junction and two waiting below Glascote locks. The mooring under Hopwas Hays Wood is left empty, because that one is Granger's. Until each boat has a form of its own they all take *Sparrow*'s, so every one is a motor.
+
+The game's side is plain C# in `Assets/Game/Trapped`:
+
+- `TrappedBerths` is the list: each berth a distance south of a landmark, which way she heads, whose she is (`BoatOwner`: the company's, or a Number One's) and whether her range is lit. Moving, adding or taking away a boat is one line there.
+- `BerthSlot` moves each berth to the nearest place where she lies midway between two bollards, so her bow line leads to the bollard ahead of her stem and her stern line to the one astern of her counter, and no two boats share a bollard.
+- `Lying` lays her along the bank's own line there, not the centreline's, and brings her side to 0.3 metres off the edge, so she sits right on a bend.
+- `MooringUp` makes her lines off with a little slack, between 0.12 and 0.32 metres, a different amount for each boat; `TrappedFleet` is the fleet, and knows which bollards it has left free for the player.
+- `LineSurge` is what a passing boat does to her: a pull that draws her back towards the boat coming and then on after it, rising with the square of its speed and falling with the water between the two hulls. `SurgeOnTheLines` is how she answers: she swings on her lines over about five seconds, and when she reaches the end of her slack she comes up on the line with a jerk. Passed out of gear she barely stirs, at dead slow she ranges a couple of inches, and at full ahead down the middle of the cut every boat on the mooring snatches at her lines.
+- `HullContact` keeps *Sparrow* off them. It runs after `Banks.Keep`, pushes her out through the moored hull's water side or its nearer end, never through the bank, tests her corners against their hulls and their corners against hers, and a running hit sets the moored boat ranging.
+
+In the Unity layer, `Assets/Unity/Trapped`:
+
+- `TrappedBoats.Moor` is called once from `PoundBootstrap`. `TrappedBoatYard` builds each boat under one object, *Boats trapped by the strike*, each named for where she lies.
+- `TrappedBoatParts` makes the meshes once, and every boat shares them and the finishes *Sparrow* has, so twelve boats cost one boat's memory and the looks that allow it are drawn together.
+- The cabin sides are a surface of their own, `PlainCabin`: the same panels, coach lines, engine room doors and porthole, with no name and no roses, so none of them reads SPARROW. Whether they carry fleet lettering or names is still to be decided.
+- `Liveries` gives each her paint through a property block on her own cabin sides, back doors, deck board and cans: the company's boats in *Sparrow*'s red and green, the Number Ones in red and blue or green and grained oak, and all of them cleaner than she is.
+- A boat with her range lit has a `Plume` at her chimney, with `SmokeLook.StoveOfAMooredBoat`: the smoke look leaves a moving boat's smoke behind her, and `_Carried` turns that off for a boat that is not the one moving.
+- `TrappedLines` draws her bow and stern lines with the same rope and the same drape as *Sparrow*'s, over her own deck and the coping, and `Ranging` moves her as `Riding` moves *Sparrow*: a slow roll and heave out of step with her neighbours, the surge along her lines, a rock as she surges, and her lines laid again whenever she has moved.
+- Each has a box round her hull, so the camera and the rifle's sight line stop at her as they do at a wall.
+
 ## The woods
 
 The woods are the ones on the map, planted the way Hopwas Hays and the smaller woods of the pound were in 1938. `WoodPlanting` sets out each wood in `Assets/Game/Woods`:
