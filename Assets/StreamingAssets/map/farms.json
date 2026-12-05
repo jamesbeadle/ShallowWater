@@ -1,0 +1,14 @@
+{"farms":[
+{"name":"Hill Farm","outline":[-3323.8,5064.2,-3383.8,5064.2,-3383.8,5116.2,-3323.8,5116.2],"yard":"UPlan","barn":"Brick","house":"BrickGabled","hasDutchBarn":true},
+{"name":"Hurst Farm","outline":[-1691.8,5232.2,-1751.8,5232.2,-1751.8,5284.2,-1691.8,5284.2],"yard":"Courtyard","barn":"Brick","house":"BrickHipped","hasDutchBarn":true},
+{"name":"Fisherwick Park Farm","outline":[357.6,3372.8,297.6,3372.8,297.6,3424.8,357.6,3424.8],"yard":"Courtyard","barn":"Brick","house":"BrickHipped","hasDutchBarn":true},
+{"name":"Hademore Farm","outline":[-642.4,3071.9,-701.2,3083.8,-690.8,3134.7,-632.0,3122.8],"yard":"LPlan","barn":"TimberFramed","house":"BrickGabled","hasDutchBarn":false},
+{"name":"Brook Leasow","outline":[-1187.4,2839.8,-1247.4,2839.8,-1247.4,2891.8,-1187.4,2891.8],"yard":"LPlan","barn":"Brick","house":"BrickGabled","hasDutchBarn":false},
+{"name":"Tamhorn Park Farm","outline":[250.8,2039.3,224.5,2093.3,271.2,2116.1,297.5,2062.1],"yard":"Courtyard","barn":"Brick","house":"FiveBayWithAttic","hasDutchBarn":true},
+{"name":"Hopwas Farm","outline":[-536.6,-513.7,-525.3,-572.7,-576.4,-582.5,-587.7,-523.5],"yard":"UPlan","barn":"TimberFramed","house":"BrickGabled","hasDutchBarn":true},
+{"name":"The Bodnets","outline":[-213.4,-1574.4,-273.4,-1574.4,-273.4,-1522.4,-213.4,-1522.4],"yard":"LPlan","barn":"Brick","house":"BrickGabled","hasDutchBarn":false},
+{"name":"Bonehill Farm","outline":[1154.7,-2012.3,1096.8,-2027.9,1083.3,-1977.7,1141.2,-1962.1],"yard":"UPlan","barn":"Brick","house":"LimewashedHipped","hasDutchBarn":false},
+{"name":"Mile Oak Farm","outline":[517.1,-2276.2,457.1,-2276.2,457.1,-2224.2,517.1,-2224.2],"yard":"Courtyard","barn":"Brick","house":"BrickHipped","hasDutchBarn":true},
+{"name":"Bangley Farm","outline":[-630.1,-2237.1,-572.6,-2254.1,-587.3,-2303.9,-644.8,-2286.9],"yard":"Courtyard","barn":"Brick","house":"BrickGabled","hasDutchBarn":true},
+{"name":"Kettlebrook Farm","outline":[4184.0,-2661.9,4124.0,-2661.9,4124.0,-2609.9,4184.0,-2609.9],"yard":"Courtyard","barn":"Brick","house":"BrickGabled","hasDutchBarn":true}
+]}

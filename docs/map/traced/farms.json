@@ -1,0 +1,14 @@
+{"farms": [
+{"name": "Hill Farm", "place": "between Streethay and Huddlesford, west of the Coventry Canal", "pixel": [345, 282], "yard": "UPlan", "barn": "Brick", "house": "BrickGabled", "hasDutchBarn": true},
+{"name": "Hurst Farm", "place": "on the Whittington Hurst road, north of the water", "pixel": [908, 224], "yard": "Courtyard", "barn": "Brick", "house": "BrickHipped", "hasDutchBarn": true},
+{"name": "Fisherwick Park Farm", "place": "on the Fisherwick road east of Hademore, in the old park", "pixel": [1615, 866], "yard": "Courtyard", "barn": "Brick", "house": "BrickHipped", "hasDutchBarn": true},
+{"name": "Hademore Farm", "place": "Hademore, north of the road and west of the level crossing", "pixel": [1272, 968], "yard": "LPlan", "barn": "TimberFramed", "house": "BrickGabled", "hasDutchBarn": false},
+{"name": "Brook Leasow", "place": "at the lane end south of the canal, west of Hademore", "pixel": [1082, 1050], "yard": "LPlan", "barn": "Brick", "house": "BrickGabled", "hasDutchBarn": false},
+{"name": "Tamhorn Park Farm", "place": "Tamhorn, on the east bank between the canal and the railway", "pixel": [1592, 1322], "yard": "Courtyard", "barn": "Brick", "house": "FiveBayWithAttic", "hasDutchBarn": true},
+{"name": "Hopwas Farm", "place": "Hopwas, west of the lane to Packington, above the village", "pixel": [1310, 2228], "yard": "UPlan", "barn": "TimberFramed", "house": "BrickGabled", "hasDutchBarn": true},
+{"name": "The Bodnets", "place": "on the rising ground west of the Hopwas to Dunstall road, above Kendall's Wood", "pixel": [1418, 2573], "yard": "LPlan", "barn": "Brick", "house": "BrickGabled", "hasDutchBarn": false},
+{"name": "Bonehill Farm", "place": "the sheet's Bonehill Cottage, between the canal and the Bonehill road", "pixel": [1888, 2727], "yard": "UPlan", "barn": "Brick", "house": "LimewashedHipped", "hasDutchBarn": false},
+{"name": "Mile Oak Farm", "place": "up its lane north of Watling Street, at the mile oak", "pixel": [1670, 2815], "yard": "Courtyard", "barn": "Brick", "house": "BrickHipped", "hasDutchBarn": true},
+{"name": "Bangley Farm", "place": "on the south side of Watling Street, west of Bangley House", "pixel": [1292, 2822], "yard": "Courtyard", "barn": "Brick", "house": "BrickGabled", "hasDutchBarn": true},
+{"name": "Kettlebrook Farm", "place": "south of Kettlebrook, east of the Coventry Canal", "pixel": [2935, 2948], "yard": "Courtyard", "barn": "Brick", "house": "BrickGabled", "hasDutchBarn": true}
+]}
