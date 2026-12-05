@@ -11,7 +11,7 @@ namespace ShallowWater.Game.Rivers
         private const double CutByTheStreamBend = 0.4;
         private const double NoTwoBanksAlikeMetres = 7919;
         private const double TreesStandBackShare = 0.5;
-        private const double TreesOfAGrazedMeadowShare = 0.2;
+        private const double UngrazedStretchesReadFromMetres = 4001;
 
         private readonly Watercourse water;
         private readonly IReadOnlyList<Station> stations;
@@ -47,7 +47,8 @@ namespace ShallowWater.Game.Rivers
         public MarginGrowth GrowthAt(double along)
         {
             var grown = MarginGrowth.At(growthFrom + along);
-            return grown.WithFewerTrees(TreesOfAGrazedMeadowShare);
+            var ungrazed = MarginGrowth.At(growthFrom + along + UngrazedStretchesReadFromMetres);
+            return grown.WithFewerTrees(ungrazed.Trees);
         }
 
         public WorldPoint PointAt(double along, double fromTheWaterMetres)

@@ -69,7 +69,7 @@ The Tame, the Anker, the brooks and the mill streams are shaped in plain C# in `
 - **Culverts.** Where a brook passes under the canal, a road or the railway, `Culverts` cuts its reach in two and `Headwall` closes each cut end with a brick wall: a segmental arch at the water, a ring of voussoirs, a dark bore behind and a low parapet with a coping. No channel and no opening in the ground lies under the covering. Rivers and mill streams are left whole for the bridges.
 - **Footbridges.** `Footbridges` puts a plank bridge wherever a footpath line from the field plan crosses a brook: three planks on two bearers, level with the turf, a handrail and knee rail upstream, and a trestle in the middle when the deck is over five metres.
 - **Walking.** A brook now stops Askew (`BrookBarriers`), except at a footbridge and under a culvert's covering.
-- **Reeds and trees.** A `RiverBank` is a waterside like the canal's offside, so the same reed, reedmace, sedge, alder and willow grow along it. Reeds keep off the bank the stream cuts and off a confluence; a brook carries sedge alone; trees stand behind the bank top and are a fifth as thick as beside the cut, as on a grazed meadow.
+- **Reeds and trees.** A `RiverBank` is a waterside like the canal's offside, so the same reed, reedmace, sedge, alder and willow grow along it. Reeds keep off the bank the stream cuts and off a confluence; a brook carries sedge alone; trees stand behind the bank top, and a tree line grows only on the stretches the cattle are kept off, so the grazed meadow bank is mostly bare.
 
 Everything here that lies below the meadow, the reeds included, is drawn with `RiverFinishes`.
 
