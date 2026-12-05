@@ -61,6 +61,8 @@ namespace ShallowWater.Unity.Picture
 
         public void Scrap()
         {
+            var isAlreadyGone = camera == null;
+            if (isAlreadyGone) return;
             Object.Destroy(camera.gameObject);
         }
 
