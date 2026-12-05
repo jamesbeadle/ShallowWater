@@ -27,9 +27,14 @@ namespace ShallowWater.Tests
         public static readonly double HalfWidth = Pound.HalfWidth;
         public static readonly IReadOnlyList<Stretch> Stretches = PoundStretches.Of(Pound);
 
-        public static Offside OffsideWith(params GroundLine[] crossers)
+        public static Bank OffsideWith(params GroundLine[] crossers)
         {
-            return new Offside(Pound, Crossings.Of(Pound.Line, crossers));
+            return Bank.Offside(Pound, Crossings.Of(Pound.Line, crossers));
+        }
+
+        public static Bank TowpathSideWith(params GroundLine[] crossers)
+        {
+            return Bank.TowpathSide(Pound, Crossings.Of(Pound.Line, crossers));
         }
 
         public static bool IsOnAHardEdge(WaterPosition water)

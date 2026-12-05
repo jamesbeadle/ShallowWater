@@ -10,20 +10,31 @@ using CanalPound = ShallowWater.Game.Pound.Pound;
 
 namespace ShallowWater.Game.Margins
 {
-    public sealed class Offside
+    public sealed class Bank
     {
-        private const double Side = -PoundLimits.TowpathSide;
         private const double HalfTurnRadians = Math.PI;
 
         private readonly CanalPound pound;
         private readonly Crossings crossings;
         private readonly IReadOnlyList<Span> wildSpans;
+        private readonly double side;
 
-        public Offside(CanalPound pound, Crossings crossings)
+        private Bank(CanalPound pound, Crossings crossings, double side, Func<Stretch, bool> isSoftEdged)
         {
             this.pound = pound;
             this.crossings = crossings;
-            wildSpans = PoundStretches.Of(pound).Where(IsLeftToGrow).Select(stretch => stretch.Span).ToList();
+            this.side = side;
+            wildSpans = PoundStretches.Of(pound).Where(isSoftEdged).Select(stretch => stretch.Span).ToList();
+        }
+
+        public static Bank Offside(CanalPound pound, Crossings crossings)
+        {
+            return new Bank(pound, crossings, -PoundLimits.TowpathSide, IsLeftToGrow);
+        }
+
+        public static Bank TowpathSide(CanalPound pound, Crossings crossings)
+        {
+            return new Bank(pound, crossings, PoundLimits.TowpathSide, stretch => !stretch.HasHardEdge);
         }
 
         public IEnumerable<double> WildAlongs(double stepMetres, double clearOfCrossingsMetres)
@@ -34,7 +45,7 @@ namespace ShallowWater.Game.Margins
 
         public WorldPoint PointAt(double along, double fromTheWaterMetres)
         {
-            var across = Side * (pound.HalfWidth + fromTheWaterMetres);
+            var across = side * (pound.HalfWidth + fromTheWaterMetres);
             var place = pound.GroundPointAt(new WaterPosition(along, across));
             var upTheSlope = Shares.Between(fromTheWaterMetres, 0, CanalSection.SoftEdgeWidthMetres);
             var height = Heights.WaterMetres + (Heights.BankTopMetres - Heights.WaterMetres) * upTheSlope;
@@ -43,7 +54,7 @@ namespace ShallowWater.Game.Margins
 
         public double BearingToTheWater(double along)
         {
-            var awayFromTheWater = GroundPoint.Facing(pound.BearingAt(along)).RightAngleClockwise * Side;
+            var awayFromTheWater = GroundPoint.Facing(pound.BearingAt(along)).RightAngleClockwise * side;
             return awayFromTheWater.Bearing + HalfTurnRadians;
         }
 

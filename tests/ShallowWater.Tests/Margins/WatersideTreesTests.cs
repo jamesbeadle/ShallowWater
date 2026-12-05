@@ -14,7 +14,7 @@ namespace ShallowWater.Tests
         private const double FullTurnRadians = 2 * Math.PI;
         private const double WoodReachMetres = 5000;
 
-        private static readonly Offside Offside = WindingCut.OffsideWith(WindingCut.RoadAcross);
+        private static readonly Bank Offside = WindingCut.OffsideWith(WindingCut.RoadAcross);
         private static readonly IReadOnlyList<Tree> Trees = WatersideTrees.Along(Offside, new List<Area>());
 
         private static double OffTheWaterBearing(Tree tree)

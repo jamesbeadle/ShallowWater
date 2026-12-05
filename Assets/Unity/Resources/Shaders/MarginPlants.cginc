@@ -40,6 +40,17 @@
 #define HEAD_HALF_WIDTH 0.017
 #define SEDGE_BLADE_WIDTH 0.008
 #define SEDGE_FOOT_SPREAD 0.16
+#define RUSH_STEMS 15
+#define RUSH_FOOT_SPREAD 0.09
+#define RUSH_FAN 0.8
+#define RUSH_BOW 0.3
+#define RUSH_SHORTEST 0.55
+#define RUSH_STEM_FOOT 0.0019
+#define RUSH_STEM_TIP 0.0007
+#define RUSH_FLOWERED 0.5
+#define RUSH_FLOWER_UP_THE_STEM 0.78
+#define RUSH_FLOWER_RADIUS 0.009
+#define RUSH_FLOWER_ASIDE 0.007
 #define MASS_FROM_METRES_A_PIXEL 0.02
 #define MASS_BY_METRES_A_PIXEL 0.08
 #define MASS_TUFTS_PER_METRE 5.0
@@ -183,6 +194,31 @@ PlantCover Sedge(float2 place, float4 card, float pixelMetres)
     return cover;
 }
 
+PlantCover Rush(float2 place, float4 card, float pixelMetres)
+{
+    PlantCover cover = (PlantCover)0;
+    for (int slot = 0; slot < RUSH_STEMS; slot++)
+    {
+        float stem = float(slot);
+        float2 chance = Hash22(float2(card.y * STEM_SALT + stem, stem * 7.1));
+        float2 shape = Hash22(float2(card.y * STEM_SALT + stem, stem * 3.3 + 13.0));
+        float aside = (stem + chance.x) / RUSH_STEMS - 0.5;
+        float lean = aside * RUSH_FAN * card.z / card.x;
+        float bow = aside * RUSH_BOW * card.z / (card.x * card.x) * shape.y;
+        float tall = card.x * lerp(RUSH_SHORTEST, 1.0, chance.y) * (1.0 - aside * aside);
+        float lift = place.y / card.x;
+        float sway = sin(_Time.y * STEM_SWAY_SPEED + (chance.x + card.y) * 40.0) * STEM_SWAY_METRES * 0.5 * lift * lift;
+        float middle = aside * RUSH_FOOT_SPREAD + lean * place.y + bow * place.y * place.y + sway;
+        float across = (place.x - middle) / sqrt(1.0 + lean * lean);
+        float halfWidth = lerp(RUSH_STEM_FOOT, RUSH_STEM_TIP, saturate(place.y / tall));
+        cover = Laid(cover, Stroke(across, halfWidth, pixelMetres) * step(place.y, tall), chance.y, 0.0);
+        float2 fromTheFlower = float2(across - RUSH_FLOWER_ASIDE * sign(aside), place.y - tall * RUSH_FLOWER_UP_THE_STEM);
+        float isFlowered = step(shape.x, RUSH_FLOWERED);
+        cover = Laid(cover, Stroke(length(fromTheFlower), RUSH_FLOWER_RADIUS, pixelMetres) * isFlowered, chance.y, 1.0);
+    }
+    return cover;
+}
+
 float Mass(float2 place, float4 card, float plant)
 {
     float ragged = ValueNoise(float2(place.x * MASS_TUFTS_PER_METRE + card.y * 31.0, card.y * 7.0));
@@ -198,7 +234,8 @@ PlantCover MarginPlant(float2 place, float4 card, float plant)
     PlantCover cover;
     if (plant < 0.5) cover = Reed(place, card, pixelMetres);
     else if (plant < 1.5) cover = Reedmace(place, card, pixelMetres);
-    else cover = Sedge(place, card, pixelMetres);
+    else if (plant < 2.5) cover = Sedge(place, card, pixelMetres);
+    else cover = Rush(place, card, pixelMetres);
     float farAway = smoothstep(MASS_FROM_METRES_A_PIXEL, MASS_BY_METRES_A_PIXEL, pixelMetres);
     cover.amount = lerp(cover.amount, Mass(place, card, plant), farAway);
     cover.tone = lerp(cover.tone, ValueNoise(place * MASS_TUFTS_PER_METRE + card.y * 17.0), farAway);

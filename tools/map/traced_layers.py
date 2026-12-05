@@ -12,8 +12,11 @@ from .curves import smoothThrough
 from .ground import toDecimetres
 from .inns import INNS, Inn, standingInns
 from .layer_files import areaRecord, lineRecord
+from .courts import COURT, setBackMetresOf
+from .mouths import Joiner, mouthsOn
 from .set_backs import SET_BACK_METRES_BY_LAYER, Obstacle, obstacle
 from .standing_rows import BLOCKS, metresOf, standingRows
+from .street_frontage import Street
 from .watercourses import settledCurves
 
 TRACED_FOLDER = Path("docs") / "map" / "traced"
@@ -42,16 +45,19 @@ def piecesOf(curve: list[tuple[float, float]], setBackMetres: float) -> list[Obs
 
 def obstaclesIn(tracings: dict[str, dict]) -> list[Obstacle]:
     obstacles = []
-    for layer, setBackMetres in SET_BACK_METRES_BY_LAYER.items():
-        features = tracings.get(layer, {}).get(LINES, [])
-        obstacles += [piece for feature in features for piece in piecesOf(curveOf(feature), setBackMetres)]
+    for layer in SET_BACK_METRES_BY_LAYER:
+        for feature in tracings.get(layer, {}).get(LINES, []):
+            obstacles += piecesOf(curveOf(feature), setBackMetresOf(layer, feature["kind"]))
     return obstacles
 
 
 def streetsIn(tracings: dict[str, dict]) -> tuple[list, list]:
     villages = [(area["name"], metresOf(area["pixels"])) for area in tracings.get(VILLAGES, {}).get(AREAS, [])]
-    roads = [(line["name"], curveOf(line)) for line in tracings.get(ROADS, {}).get(LINES, [])]
-    return villages, roads
+    lines = tracings.get(ROADS, {}).get(LINES, [])
+    joiners = {line["name"]: Joiner(curveOf(line), setBackMetresOf(ROADS, line["kind"])) for line in lines}
+    fronted = [line["name"] for line in lines if line["kind"] != COURT]
+    streets = [Street(name, joiners[name].curve, mouthsOn(joiners[name].curve, list(joiners.values()))) for name in fronted]
+    return villages, streets
 
 
 def innRecord(inn: Inn) -> dict:
