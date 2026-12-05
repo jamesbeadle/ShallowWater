@@ -13,8 +13,9 @@ namespace ShallowWater.Game.Bridges
             var extrados = ArchCurve.Extrados;
             for (var segment = 0; segment + 1 < soffit.Count; segment++)
             {
-                var corners = new[] { wall.Outside(soffit[segment]), wall.Outside(soffit[segment + 1]), wall.Outside(extrados[segment + 1]), wall.Outside(extrados[segment]) };
-                var places = new[] { Inner(soffit[segment]), Inner(soffit[segment + 1]), Outer(soffit[segment + 1]), Outer(soffit[segment]) };
+                var next = segment + 1;
+                var corners = new[] { wall.Outside(soffit[segment]), wall.Outside(soffit[next]), wall.Outside(extrados[next]), wall.Outside(extrados[segment]) };
+                var places = new[] { Inner(soffit[segment]), Inner(soffit[next]), Outer(soffit[next]), Outer(soffit[segment]) };
                 Facet.Add(ring, corners, places, wall.SeenFromTheCanal(soffit[segment].FromTheCrownMetres));
             }
             surfaces.Add(wall.Ring, ring);

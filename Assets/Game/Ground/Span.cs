@@ -35,10 +35,14 @@ namespace ShallowWater.Game.Ground
             var from = From;
             foreach (var gap in taken.OrderBy(gap => gap.From))
             {
-                if (gap.From > from) left.Add(new Span(from, Math.Min(gap.From, To)));
+                var open = new Span(from, Math.Min(gap.From, To));
+                var isOpenBeforeIt = gap.From > from;
+                if (isOpenBeforeIt) left.Add(open);
                 from = Math.Max(from, gap.To);
             }
-            if (from < To) left.Add(new Span(from, To));
+            var rest = new Span(from, To);
+            var isAnyLeft = from < To;
+            if (isAnyLeft) left.Add(rest);
             return left;
         }
 

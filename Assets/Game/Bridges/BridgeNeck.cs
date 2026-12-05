@@ -25,7 +25,8 @@ namespace ShallowWater.Game.Bridges
         {
             this.pound = pound;
             this.isPaved = isPaved;
-            reach = new Span(Math.Max(neck.Reach.From, MidChannel), Math.Min(neck.Reach.To, pound.LengthMetres));
+            var hole = neck.Reach;
+            reach = new Span(Math.Max(hole.From, MidChannel), Math.Min(hole.To, pound.LengthMetres));
             var steps = (int)Math.Ceiling(reach.Length / StationSpacingMetres);
             var alongs = Enumerable.Range(FirstStation, steps + 1).Select(step => reach.From + reach.Length * step / steps);
             sections = alongs.Select(along => new NeckSection(neck, along, isPaved)).ToList();
@@ -61,7 +62,8 @@ namespace ShallowWater.Game.Bridges
         private IReadOnlyList<SurfacePlace> BankToBank(double along)
         {
             var fromTheStart = along - reach.From;
-            return new[] { new SurfacePlace(fromTheStart, -PoundLimits.ChannelHalfWidthMetres), new SurfacePlace(fromTheStart, PoundLimits.ChannelHalfWidthMetres) };
+            var bank = PoundLimits.ChannelHalfWidthMetres;
+            return new[] { new SurfacePlace(fromTheStart, -bank), new SurfacePlace(fromTheStart, bank) };
         }
 
         private static IReadOnlyList<SurfacePlace> Across(double along, Kerb left, Kerb right)

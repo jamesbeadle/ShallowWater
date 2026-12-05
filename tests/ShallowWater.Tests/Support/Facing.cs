@@ -11,7 +11,8 @@ namespace ShallowWater.Tests
 
         public static IReadOnlyList<double> Upwardness(Shape shape)
         {
-            var triangles = Enumerable.Range(0, shape.Triangles.Count / CornersOfATriangle);
+            var corners = shape.Triangles;
+            var triangles = Enumerable.Range(0, corners.Count / CornersOfATriangle);
             return triangles.Select(triangle => UpwardnessOf(shape, triangle * CornersOfATriangle)).Where(upward => System.Math.Abs(upward) > Sliver).ToList();
         }
 

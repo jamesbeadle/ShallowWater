@@ -44,11 +44,6 @@ namespace ShallowWater.Game.Bridges
             return new WorldPoint(place.East, heightMetres, place.North);
         }
 
-        public GroundPoint ToeOn(double flank)
-        {
-            return Centre + Rightwards * (flank * ToeMetres);
-        }
-
         public IReadOnlyList<WorldPoint> Verge(double flank)
         {
             return LeftToRight(flank, Beside(flank * HalfWidthMetres, HeightMetres), Shoulder(flank));

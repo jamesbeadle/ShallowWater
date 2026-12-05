@@ -41,10 +41,10 @@ namespace ShallowWater.Tests
         {
             foreach (var site in TracedMap.Bridges(Canal))
             {
-                var deck = DeckLine.Over(site, new BridgeFrame(Canal, site.Along));
-                Assert.That(deck.Stations.First().HeightMetres, Is.EqualTo(site.FootMetres).Within(Tolerance), site.Entry.Title);
-                Assert.That(deck.Stations.Last().HeightMetres, Is.EqualTo(site.FootMetres).Within(Tolerance), site.Entry.Title);
-                Assert.That(deck.Stations.Max(station => station.HeightMetres), Is.EqualTo(BridgeForm.CrownMetres).Within(Tolerance));
+                var heights = DeckLine.Over(site, new BridgeFrame(Canal, site.Along)).Stations.Select(station => station.HeightMetres).ToList();
+                Assert.That(heights.First(), Is.EqualTo(site.FootMetres).Within(Tolerance), site.Title);
+                Assert.That(heights.Last(), Is.EqualTo(site.FootMetres).Within(Tolerance), site.Title);
+                Assert.That(heights.Max(), Is.EqualTo(BridgeForm.CrownMetres).Within(Tolerance));
             }
         }
 
@@ -58,7 +58,7 @@ namespace ShallowWater.Tests
                 {
                     var rise = System.Math.Abs(stations[index].HeightMetres - stations[index - 1].HeightMetres);
                     var run = stations[index].Centre.DistanceTo(stations[index - 1].Centre);
-                    Assert.That(rise / run, Is.LessThan(SteepestRampRiseForEachMetre), site.Entry.Title);
+                    Assert.That(rise / run, Is.LessThan(SteepestRampRiseForEachMetre), site.Title);
                 }
             }
         }

@@ -12,7 +12,15 @@ namespace ShallowWater.Game.Bridges
         private static readonly int WingSteps = (int)(BridgeForm.WingMetres / WingStepMetres);
         public static readonly double[] Ends = { TowardsTheTowpath, TowardsTheOffside };
 
-        public static IReadOnlyList<double> AlongAWing => Enumerable.Range(FirstStep, WingSteps + 1).Select(step => BridgeForm.AbutmentsEndMetres + step * WingStepMetres).ToList();
+        public static IReadOnlyList<double> AlongAWing
+        {
+            get
+            {
+                var steps = Enumerable.Range(FirstStep, WingSteps + 1);
+                return steps.Select(step => BridgeForm.AbutmentsEndMetres + step * WingStepMetres).ToList();
+            }
+        }
+
         public static IReadOnlyList<double> OverTheArch => ArchCurve.Extrados.Select(point => point.FromTheCrownMetres).ToList();
 
         public static IReadOnlyList<double> All

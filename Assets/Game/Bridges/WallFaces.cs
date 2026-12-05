@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using ShallowWater.Game.Shapes;
 
 namespace ShallowWater.Game.Bridges
@@ -23,7 +22,8 @@ namespace ShallowWater.Game.Bridges
             {
                 var from = extrados[segment];
                 var to = extrados[segment + 1];
-                var corners = new[] { wall.Outside(from), wall.Outside(to), TopOutside(wall, to.FromTheCrownMetres), TopOutside(wall, from.FromTheCrownMetres) };
+                var top = new[] { TopOutside(wall, to.FromTheCrownMetres), TopOutside(wall, from.FromTheCrownMetres) };
+                var corners = new[] { wall.Outside(from), wall.Outside(to), top[0], top[1] };
                 Facet.Add(bricks, corners, wall.SeenFromTheCanal(from.FromTheCrownMetres));
             }
         }
@@ -49,7 +49,8 @@ namespace ShallowWater.Game.Bridges
 
         private static void Panel(Shape bricks, BridgeWall wall, double from, double to)
         {
-            var corners = new[] { wall.Outside(from, BridgeForm.FootMetres), wall.Outside(to, BridgeForm.FootMetres), TopOutside(wall, to), TopOutside(wall, from) };
+            var foot = BridgeForm.FootMetres;
+            var corners = new[] { wall.Outside(from, foot), wall.Outside(to, foot), TopOutside(wall, to), TopOutside(wall, from) };
             Facet.Add(bricks, corners, wall.SeenFromTheCanal(from));
         }
 
@@ -58,8 +59,10 @@ namespace ShallowWater.Game.Bridges
             var stations = WallStations.All;
             for (var station = 0; station + 1 < stations.Count; station++)
             {
-                var corners = new List<WorldPoint> { FootInside(wall, stations[station]), FootInside(wall, stations[station + 1]), TopInside(wall, stations[station + 1]), TopInside(wall, stations[station]) };
-                Facet.Add(bricks, corners, wall.SeenFromTheRoad(stations[station]));
+                var from = stations[station];
+                var to = stations[station + 1];
+                var corners = new[] { FootInside(wall, from), FootInside(wall, to), TopInside(wall, to), TopInside(wall, from) };
+                Facet.Add(bricks, corners, wall.SeenFromTheRoad(from));
             }
         }
 

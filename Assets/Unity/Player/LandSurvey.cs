@@ -14,7 +14,7 @@ namespace ShallowWater.Unity.Player
         public static Land Of(Pound pound, Scenery scenery)
         {
             var water = new WaterLines();
-            water.Add(pound.Line, pound.HalfWidth);
+            PoundWater.AddTo(water, pound);
             foreach (var canal in MapLines.ReadIfPresent(MapLayers.Canal)) water.Add(canal, PoundLimits.ChannelHalfWidthMetres);
             foreach (var river in MapLines.ReadIfPresent(MapLayers.River)) water.Add(river, LineBands.RiverWidthMetres / Halved);
             var obstacles = new Obstacles();
@@ -23,6 +23,7 @@ namespace ShallowWater.Unity.Player
             obstacles.AddTrunks(TreeTrunks.Standing(scenery.Trees));
             obstacles.AddFootprints(scenery.Footings);
             obstacles.AddFootprints(LockShapes.Footings(pound));
+            obstacles.AddFootprints(BridgesLayer.Footings(pound));
             obstacles.AddHedges(scenery.Hedges);
             var relief = new Relief(MapAreas.ReadIfPresent(MapLayers.Woods), MapAreas.ReadIfPresent(MapLayers.Villages), scenery.Floors);
             return new Land(pound, water, obstacles, relief);

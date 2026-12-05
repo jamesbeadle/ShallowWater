@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -12,63 +11,61 @@ namespace ShallowWater.Tests
 {
     public static class TracedMap
     {
-        private const string MapFolder = "Assets/StreamingAssets/map";
+        private const string RoadsFile = "roads.json";
+        private const string BridgesFile = "bridges.json";
         private const int CoordinatesPerPoint = 2;
 
         public static Pound Pound()
         {
-            var pound = ShallowWater.Game.Pound.Pound.HuddlesfordToFazeley(Lines("pound").First().Line);
-            pound.NarrowAt(SitesOn(pound, Roads()).Select(site => site.Neck));
+            var pound = TheCut.Surveyed();
+            pound.NarrowAt(SitesOn(pound).Select(site => site.Neck));
             return pound;
         }
 
         public static IReadOnlyList<BridgeSite> Bridges(Pound pound)
         {
-            var roads = Roads();
-            var sites = SitesOn(pound, roads);
-            BridgeSites.TakeOver(roads, sites);
+            var sites = SitesOn(pound);
+            BridgeSites.TakeTheirRoads(sites);
             return sites;
         }
 
-        public static List<Road> Roads()
+        private static IReadOnlyList<BridgeSite> SitesOn(Pound pound)
         {
+            using var register = JsonDocument.Parse(File.ReadAllText(TheCut.MapFile(BridgesFile)));
+            var entries = register.RootElement.GetProperty("bridges").EnumerateArray().Select(Entry).ToList();
+            return BridgeSites.On(pound, entries, Roads());
+        }
+
+        private static List<Road> Roads()
+        {
+            using var traced = JsonDocument.Parse(File.ReadAllText(TheCut.MapFile(RoadsFile)));
             var roads = new List<Road>();
-            foreach (var traced in Lines("roads").Where(traced => traced.Line.IsDrawable)) roads.Add(new Road(traced.Line, RoadClasses.For(traced.Kind), roads.Count));
+            foreach (var record in traced.RootElement.GetProperty("lines").EnumerateArray()) AddRoad(roads, record);
             return roads;
         }
 
-        private static IReadOnlyList<BridgeSite> SitesOn(Pound pound, List<Road> roads)
+        private static void AddRoad(List<Road> roads, JsonElement record)
         {
-            using var document = JsonDocument.Parse(File.ReadAllText(PathOf("bridges")));
-            var entries = document.RootElement.GetProperty("bridges").EnumerateArray().Select(Entry).ToList();
-            return BridgeSites.On(pound, entries, roads);
+            var line = LineOf(record);
+            if (!line.IsDrawable) return;
+            var kind = record.GetProperty("kind").GetString();
+            roads.Add(new Road(line, RoadClasses.For(kind), roads.Count));
         }
 
         private static BridgeEntry Entry(JsonElement record)
         {
             var place = new GroundPoint(record.GetProperty("east").GetDouble(), record.GetProperty("north").GetDouble());
             var name = record.GetProperty("name").GetString();
-            return new BridgeEntry(name, record.GetProperty("number").GetInt32(), place, record.GetProperty("road").GetInt32(), record.GetProperty("isLimewashed").GetBoolean());
+            var number = record.GetProperty("number").GetInt32();
+            var road = record.GetProperty("road").GetInt32();
+            return new BridgeEntry(name, number, place, road, record.GetProperty("isLimewashed").GetBoolean());
         }
 
-        private static List<(string Kind, GroundLine Line)> Lines(string layer)
-        {
-            using var document = JsonDocument.Parse(File.ReadAllText(PathOf(layer)));
-            return document.RootElement.GetProperty("lines").EnumerateArray().Select(Traced).ToList();
-        }
-
-        private static (string Kind, GroundLine Line) Traced(JsonElement record)
+        private static GroundLine LineOf(JsonElement record)
         {
             var flat = record.GetProperty("points").EnumerateArray().Select(value => value.GetDouble()).ToList();
-            var points = Enumerable.Range(0, flat.Count / CoordinatesPerPoint).Select(index => new GroundPoint(flat[index * CoordinatesPerPoint], flat[index * CoordinatesPerPoint + 1]));
-            return (record.GetProperty("kind").GetString(), new GroundLine(points));
-        }
-
-        private static string PathOf(string layer)
-        {
-            var folder = new DirectoryInfo(AppContext.BaseDirectory);
-            while (!Directory.Exists(Path.Combine(folder.FullName, MapFolder))) folder = folder.Parent;
-            return Path.Combine(folder.FullName, MapFolder, layer + ".json");
+            var points = Enumerable.Range(0, flat.Count / CoordinatesPerPoint);
+            return new GroundLine(points.Select(point => new GroundPoint(flat[point * CoordinatesPerPoint], flat[point * CoordinatesPerPoint + 1])));
         }
     }
 }

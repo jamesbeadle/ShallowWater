@@ -10,11 +10,11 @@ namespace ShallowWater.Game.Pound
 
         private static readonly Reach Hopwas = Reach.From(Landmark.HopwasBridge, -200, 750);
         private static readonly Reach FazeleyToTamworth = Reach.Between(Landmark.FazeleyJunction, -350, Landmark.GlascoteLocks, 0);
-        private static readonly Reach SouthOfHuddlesfordJunction = Reach.From(Landmark.HuddlesfordJunction, 55, 100);
-        private static readonly Reach ByWhittington = Reach.From(Landmark.HuddlesfordJunction, 1120, 80);
+        private static readonly Reach SouthOfHuddlesfordJunction = Reach.From(Landmark.HuddlesfordJunction, 60, 100);
+        private static readonly Reach ByWhittington = Reach.From(Landmark.HuddlesfordJunction, 1140, 78);
         private static readonly Reach UnderHopwasHaysWood = Reach.From(Landmark.HopwasBridge, -950, 100);
-        private static readonly Reach NorthOfHopwasBridge = Reach.From(Landmark.HopwasBridge, -120, 90);
-        private static readonly Reach SouthOfHopwasBridge = Reach.From(Landmark.HopwasBridge, 26, 55);
+        private static readonly Reach NorthOfHopwasBridge = Reach.From(Landmark.HopwasBridge, -126, 96);
+        private static readonly Reach SouthOfHopwasBridge = Reach.From(Landmark.HopwasBridge, 30, 78);
         private static readonly Reach NorthOfFazeleyJunction = Reach.From(Landmark.FazeleyJunction, -230, 180);
         private static readonly Reach BelowGlascoteLocks = Reach.From(Landmark.GlascoteLocks, -140, 100);
 

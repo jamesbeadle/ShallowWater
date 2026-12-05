@@ -18,6 +18,7 @@ namespace ShallowWater.Game.Bridges
 
         public static IReadOnlyList<ArchPoint> Soffit => Ring(AtTheSoffit);
         public static IReadOnlyList<ArchPoint> Extrados => Ring(BridgeForm.RingDepthMetres);
+        public static double LengthMetres => Twice * HalfAngle * RadiusMetres;
         public static double ExtradosHalfSpanMetres => (RadiusMetres + BridgeForm.RingDepthMetres) * Math.Sin(HalfAngle);
 
         public static double SoffitAt(double fromTheCrownMetres)

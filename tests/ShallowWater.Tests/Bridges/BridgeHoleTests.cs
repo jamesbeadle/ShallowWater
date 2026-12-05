@@ -16,9 +16,10 @@ namespace ShallowWater.Tests
         public void ChimneyClearsTheArch()
         {
             var leeway = ChannelNeck.HoleHalfWidthMetres - BoatSize.BeamMetres * Half;
-            var chimneyFromTheKeel = System.Math.Abs(Stovepipes.ChimneyFoot.East);
+            var chimneyFoot = Stovepipes.ChimneyFoot;
+            var chimneyFromTheKeel = System.Math.Abs(chimneyFoot.East);
             var furthestFromTheCrown = System.Math.Abs(BridgeForm.CrownAcrossMetres) + leeway + chimneyFromTheKeel;
-            var chimneyTop = Stovepipes.ChimneyFoot.Height + Stovepipes.ChimneyTopMetres;
+            var chimneyTop = chimneyFoot.Height + Stovepipes.ChimneyTopMetres;
             Assert.That(ArchCurve.SoffitAt(furthestFromTheCrown), Is.GreaterThan(chimneyTop));
         }
 
@@ -27,9 +28,10 @@ namespace ShallowWater.Tests
         {
             foreach (var site in TracedMap.Bridges(Canal))
             {
-                Assert.That(Canal.HalfWidthAt(site.Along), Is.LessThan(Canal.HalfWidth), site.Entry.Title);
-                var pushedWide = Canal.KeptAfloat(new WaterPosition(site.Along, Canal.HalfWidth));
-                Assert.That(pushedWide.Across, Is.EqualTo(ChannelNeck.HoleHalfWidthMetres), site.Entry.Title);
+                var bank = Canal.HalfWidth;
+                Assert.That(Canal.HalfWidthAt(site.Along), Is.LessThan(bank), site.Title);
+                var pushedWide = Canal.KeptAfloat(new WaterPosition(site.Along, bank));
+                Assert.That(pushedWide.Across, Is.EqualTo(ChannelNeck.HoleHalfWidthMetres), site.Title);
             }
         }
 
@@ -38,18 +40,20 @@ namespace ShallowWater.Tests
         {
             foreach (var neck in Canal.Necks)
             {
-                Assert.That(neck.HalfWidthAt(neck.Reach.From), Is.EqualTo(Canal.HalfWidth));
-                Assert.That(neck.HalfWidthAt(neck.Reach.To), Is.EqualTo(Canal.HalfWidth));
+                var reach = neck.Reach;
+                var bank = Canal.HalfWidth;
+                Assert.That(neck.HalfWidthAt(reach.From), Is.EqualTo(bank));
+                Assert.That(neck.HalfWidthAt(reach.To), Is.EqualTo(bank));
             }
         }
 
         [Test]
         public void NoMooringUnderABridge()
         {
-            var moorings = PoundStretches.Of(Canal).Where(stretch => stretch.IsMooring).ToList();
-            foreach (var neck in Canal.Necks)
+            var moorings = PoundStretches.Of(Canal).Where(stretch => stretch.IsMooring).Select(stretch => stretch.Span).ToList();
+            foreach (var hole in Canal.Necks.Select(neck => neck.Reach))
             {
-                var crossed = moorings.Where(mooring => mooring.Span.From < neck.Reach.To && mooring.Span.To > neck.Reach.From);
+                var crossed = moorings.Where(mooring => mooring.From < hole.To && mooring.To > hole.From);
                 Assert.That(crossed, Is.Empty);
             }
         }
@@ -57,8 +61,8 @@ namespace ShallowWater.Tests
         [Test]
         public void BridgeHolesStandApart()
         {
-            var necks = Canal.Necks.OrderBy(neck => neck.Along).ToList();
-            for (var index = 1; index < necks.Count; index++) Assert.That(necks[index].Reach.From, Is.GreaterThan(necks[index - 1].Reach.To));
+            var holes = Canal.Necks.OrderBy(neck => neck.Along).Select(neck => neck.Reach).ToList();
+            for (var index = 1; index < holes.Count; index++) Assert.That(holes[index].From, Is.GreaterThan(holes[index - 1].To));
         }
 
         [Test]
@@ -66,10 +70,10 @@ namespace ShallowWater.Tests
         {
             foreach (var site in TracedMap.Bridges(Canal).Where(site => site.CarriesARoad))
             {
-                var onTheRoad = site.Road.At(site.AlongTheRoad, 0);
+                var road = site.Road;
                 var onTheCanal = Canal.GroundPointAt(new WaterPosition(site.Along, 0));
-                Assert.That(onTheRoad.DistanceTo(onTheCanal), Is.LessThan(OnTheRoadMetres), site.Entry.Title);
-                Assert.That(site.Road.IsCarriedAt(site.AlongTheRoad), Is.True, site.Entry.Title);
+                Assert.That(road.At(site.AlongTheRoad, 0).DistanceTo(onTheCanal), Is.LessThan(OnTheRoadMetres), site.Title);
+                Assert.That(road.IsCarriedAt(site.AlongTheRoad), Is.True, site.Title);
             }
         }
     }

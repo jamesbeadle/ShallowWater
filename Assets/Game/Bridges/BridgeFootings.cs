@@ -22,7 +22,9 @@ namespace ShallowWater.Game.Bridges
         {
             var reach = site.BarrelHalfLengthMetres + BridgeForm.WingSplayMetres;
             var pierAcross = BridgeForm.CrownAcrossMetres + end * BridgeForm.PiersStandMetres;
-            return new GroundRing(new[] { frame.On(-reach, wallAcross), frame.On(reach, wallAcross), frame.On(reach, pierAcross), frame.On(-reach, pierAcross) });
+            var atTheWall = new[] { frame.On(-reach, wallAcross), frame.On(reach, wallAcross) };
+            var atThePier = new[] { frame.On(reach, pierAcross), frame.On(-reach, pierAcross) };
+            return new GroundRing(atTheWall.Concat(atThePier));
         }
     }
 }

@@ -17,8 +17,9 @@ namespace ShallowWater.Game.Bridges
 
         public static void Close(SurfaceShapes surfaces, BridgeNeck neck, IReadOnlyList<Stretch> stretches)
         {
-            Close(surfaces, neck, stretches, neck.Reach.From, Upstream);
-            Close(surfaces, neck, stretches, neck.Reach.To, Downstream);
+            var reach = neck.Reach;
+            Close(surfaces, neck, stretches, reach.From, Upstream);
+            Close(surfaces, neck, stretches, reach.To, Downstream);
         }
 
         private static void Close(SurfaceShapes surfaces, BridgeNeck neck, IReadOnlyList<Stretch> stretches, double end, double onwards)
@@ -27,7 +28,9 @@ namespace ShallowWater.Game.Bridges
             var seenFrom = neck.At(end + onwards * SeenFromMetres, new Kerb(MidChannel, Heights.BankTopMetres));
             var stone = new Shape();
             Facet.Add(stone, Quoin(neck, end, Offside), seenFrom);
-            if (!neighbour.HasHardEdge) Facet.Add(stone, Quoin(neck, end, PoundLimits.TowpathSide), seenFrom);
+            var towpathQuoin = Quoin(neck, end, PoundLimits.TowpathSide);
+            var isSoftBeyond = !neighbour.HasHardEdge;
+            if (isSoftBeyond) Facet.Add(stone, towpathQuoin, seenFrom);
             surfaces.Add(Surface.Coping, stone);
         }
 

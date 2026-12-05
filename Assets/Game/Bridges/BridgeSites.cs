@@ -12,13 +12,9 @@ namespace ShallowWater.Game.Bridges
             return register.Select(entry => Sited(pound, entry, roads)).ToList();
         }
 
-        public static void TakeOver(IReadOnlyList<Road> roads, IEnumerable<BridgeSite> sites)
+        public static void TakeTheirRoads(IEnumerable<BridgeSite> sites)
         {
-            foreach (var site in sites.Where(site => site.CarriesARoad))
-            {
-                var road = roads[site.Road.Index];
-                road.LeaveToABridge(site.CarriedSpan);
-            }
+            foreach (var site in sites) site.TakeItsRoad();
         }
 
         private static BridgeSite Sited(CanalPound pound, BridgeEntry entry, IReadOnlyList<Road> roads)
