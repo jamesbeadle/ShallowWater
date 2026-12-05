@@ -23,6 +23,7 @@ namespace ShallowWater.Unity.Looks
             { Surface.Fur, () => WeatheredLook.Aboard(FarmPalette.Fur, Weathering.Cloth, Clean) },
             { Surface.GunStock, () => WeatheredLook.Aboard(FarmPalette.GunStock, Weathering.Timber, Clean) },
             { Surface.GunMetal, () => WeatheredLook.Aboard(FarmPalette.GunMetal, Weathering.Tarnished, Clean) },
+            { Surface.GunSling, () => WeatheredLook.Aboard(FarmPalette.GunSling, Weathering.Leather, WornIn) },
             { Surface.CorrugatedIron, () => WeatheredLook.Of(FarmPalette.CorrugatedIron, Weathering.CastIron) },
             { Surface.BarnShadow, () => WeatheredLook.Of(FarmPalette.BarnShadow, Weathering.Cloth) },
         };

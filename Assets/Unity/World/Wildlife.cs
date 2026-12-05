@@ -30,11 +30,21 @@ namespace ShallowWater.Unity.World
             foreach (var flock in flocks) flock.Startle(shotFrom, HearingMetres);
         }
 
-        public void Struck(Quarry quarry, Offset aim)
+        public void Struck(Quarry quarry, Offset blow)
         {
             quarry.Kill();
             var body = bodies.First(each => each.Quarry == quarry);
-            body.Fall(aim);
+            body.Fall(blow);
+        }
+
+        public void Flush(IEnumerable<Quarry> passedClose, WorldPoint danger)
+        {
+            foreach (var quarry in passedClose) FlockOf(quarry).Flush(quarry, danger);
+        }
+
+        private Flock FlockOf(Quarry quarry)
+        {
+            return flocks.First(flock => flock.Has(quarry));
         }
 
         private void Embody(Quarry quarry)

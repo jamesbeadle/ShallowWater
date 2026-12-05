@@ -9,27 +9,35 @@ namespace ShallowWater.Unity.Player
     public sealed class Gunfire
     {
         private readonly RifleReport report;
+        private readonly ActionSounds action;
         private readonly Wildlife wildlife;
-        private readonly FarmJob job;
+        private readonly BulletsInFlight inFlight;
 
         public Gunfire(GameObject firedFrom, Wildlife quarry, FarmJob farmJob)
         {
             report = new RifleReport(firedFrom);
+            action = new ActionSounds(firedFrom);
             wildlife = quarry;
-            job = farmJob;
+            inFlight = new BulletsInFlight(quarry, farmJob, new BulletThud(firedFrom.transform));
         }
 
-        public void Fire(Rifle rifle, Transform sights)
+        public void Work(Rifle rifle, float seconds)
         {
-            if (!rifle.IsLoaded) return;
+            action.Follow(rifle);
+            inFlight.Fly(seconds);
+        }
+
+        public bool Fire(Rifle rifle, Transform sights)
+        {
+            if (rifle.IsEmpty) action.DryFire();
+            if (!rifle.IsLoaded) return false;
             rifle.Fire();
-            report.Fire();
-            var muzzle = WorldVectors.PointOf(sights.position);
-            var aim = WorldVectors.OffsetOf(sights.forward);
-            var struck = Shot.Hit(muzzle, aim, wildlife.Alive, SightLine.ReachOf(sights, rifle.RangeMetres));
-            if (struck != null) wildlife.Struck(struck, aim);
-            if (struck != null) job.Killed(struck);
-            wildlife.Startle(muzzle);
+            report.Fire(rifle);
+            action.Open();
+            var eye = WorldVectors.PointOf(sights.position);
+            inFlight.Add(rifle.Fired(eye, WorldVectors.OffsetOf(sights.forward)));
+            wildlife.Startle(eye);
+            return true;
         }
     }
 }

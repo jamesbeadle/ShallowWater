@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using ShallowWater.Game.Guns;
 using ShallowWater.Game.Sound;
 using ShallowWater.Unity.Sound;
 using UnityEngine;
@@ -12,7 +14,7 @@ namespace ShallowWater.Unity.Player
         private const float AllAround = 1f;
 
         private readonly AudioSource source;
-        private readonly AudioClip crack;
+        private readonly Dictionary<Rifle, AudioClip> cracks = new Dictionary<Rifle, AudioClip>();
 
         public RifleReport(GameObject firedFrom)
         {
@@ -21,12 +23,20 @@ namespace ShallowWater.Unity.Player
             source.minDistance = HeardFromMetres;
             source.maxDistance = HeardToMetres;
             source.playOnAwake = false;
-            crack = Clips.Of(ClipName, RifleCrack.Samples(Clips.SamplesPerSecond));
         }
 
-        public void Fire()
+        public void Fire(Rifle rifle)
         {
-            source.PlayOneShot(crack);
+            source.PlayOneShot(CrackOf(rifle));
+        }
+
+        private AudioClip CrackOf(Rifle rifle)
+        {
+            var isMade = cracks.TryGetValue(rifle, out var crack);
+            if (isMade) return crack;
+            var round = rifle.Round;
+            cracks[rifle] = Clips.Of(ClipName, RifleCrack.Samples(round.MuzzleEnergyJoules, Clips.SamplesPerSecond));
+            return cracks[rifle];
         }
     }
 }

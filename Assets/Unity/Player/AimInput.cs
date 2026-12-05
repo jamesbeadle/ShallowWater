@@ -20,6 +20,13 @@ namespace ShallowWater.Unity.Player
             return Buttons.IsAnyPressedNow(keyboard?.xKey, dpad?.up);
         }
 
+        public static bool IsHoldingTheBreath()
+        {
+            var keyboard = Keyboard.current;
+            var gamepad = Gamepad.current;
+            return Buttons.IsAnyHeld(keyboard?.leftShiftKey, gamepad?.leftStickButton);
+        }
+
         public static bool IsFiring()
         {
             var keyboard = Keyboard.current;

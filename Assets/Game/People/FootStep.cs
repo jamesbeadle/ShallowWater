@@ -1,3 +1,4 @@
+using System;
 using ShallowWater.Game.Shapes;
 
 namespace ShallowWater.Game.People
@@ -18,6 +19,12 @@ namespace ShallowWater.Game.People
         public static FootStep Flat(double eastMetres, double northMetres, double toeOutRadians)
         {
             return new FootStep(new WorldPoint(eastMetres, AskewForm.AnkleAboveTheSoleMetres, northMetres), 0, toeOutRadians);
+        }
+
+        public FootStep OnSlope(double grade)
+        {
+            var raised = new WorldPoint(Ankle.East, Ankle.Height + grade * Ankle.North, Ankle.North);
+            return new FootStep(raised, ToesDownRadians - Math.Atan(grade), ToeOutRadians);
         }
 
         public FootStep Blend(FootStep towards, double share)

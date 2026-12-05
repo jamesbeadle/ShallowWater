@@ -23,8 +23,7 @@ namespace ShallowWater.Game.People
         {
             Going = Math.Min(Whole, speedMetresPerSecond / WholeWalkMetresPerSecond);
             Pace = Math.Min(Whole, speedMetresPerSecond / WalkingPace.WalkMetresPerSecond);
-            var runShare = (speedMetresPerSecond - WalkingPace.WalkMetresPerSecond) / (WalkingPace.RunMetresPerSecond - WalkingPace.WalkMetresPerSecond);
-            Run = Math.Clamp(runShare, Still, Whole);
+            Run = WalkingPace.RunShare(speedMetresPerSecond);
             CyclesPerSecond = cyclesPerSecond;
         }
 

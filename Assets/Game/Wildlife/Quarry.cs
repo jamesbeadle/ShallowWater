@@ -7,6 +7,8 @@ namespace ShallowWater.Game.Wildlife
     {
         private readonly Roaming roaming;
         private readonly Calling calling;
+        private readonly Alarm alarm = new Alarm();
+        private readonly Wariness wariness = new Wariness();
 
         public Quarry(QuarryKind kind, Roaming roaming, Calling calling)
         {
@@ -21,19 +23,33 @@ namespace ShallowWater.Game.Wildlife
         public double Bearing => roaming.Bearing;
         public bool IsMoving => IsAlive && roaming.IsMoving;
         public bool IsCalling => IsAlive && calling.IsCalling;
+        public double Wariness => wariness.Share;
         public double BodyRadiusMetres => QuarryHabits.Of(Kind).BodyRadiusMetres;
 
         public void Live(double seconds, Random random)
         {
             if (!IsAlive) return;
+            wariness.Ease(seconds);
+            var wasAtRest = !roaming.IsMoving;
             roaming.Work(seconds, random);
             calling.Work(seconds, random);
+            var hasJustSettled = !wasAtRest && !roaming.IsMoving;
+            if (hasJustSettled) roaming.Fidget(wariness.Share);
+            if (alarm.IsDueAfter(seconds)) Flush(alarm.Danger, random);
         }
 
-        public void Startle(Random random)
+        public void Hear(WorldPoint shot, Random random)
         {
             if (!IsAlive) return;
-            roaming.Startle(random);
+            var heardAfterSeconds = Alarm.HeardAfterSeconds(shot, Position);
+            alarm.Raise(shot, heardAfterSeconds + wariness.StartSeconds(random));
+        }
+
+        public void Flush(WorldPoint danger, Random random)
+        {
+            if (!IsAlive) return;
+            wariness.Alarm();
+            roaming.Flee(danger, random);
             calling.Alarm(random);
         }
 

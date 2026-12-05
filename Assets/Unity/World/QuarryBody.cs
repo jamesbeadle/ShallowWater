@@ -44,10 +44,10 @@ namespace ShallowWater.Unity.World
             if (!Quarry.IsMoving) wings.Fold();
         }
 
-        public void Fall(Offset aim)
+        public void Fall(Offset blow)
         {
             wings?.Fold();
-            Carcass.Drop(body, aim);
+            Carcass.Drop(body, blow);
         }
 
         private void Fly(double seconds)

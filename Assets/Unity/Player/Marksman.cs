@@ -14,6 +14,7 @@ namespace ShallowWater.Unity.Player
         private WalkerController walking;
         private ShoulderedRifle shouldered;
         private Gunfire gunfire;
+        private readonly Aim aim = new Aim();
 
         public Rifle Rifle => rifles.InHand;
         public Rifle Slung => rifles.Slung;
@@ -38,6 +39,7 @@ namespace ShallowWater.Unity.Player
         {
             if (rifles == null) return;
             rifles.Work(Time.deltaTime);
+            gunfire.Work(Rifle, Time.deltaTime);
             var isCarried = shore.IsAshore;
             shouldered.Show(isCarried);
             CanAim = isCarried && !talker.IsTalking && !moorer.IsWorking;
@@ -47,8 +49,16 @@ namespace ShallowWater.Unity.Player
             if (wantsToAim && !IsAiming) Raise();
             if (!wantsToAim && IsAiming) Lower();
             if (!IsAiming) return;
-            shouldered.Aim();
-            if (AimInput.IsFiring()) gunfire.Fire(Rifle, shouldered.Sights);
+            aim.Work(Time.deltaTime, AimInput.IsHoldingTheBreath());
+            shouldered.Aim(aim.Wander);
+            var hasFired = AimInput.IsFiring() && gunfire.Fire(Rifle, shouldered.Sights);
+            if (hasFired) aim.Kick(Rifle);
+        }
+
+        private void LateUpdate()
+        {
+            var isSighting = rifles != null && IsAiming;
+            if (isSighting) shouldered.Sight(aim.Wander);
         }
 
         private bool WantsToAim()
@@ -61,6 +71,7 @@ namespace ShallowWater.Unity.Player
         private void Raise()
         {
             Rifle.Shoulder(isShouldered: true);
+            aim.Raise();
             var hand = moorer.Hand;
             hand.LayDown(walking.Position);
             shouldered.Raise();
@@ -69,7 +80,7 @@ namespace ShallowWater.Unity.Player
         private void Lower()
         {
             Rifle.Shoulder(isShouldered: false);
-            shouldered.Lower();
+            shouldered.Lower(shore.IsAshore);
             var hand = moorer.Hand;
             hand.TakeUp();
         }

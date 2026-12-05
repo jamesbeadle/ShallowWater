@@ -24,6 +24,7 @@ namespace ShallowWater.Tests
         public void ComesToHandLoaded()
         {
             Assert.That(rifle.IsLoaded, Is.True);
+            Assert.That(rifle.IsEmpty, Is.False);
             Assert.That(box.Count, Is.EqualTo(RookRifle.BoxOf));
         }
 
@@ -58,6 +59,7 @@ namespace ShallowWater.Tests
             for (var shot = 0; shot < RookRifle.BoxOf; shot++) FireAndReload();
             Assert.That(box.Count, Is.EqualTo(Empty));
             Assert.That(rifle.IsLoaded, Is.False);
+            Assert.That(rifle.IsEmpty, Is.True);
             rifle.Fire();
             Assert.That(box.Count, Is.EqualTo(Empty));
         }
