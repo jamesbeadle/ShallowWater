@@ -27,7 +27,7 @@ namespace ShallowWater.Unity.World
             var camera = OrbitingCamera();
             boat.AddComponent<ShoreLeave>().Crew(pound, land, camera);
             boat.AddComponent<PocketBook>().Opens(screen, dayAndNight, pound);
-            FarmBootstrap.Begin(boat, scenery, land, camera, screen);
+            FarmBootstrap.Begin(boat, scenery, land, camera, screen, start);
             boat.AddComponent<Hud>().Shows(screen);
             boat.AddComponent<HudClock>().Reads(dayAndNight, screen);
             boat.AddComponent<Radar>().Over(scenery.PeriodMap, camera);

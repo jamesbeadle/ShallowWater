@@ -16,14 +16,21 @@ namespace ShallowWater.Game.Missions
 
         private readonly Flock flock;
 
-        public FarmJob(Flock flock)
+        public FarmJob(Flock flock) : this(flock, FarmJobStage.NotYetAsked)
         {
-            this.flock = flock;
-            Cull = new Cull(flock.Count);
         }
 
-        public FarmJobStage Stage { get; private set; } = FarmJobStage.NotYetAsked;
+        private FarmJob(Flock flock, FarmJobStage stage)
+        {
+            this.flock = flock;
+            Stage = stage;
+            var shotPlaces = flock.ShotPlaces;
+            Cull = new Cull(flock.Count, shotPlaces.Count);
+        }
+
+        public FarmJobStage Stage { get; private set; }
         public Cull Cull { get; }
+        public FarmJobProgress Progress => new FarmJobProgress(Stage, flock.ShotPlaces);
         public Lead Lead => PubLeads.HollandAtTheThreeTuns;
         public bool HasTheLead => Stage == FarmJobStage.Paid;
         public bool IsCulling => Stage == FarmJobStage.Culling;
@@ -37,6 +44,12 @@ namespace ShallowWater.Game.Missions
                 if (Stage == FarmJobStage.Cleared) return AllDown;
                 return HasTheLead ? Lead.Words : string.Empty;
             }
+        }
+
+        public static FarmJob Resumed(Flock flock, FarmJobProgress progress)
+        {
+            flock.Kill(progress.ShotPlaces);
+            return new FarmJob(flock, progress.Stage);
         }
 
         public IReadOnlyList<string> LinesNow()

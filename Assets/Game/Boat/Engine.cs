@@ -6,11 +6,14 @@ namespace ShallowWater.Game.Boat
     {
         private const double StoppedShare = 0.02;
         private const int Ahead = 1;
+        private const double NoTime = 0;
 
         private int direction = Ahead;
         private double stoppedFor;
 
         public double Turns { get; private set; }
+        public bool IsStopped => stoppedFor > NoTime;
+        public EngineState State => new EngineState(Turns, IsStopped);
 
         public void Run(double seconds, ThrottleNotch notch)
         {
@@ -21,6 +24,7 @@ namespace ShallowWater.Game.Boat
                 Reverse(seconds, wanted);
                 return;
             }
+            stoppedFor = NoTime;
             Turns = Eased(Turns, wanted, seconds);
         }
 
@@ -28,10 +32,10 @@ namespace ShallowWater.Game.Boat
         {
             Turns = Eased(Turns, 0, seconds);
             var hasStopped = Math.Abs(Turns) < StoppedShare;
-            stoppedFor = hasStopped ? stoppedFor + seconds : 0;
+            stoppedFor = hasStopped ? stoppedFor + seconds : NoTime;
             if (stoppedFor < BoatHandling.ReversingPauseSeconds) return;
             direction = Math.Sign(wanted);
-            stoppedFor = 0;
+            stoppedFor = NoTime;
         }
 
         private static double Eased(double from, double to, double seconds)
