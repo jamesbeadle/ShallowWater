@@ -26,6 +26,7 @@ namespace ShallowWater.Game.Guns
 
         public int Rounds { get; private set; }
         public override bool IsLoaded => untilReadySeconds <= Ready && HasRounds;
+        public override bool IsEmpty => !HasRounds && !Cartridges.HasAny;
         private bool HasRounds => Rounds > Empty;
         private bool IsChanging => !HasRounds && untilReadySeconds > Ready;
 

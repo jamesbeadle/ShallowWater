@@ -11,10 +11,10 @@ namespace ShallowWater.Unity.World
         private const float LengthMetres = 0.3f;
         private const float CentreAboveTheFeetMetres = 0.12f;
         private const int AlongTheBody = 2;
-        private const float ThrownMetresPerSecond = 1.5f;
+        private const float BlowTakenShare = 0.6f;
         private const float TumbleRadiansPerSecond = 9f;
 
-        public static void Drop(Transform body, Offset aim)
+        public static void Drop(Transform body, Offset blow)
         {
             var fallen = body.gameObject;
             var capsule = fallen.AddComponent<CapsuleCollider>();
@@ -26,7 +26,7 @@ namespace ShallowWater.Unity.World
             weight.mass = MassKilograms;
             weight.collisionDetectionMode = CollisionDetectionMode.Continuous;
             weight.interpolation = RigidbodyInterpolation.Interpolate;
-            weight.AddForce(WorldVectors.Of(aim.Normalised) * ThrownMetresPerSecond, ForceMode.VelocityChange);
+            weight.AddForce(WorldVectors.Of(blow) * BlowTakenShare, ForceMode.Impulse);
             weight.AddTorque(Random.insideUnitSphere * TumbleRadiansPerSecond, ForceMode.VelocityChange);
         }
     }

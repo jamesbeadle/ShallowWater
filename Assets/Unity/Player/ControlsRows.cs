@@ -24,6 +24,7 @@ namespace ShallowWater.Unity.Player
             new HudPrompt("Z", "Shoulder the rifle, or lower it"), new HudPrompt("X", "Change rifle: the other is slung on his back"),
             new HudPrompt(KeyGlyphs.Mouse, "Lay the aim, shouldered"),
             new HudPrompt(KeyGlyphs.Either(Space, KeyGlyphs.LeftMouse), "Fire, shouldered"),
+            new HudPrompt("Shift", "Hold his breath to steady the aim, shouldered"),
             new HudPrompt("M", "The 1900 map"), new HudPrompt("Tab", "The pocket book: kit, job and boat"),
             new HudPrompt(SaveKey, SaveWords),
             new HudPrompt(KeyGlyphs.RightMouse, "Look round"), new HudPrompt(KeyGlyphs.Wheel, "Zoom"),

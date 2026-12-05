@@ -8,6 +8,7 @@ namespace ShallowWater.Game.Guns
         private const int Sides = 10;
         private const int MountSides = 4;
         public const double AxisAboveTheButtMetres = 0.082;
+        public const double AxisAboveTheBoreMetres = AxisAboveTheButtMetres - RifleShapes.BoreAboveTheButtMetres;
         private const double TubeRadiusMetres = 0.0125;
         private const double OcularBellRadiusMetres = 0.016;
         private const double ObjectiveBellRadiusMetres = 0.017;
