@@ -22,11 +22,20 @@ namespace ShallowWater.Unity.Looks
         private static readonly int StartSize = Shader.PropertyToID("_StartSize");
         private static readonly int Grow = Shader.PropertyToID("_Grow");
         private static readonly int Opacity = Shader.PropertyToID("_Opacity");
+        private static readonly int Carried = Shader.PropertyToID("_Carried");
+        private const float LeftWhereItRises = 0;
 
         public static Material Stove()
         {
             var smoke = Made(BoatPalette.StoveSmoke, StoveLifeSeconds, StovePuffs);
             return Billowing(smoke, StoveRiseMetresPerSecond, StoveStartMetres, StoveGrowthMetresPerSecond, StoveOpacity);
+        }
+
+        public static Material StoveOfAMooredBoat()
+        {
+            var smoke = Stove();
+            smoke.SetFloat(Carried, LeftWhereItRises);
+            return smoke;
         }
 
         public static Material Exhaust()

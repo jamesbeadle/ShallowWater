@@ -8,6 +8,7 @@ using ShallowWater.Game.Roads;
 using ShallowWater.Game.Walking;
 using ShallowWater.Game.Woods;
 using ShallowWater.Unity.Map;
+using ShallowWater.Unity.Margins;
 using ShallowWater.Unity.Woods;
 
 namespace ShallowWater.Unity.World
@@ -64,7 +65,8 @@ namespace ShallowWater.Unity.World
             FazeleyChain.Hang();
             var farm = DunstallFarm.Raise(pound);
             var paddock = HopwasPaddock.Raise(pound);
-            var trees = WoodsLayer.Plant(countryside.Standards.Concat(paddock.Trees));
+            var waterside = MarginsLayer.Grow(pound, farm.Yard);
+            var trees = WoodsLayer.Plant(countryside.Standards.Concat(paddock.Trees).Concat(waterside));
             return new Scenery(countryside, periodMap, roads, farm, paddock, trees);
         }
     }

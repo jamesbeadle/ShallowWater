@@ -57,6 +57,8 @@ def streetsIn(tracings: dict[str, dict]) -> tuple[list, list]:
 def innRecord(inn: Inn) -> dict:
     record = areaRecord(flatDecimetres(inn.corners), [])
     record["name"] = inn.name
+    record["hasYard"] = inn.hasYard
+    record.update(inn.look)
     return record
 
 
@@ -78,7 +80,7 @@ def tracedLayer(tracing: dict, tracings: dict[str, dict], inns: list[Inn], obsta
     if INNS in tracing:
         return AREAS, [innRecord(inn) for inn in inns]
     if BLOCKS in tracing:
-        rows = standingRows(tracing, streetsIn(tracings), [inn.corners for inn in inns], obstacles)
+        rows = standingRows(tracing, streetsIn(tracings), [ground for inn in inns for ground in inn.groundTaken()], obstacles)
         return AREAS, [areaRecord(flatDecimetres(row), []) for row in rows]
     return AREAS, [areaRecord(flatDecimetres(metresOf(feature["pixels"])), []) for feature in tracing[AREAS]]
 

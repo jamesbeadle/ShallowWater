@@ -15,8 +15,9 @@ Every shape the game builds is filed under a `Surface` (`Assets/Game/Shapes/Surf
 | Window | box frames and sashes, two-over-two, six-over-six, cottage casements or four panes, in cream, white lead, Brunswick green or brown; old wavy glass, net curtains downstairs and curtains drawn back upstairs | every window, set back in its reveal |
 | Door | four- and six-panel doors with a fanlight, or a ledged plank door with strap hinges; knob, letterbox and worn paint | every front and back door |
 | Hedge | leaf clumps, autumn turning and haws | hedgerows and garden hedges |
-| Foliage | leaf cards turned to face the eye, each a cluster of oak, ash, birch or hazel leaves or pine needle tufts, each tree its own way into autumn, with light through the leaves and a breeze in them | the crowns of every tree and hazel in the woods |
-| Bark | furrowed oak, netted ash, white birch with its black foot and lenticels, pine plates turning orange up the trunk, lichen and moss at the foot | the trunks and limbs of every tree |
+| Foliage | leaf cards turned to face the eye, each a cluster of oak, ash, birch, hazel, alder or willow leaves or pine needle tufts, each tree its own way into autumn, with light through the leaves and a breeze in them | the crowns of every tree and hazel in the woods, and of the alder and willow at the water |
+| Reeds | cards that turn to face the eye about their foot, each a tuft drawn stem by stem: common reed gone to straw with its flag leaves and purple-brown plumes, reedmace with its strap leaves and dark seed heads, sedge in arching tussocks; gusts rolling down the bed and light through the leaves | the reed, reedmace and sedge of the offside margin |
+| Bark | furrowed oak, netted ash, white birch with its black foot and lenticels, pine plates turning orange up the trunk, dark fissured alder, deep-ridged willow, lichen and moss at the foot | the trunks and limbs of every tree |
 | Paintwork | faded panels and coach lines, SPARROW signwritten with roses, roses and castles, diamonds, all under soot, streaks and chipped paint | *Sparrow*'s cabin sides, back doors, cratch, deck board and Buckby cans |
 | Hull Plates | riveted iron plates lapped in strakes, tar, coal dust, rust streaks, scrapes and weed at the waterline | *Sparrow*'s hull |
 | Rope | laid strands, or hair | cloth strings, Turk's heads, the mop, the fender and coiled line, the horse tail |
@@ -24,7 +25,7 @@ Every shape the game builds is filed under a `Surface` (`Assets/Game/Shapes/Surf
 | Railway | ballast, sleepers and rails | both railways |
 | Crops | worked from each field's own direction: pasture with tussocks, the old ridge and furrow of the open fields, rushy water meadow, clover ley, wheat, barley and oat stubble in drilled rows, horse-ploughed furrow slices with the open furrows between the lands, winter wheat just drilled, mangolds, swedes, sugar beet and kale in rows of plants with some rows lifted and heaped, potato ridges half lifted, the rough grass and fallen leaves at the hedge foot, and the trodden dirt of a footpath | every field within a mile of the canal, its headland, its hedge foot and its footpath |
 | Fields | a patchwork of pasture, stubble and plough with hedgerow lines | the countryside beyond the farmland, under everything |
-| Water | ripples, the sky and its clouds reflected, the banks darkening the edges, silt, fallen leaves, and *Sparrow*'s bow wave, her wake along the path she took, the prop wash and churned silt, and her wash breaking on the banks | the canal, the canals beyond the pound, the Tame |
+| Water | ripples, the sky and its clouds reflected, and laid over them the far bank, the woods, the houses and *Sparrow* herself mirrored in the cut and broken up by the ripples and her wash; without the mirror, the banks darkening the edges; silt, fallen leaves, and *Sparrow*'s bow wave, her wake along the path she took, the prop wash and churned silt, and her wash breaking on the banks | the canal, the canals beyond the pound, the Tame |
 | Sky | the sky gradient, sun, glow and a low, nearly unbroken deck of drifting cloud: grey by day, the poster's red and orange at dusk | the skybox |
 | Drizzle | thin grey streaks falling on the wind in a box of air round the eye, fading near and far | the weather, everywhere the camera goes |
 | Grade | exposure, a faint sepia warmth, muted colour, tone curve and a heavy vignette | the finished picture |
@@ -50,7 +51,7 @@ The villages are the houses of 1938 as Hopwas, Whittington and Fazeley had them:
 - Behind a terraced house is its outshut, a scullery under a lean-to roof, paired with its neighbour's (`OutshutShapes`, `LeanToRoof`); cottages may have a full-width one. `DormerShapes` and `DormerRoof` build the dormers and `DoorHood` the hoods.
 - `RunFootings` gives the walker the ground each house actually stands on, so the entries between runs can be walked through.
 - The one-inch sheet drops most small buildings and draws none in Tamworth, Kettlebrook or Wilnecote, so the map tool also lines every road through a village outline with rows on both sides (`tools/map/street_frontage.py`): a town's frontage built up nearly end to end, a village's broken by gardens and paddocks.
-- The old inns stand where the story puts them (`docs/map/traced/inns.json`): the Plough at Huddlesford, the Red Lion and the Tame Otter at Hopwas bridge, the Dog and the Bell in Whittington and the Three Tuns at Fazeley. Each is a `CoachingInn`, a three-bay house twelve to fifteen metres across and taller than its neighbours, limewashed or brick under plain tiles or slate, with a timber sign post at its corner and a painted board hanging from the arm (`InnSign`). `Inns` raises them and `InnsLayer` puts them in the scene.
+- The old inns stand where they stood in 1938 (`docs/map/traced/inns.json`, researched in `docs/map/inns-of-1938.md`): the Plough at Huddlesford, the Swan, the Dog and the Bell at Whittington, the Red Lion and the Chequers at Hopwas bridge, the Three Tuns and the Plough and Harrow at Fazeley, the Park Inn at Kettlebrook and the Anchor at Glascote. Each line of that file gives an inn its own walls, roof, frontage and eaves, and `InnHouse` builds the three-bay house from them. A timber post at its corner carries the hanging board with the inn's picture painted on both faces (`InnSign`), and a black name board over the door carries its name in cream block capitals between gold lines (`InnNameBoard`). The pictures and the lettering are drawn in `docs/art/signs` and painted by `python3 -m tools.signs` into `inn-signs.json` as coats of sign paint, six enamels in all, which `BoardPainting` lays a few millimetres proud of the board; `docs/art/inn-signs.png` shows every board as the game paints it. Behind each inn where the ground is clear is a walled yard with a gateway and a low brick stable range across the back (`InnYard`, `StableRange`). `Inns` raises them and `InnsLayer` puts them in the scene.
 
 ## The rivers
 
@@ -76,6 +77,26 @@ The fields are the farmland of October 1938 within 1.5 kilometres of the pound, 
 
 The ground sheet with the old patchwork drops a few centimetres below the fields and shows only beyond the farmland; M swaps the fields and the patchwork for the period map together.
 
+## The works on the water
+
+Three things close the pound, and each is built of what it was built of in 1938. They are plain C# like everything else, in `Assets/Game/Locks` and `Assets/Game/Obstructions`, measured from a `CutFrame` (`Assets/Game/Pound`): a place on a canal's centre line with the way ahead and the way across, so a wall or a gate is set out in metres ahead and metres from the centre line. `Baulk` (`Assets/Game/Shapes`) saws every squared timber, tapered or not, and the raking brick of the wing walls.
+
+**Glascote bottom lock** (`LockShapes`) is a narrow lock at its true size: a chamber 2.2 metres wide and 22.4 between the gates, rising 2.08 metres, so the lockside stands 2.43 metres above the pound's water. Sparrow's limit is still `Pound.LockGatesAlong`, which is the lock's tail: the bottom gates hang 1.2 metres inside it, where their balance beams swing over the lockside and not over the water.
+
+- `LockWalls` raises the brick chamber walls and the tail and head faces, with stone quoins at the tail corners, a nosed stone coping along the chamber and across both ends, setts on the lockside (`Lockside` says how far each side reaches and how much of it is paved) and grass beyond them on the offside.
+- `LockBatter` grasses the slope down each side, `WingWall` rakes a brick wing wall with its coping down the slope at the offside tail and at both sides of the head, and `TowpathRamp` carries the towpath up beside the tail: sixteen metres of setts behind a stone edge on a brick wall that rises with it, following the pound's own curve.
+- `BottomGates` hangs the pair of mitred gates and `TopGate` the single gate. `GateLeaf` is one leaf from its heel post to its head; `GateFrame` builds the heel and head posts, the upright sheeting board by board on the upstream face and the bars across the downstream face, closer together towards the bottom; `BalanceBeam` lays the tapered beam over the heel post with its iron strap and its end in white lead; `Footboard` hangs the plank a boatman crosses by on its two iron brackets.
+- `PaddleGear` is the rack, the stand with its pinion, the square spindle a windlass fits and the rod down to the paddle. Each bottom gate carries one, and a ground paddle stands on a post either side of the top gate.
+- `LockChamber` builds the cill under the top gate and the upper pound held behind it, with the company's stop-planks dropped across the head; `StrappingPosts` stands the rope-worn timber posts on the towpath side.
+
+The chamber stands empty, at the pound's level, as an unattended lock does once its gates have leaked. The gates stay shut. `LockShapes.Footings` gives the walker the lock and its ramp as ground he cannot cross, because the walker's ground has no heights yet to climb them by.
+
+**The Huddlesford stop-planks** (`StopNarrows`) lie in a narrows: two brick abutments under a stone coping that close the cut to 2.5 metres, with five oak planks (`StopPlank`) dropped between them, each with two iron staples to lift it by, and two spare planks left on bearers on the towpath side. The face of the narrows is `Pound.PlanksAlong`.
+
+**The Fazeley chain** (`ChainAcross`) hangs 25 metres into the Birmingham and Fazeley between two cast-iron posts (`ChainPost`, each with an eye for the chain), sagging to 0.3 metres above the water along `ChainSag`. Every link is a link (`ChainLink`): an oval of iron bar, each turned a quarter to the one before, and the first is padlocked to the towpath-side post (`Padlock`).
+
+In the Unity layer `GlascoteLock`, `HuddlesfordPlanks` and `FazeleyChain` only draw those shapes through `ShapeMeshes.BuildEach` and make them solid. Brick, stone, setts, timber and iron take the looks they have everywhere else; `Surface.WhiteLead` is the one new surface, the worn white paint of the beam ends.
+
 ## Relief
 
 Every look also shapes the light, not just the colour: mortar sits back from the brick, slates step down at their laps, rivets stand proud of the hull, leaf clumps bulge and furrows run across the plough. `Relief.cginc` turns a height in metres into a bent normal from the screen-space change in that height, so no normal maps are needed, and every mesh carries tangents (`ShapeMeshes`) so the bent normal can be handed to Unity's lighting. Fine relief fades with distance like the patterns do, so nothing sparkles far off.
@@ -98,6 +119,43 @@ In the Unity layer, `SparrowModel` launches her with `Riding` (a gentle roll and
 
 Her wake follows where she has been, not where she is pointing. `WakeTrail` keeps the stern's last 24 places, one every 0.6 seconds, with her speed and the engine's work at each, and hands them to the water. `Kelvin.cginc` finds the nearest point of that trail for every patch of water and draws the Kelvin pattern from it: the transverse waves astern, and the diverging arms spreading at 19.5 degrees from the bow, their wavelength set by her speed and their height by its square, dying away over seven seconds. `Wake.cginc` adds the cushion of water heaped at the bow, the prop wash (streaky foam for a few seconds and churned silt for half a minute, as heavy as the engine was working) and foam on the crests when she goes faster than a walk; the water shader breaks the swell into foam where it reaches the banks. Turn her and the wake bends; stop her and it spreads out and settles.
 
+## The boats the strike has trapped
+
+Twelve boats lie on the pound's moorings, tied up since the planks went in: two below Huddlesford Junction, one by Whittington, one above Hopwas bridge and two below it, four above Fazeley Junction and two waiting below Glascote locks. The mooring under Hopwas Hays Wood is left empty, because that one is Granger's. Until each boat has a form of its own they all take *Sparrow*'s, so every one is a motor.
+
+The game's side is plain C# in `Assets/Game/Trapped`:
+
+- `TrappedBerths` is the list: each berth a distance south of a landmark, which way she heads, whose she is (`BoatOwner`: the company's, or a Number One's) and whether her range is lit. Moving, adding or taking away a boat is one line there.
+- `BerthSlot` moves each berth to the nearest place where she lies midway between two bollards, so her bow line leads to the bollard ahead of her stem and her stern line to the one astern of her counter, and no two boats share a bollard.
+- `Lying` lays her along the bank's own line there, not the centreline's, and brings her side to 0.3 metres off the edge, so she sits right on a bend.
+- `MooringUp` makes her lines off with a little slack, between 0.12 and 0.32 metres, a different amount for each boat; `TrappedFleet` is the fleet, and knows which bollards it has left free for the player.
+- `LineSurge` is what a passing boat does to her: a pull that draws her back towards the boat coming and then on after it, rising with the square of its speed and falling with the water between the two hulls. `SurgeOnTheLines` is how she answers: she swings on her lines over about five seconds, and when she reaches the end of her slack she comes up on the line with a jerk. Passed out of gear she barely stirs, at dead slow she ranges a couple of inches, and at full ahead down the middle of the cut every boat on the mooring snatches at her lines.
+- `HullContact` keeps *Sparrow* off them. It runs after `Banks.Keep`, pushes her out through the moored hull's water side or its nearer end, never through the bank, tests her corners against their hulls and their corners against hers, and a running hit sets the moored boat ranging.
+
+In the Unity layer, `Assets/Unity/Trapped`:
+
+- `TrappedBoats.Moor` is called once from `PoundBootstrap`. `TrappedBoatYard` builds each boat under one object, *Boats trapped by the strike*, each named for where she lies.
+- `TrappedBoatParts` makes the meshes once, and every boat shares them and the finishes *Sparrow* has, so twelve boats cost one boat's memory and the looks that allow it are drawn together.
+- The cabin sides are a surface of their own, `PlainCabin`: the same panels, coach lines, engine room doors and porthole, with no name and no roses, so none of them reads SPARROW. Whether they carry fleet lettering or names is still to be decided.
+- `Liveries` gives each her paint through a property block on her own cabin sides, back doors, deck board and cans: the company's boats in *Sparrow*'s red and green, the Number Ones in red and blue or green and grained oak, and all of them cleaner than she is.
+- A boat with her range lit has a `Plume` at her chimney, with `SmokeLook.StoveOfAMooredBoat`: the smoke look leaves a moving boat's smoke behind her, and `_Carried` turns that off for a boat that is not the one moving.
+- `TrappedLines` draws her bow and stern lines with the same rope and the same drape as *Sparrow*'s, over her own deck and the coping, and `Ranging` moves her as `Riding` moves *Sparrow*: a slow roll and heave out of step with her neighbours, the surge along her lines, a rock as she surges, and her lines laid again whenever she has moved.
+- Each has a box round her hull, so the camera and the rifle's sight line stop at her as they do at a wall.
+
+## The mirror in the cut
+
+A still October cut is a mirror, and the pound is one level sheet of water, so the whole scene is drawn a second time, upside down, and the water shows it.
+
+- `WaterMirror` sits on the helm camera (`HelmPicture.Frame` puts it there) and nowhere else, so the Scene view and any other camera keep the painted water. Each frame, once the camera and every figure have settled, it has `MirrorCamera` draw the world as the eye's mirror image under the water would see it: `MirrorMatrices` reflects the helm's view about the water level (`Heights.WaterMetres`) and tilts the near plane to lie along the water, so that nothing under the surface, the hull below her waterline, the bank below its edge, the fields that lie lower than the cut, gets into the picture.
+- `MirrorPicture` is what it draws into: half the helm's pixels each way, no anti-aliasing, and no shadows, haze, drizzle or water drawn (`PictureLayers` keeps the water and the weather out). It clears to nothing, so the picture's alpha says where something stands over the water and where there is only sky. The depth it was drawn with is kept beside it.
+- `MirrorSignal` hands the water shader the picture, its depth and the matrix that turns a stored depth back into metres, for the helm camera's own drawing only. Every one of those shader globals is set from C#; with none of them set the water is exactly the water it was.
+- `Mirror.cginc` reads it. For each patch of water it finds how far beyond the surface the mirrored thing stands, then follows the ray the ripples and the wake actually send back that far and looks again. So a reflection is pinned where a bank or a hull meets the water and sways more the farther off its owner is, as it does on a real cut, and *Sparrow*'s wash tears it. The haze is laid on in the shader for the whole road the light travels, down to the water and on to the thing mirrored, because a tilted near plane spoils the haze Unity would have worked out. What the mirror does not cover is the sky and cloud the water already reflected, drawn as sharply as before, and anything mirrored hides the sun's glint behind it.
+- The mirror is drawn on the High tier and above, which is the web build and everything over it. Medium and below never draw it or make its picture, and keep the banks darkening the edges; change the tier while playing and the mirror comes or goes with it. Water standing above the cut, the trough in the paddock, has no mirror; the Tame, a quarter of a metre lower, borrows the cut's and so shows its banks a little out of place.
+
+`python3 -m tools.mirror` is the same arithmetic in numpy: it shows a point above the water landing in the mirror's picture exactly where the helm sees its mirror image, a point under the water cut away, and the depth coming back out in metres whichever way a platform stores it.
+
+A new thing along the cut needs nothing to be mirrored. A new see-through look has to leave a true alpha behind it, as the smoke does (`Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha`), or the sky will show through its reflection wrongly; and a thing that should not be mirrored goes on the weather layer.
+
 ## The woods
 
 The woods are the ones on the map, planted the way Hopwas Hays and the smaller woods of the pound were in 1938. `WoodPlanting` sets out each wood in `Assets/Game/Woods`:
@@ -111,6 +169,17 @@ The woods are the ones on the map, planted the way Hopwas Hays and the smaller w
 A tree is not a mesh from a file. Each species has a `Habit` (`OakHabits`, `AshHabits`, `BirchHabits`, `PineHabits`, `HazelHabits`): how tall it grows, where the trunk forks, how many limbs it throws and at what angle, how they bend and droop, and how its leaves cluster. `TreeGrowth` grows a tree from a habit and a seed, limb by limb; the trunk flares at its foot and ends in a rounded knuckle where its limbs fork from it, so no cut-off stub stands among them. `TreeForms` keeps the twenty-two forms the woods are planted with, four of the woodland oak that fills most of every wood and two or three of everything else, so a tree is not met again a few paces on. `TreeFigures` draws each form three ways: near, with every branch and every leaf clump; middle, with the main limbs and the clumps merged; and far, with the trunk and a few large clumps.
 
 In the Unity layer, `WoodsRenderer` draws the woods for every camera that looks at them, the game's and the Scene view's. `WoodTiles` lays the trees in 200-metre tiles; for each camera, `WoodView` picks near, middle or far for every tree within 320 metres and far for the tiles beyond, draws nothing past three kilometres, and draws each form as one instanced batch per tile. Only the near and middle trees cast shadows.
+
+## The margins
+
+The offside of the cut is left to grow, as it was in October 1938. The plants and where they stand are plain C# in `Assets/Game/Margins`:
+
+- `Offside` knows where the far bank is wild: every stretch without a hard edge and clear of the arm mouth, less the places `Crossings` finds a road, a railway, the Tame or another canal meeting the cut, and less the landing below Dunstall Farm, which is kept open so that Granger can step ashore and see the gate.
+- `MarginGrowth` says what grows at each place along the bank: reed in beds of a hundred yards or so with breaks in them, reedmace in shorter stands, sedge in tussocks at the water's edge wherever the reed is not thick, and the lines of trees, under which the reed thins for want of light.
+- `MarginPlanting` plants the tufts from `MarginHabits`: reed up to 2.7 metres, tallest in the heart of a bed and shorter at its ends, reedmace to 2.2 and sedge to one. Every tuft stands on the bank slope or the bank top, outside the channel, so the handling of the boat is untouched.
+- `WatersideTrees` plants alder, singly and on coppiced stools, crack willow grown out and leaning, and rows of pollard willows (`AlderHabits`, `WillowHabits`, `WatersideStand`). Each stands on the bank top clear of the water and is turned so that its own lean (`TreeLean`) is over the cut. They join the woods' trees, so they are drawn, shaded and walked round as those are. A pollard is still a pollard far off: a form stands in at a distance only for one of its own species cut the same way.
+
+In the Unity layer `MarginsLayer` grows them, `ReedBeds` gathers the tufts into 200-metre tiles, one mesh to a plant, and `TuftCards` lays each tuft as one card standing on its foot (`CardMesh`, which the woods' leaf cards share). `Reeds.shader` turns the card to the eye, leans it with the gust (`Gusted` in `Wind.cginc`) and draws the plant on it from `MarginPlants.cginc`: six stems to a reed tuft, each with its own height, lean and bow, leaves from the nodes flagging mostly downwind, a plume on about half; straps and headed stalks for reedmace; eleven arching blades for sedge. A stem is never drawn thinner than three quarters of a pixel, so a bed thickens into a mass with distance and does not sparkle; past 110 metres the shader drops tufts by rank and widens the rest, and past a kilometre draws none. `MarginPalette` holds the colours: straw, what is still green, and the heads.
 
 ## Granger
 
@@ -136,4 +205,5 @@ World-space detail would slide over anything that moves, so the boat's looks are
 - The camera renders in HDR with anti-aliasing and hands the frame to `PictureGrade`, which brings it down to the screen.
 - Fog variants are kept (`m_FogStripping: 1` in `GraphicsSettings.asset`) and instancing variants are kept (`m_InstancingStripping: 2`), because every material is made at runtime and a build cannot see which fog mode or instancing it will need.
 - Shadows reach 120 metres on High (the web), 160 on Very High and 220 on Ultra (PC and consoles), in two or four cascades (`QualitySettings.asset`).
+- Two of Unity's built-in layers are used and no new one is made: the water is on *Water* and the drizzle on *TransparentFX* (`PictureLayers`), only so the mirror can leave them out. Nothing else reads a layer.
 - The shaders live in a `Resources` folder so every build carries them, and `LookShaders.Made` names the file when one is missing.

@@ -21,5 +21,11 @@ namespace ShallowWater.Unity.Looks
             paint.SetColor(Primer, BoatPalette.Primer);
             paint.SetColor(LookProperties.SootColour, BoatPalette.Soot);
         }
+
+        public static void Repaint(MaterialPropertyBlock paint, Color frame, Color panel)
+        {
+            paint.SetColor(Frame, frame);
+            paint.SetColor(Panel, panel);
+        }
     }
 }
