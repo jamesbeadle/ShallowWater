@@ -111,6 +111,7 @@ namespace ShallowWater.Game.Shapes
         AlderBark,
         AlderLeaves,
         WillowBark,
-        WillowLeaves
+        WillowLeaves,
+        Rush
     }
 }

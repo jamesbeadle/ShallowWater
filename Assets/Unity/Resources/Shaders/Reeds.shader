@@ -6,7 +6,7 @@ Shader "Shallow Water/Reeds"
         _Worn ("Leaves still green", Color) = (0.4, 0.42, 0.18, 1)
         _Head ("Plumes and seed heads", Color) = (0.27, 0.17, 0.15, 1)
         _StillGreen ("Share still green", Range(0, 1)) = 0.3
-        _Plant ("Plant: 0 reed, 1 reedmace, 2 sedge", Float) = 0
+        _Plant ("Plant: 0 reed, 1 reedmace, 2 sedge, 3 rush", Float) = 0
         _Translucency ("Light through the leaves", Float) = 0.5
         _Sway ("Sway at the top, in metres a metre", Float) = 0.09
         _Cutoff ("Alpha cutoff", Range(0, 1)) = 0.5

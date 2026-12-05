@@ -22,6 +22,19 @@ namespace ShallowWater.Game.Margins
             ShortestMetres = 0.55, TallestMetres = 1.0, NarrowestMetres = 0.9, WidestMetres = 1.3
         };
 
-        public static readonly IReadOnlyList<MarginHabit> All = new[] { Reed, Reedmace, Sedge };
+        public static readonly MarginHabit GrazedSedge = new MarginHabit
+        {
+            Plant = MarginPlant.Sedge, TuftsPerMetre = 1.2, FromTheWaterMetres = 0.08, BandMetres = 0.3,
+            ShortestMetres = 0.3, TallestMetres = 0.6, NarrowestMetres = 0.55, WidestMetres = 0.85
+        };
+
+        public static readonly MarginHabit Rush = new MarginHabit
+        {
+            Plant = MarginPlant.Rush, TuftsPerMetre = 1.5, FromTheWaterMetres = 0.1, BandMetres = 0.42,
+            ShortestMetres = 0.4, TallestMetres = 0.75, NarrowestMetres = 0.5, WidestMetres = 0.75
+        };
+
+        public static readonly IReadOnlyList<MarginHabit> LeftToGrow = new[] { Reed, Reedmace, Sedge };
+        public static readonly IReadOnlyList<MarginHabit> UnderTheTowingLine = new[] { GrazedSedge, Rush };
     }
 }
