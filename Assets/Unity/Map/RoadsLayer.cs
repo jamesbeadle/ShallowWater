@@ -46,7 +46,7 @@ namespace ShallowWater.Unity.Map
             clearings.ClearAroundThePound(pound.Line);
             ClearAroundLayer(MapLayers.Canal, clearings.ClearAroundCanal);
             foreach (var river in RiversLayer.OnTheMap()) clearings.ClearAroundTheRiver(river);
-            ClearAroundLayer(MapLayers.Railway, clearings.ClearAroundTheRailway);
+            foreach (var railway in RailwayLayer.OnTheMap()) clearings.ClearAroundTheRailway(railway);
             foreach (var road in roads) clearings.ClearAroundRoad(road);
             return clearings;
         }

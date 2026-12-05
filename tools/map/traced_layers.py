@@ -9,12 +9,13 @@ import json
 from pathlib import Path
 
 from .curves import smoothThrough
+from .earthworks import earthworkFields, standingClearOf
 from .ground import toDecimetres
 from .inns import INNS, Inn, standingInns
 from .layer_files import areaRecord, lineRecord
 from .courts import COURT, setBackMetresOf
 from .mouths import Joiner, mouthsOn
-from .set_backs import SET_BACK_METRES_BY_LAYER, Obstacle, obstacle
+from .set_backs import SET_BACK_METRES_BY_LAYER, Obstacle
 from .standing_rows import BLOCKS, metresOf, standingRows
 from .street_frontage import Street
 from .watercourses import settledCurves
@@ -26,8 +27,6 @@ VILLAGES = "villages"
 ROADS = "roads"
 SPACING_METRES = 10
 WIDTH = "width"
-POINTS_PER_OBSTACLE = 12
-SHARED_POINT = 1
 
 
 def flatDecimetres(points: list[tuple[float, float]]) -> list[float]:
@@ -38,16 +37,11 @@ def curveOf(feature: dict) -> list[tuple[float, float]]:
     return smoothThrough(metresOf(feature["pixels"]), SPACING_METRES)
 
 
-def piecesOf(curve: list[tuple[float, float]], setBackMetres: float) -> list[Obstacle]:
-    step = POINTS_PER_OBSTACLE - SHARED_POINT
-    return [obstacle(curve[start:start + POINTS_PER_OBSTACLE], setBackMetres) for start in range(0, len(curve) - 1, step)]
-
-
 def obstaclesIn(tracings: dict[str, dict]) -> list[Obstacle]:
     obstacles = []
     for layer in SET_BACK_METRES_BY_LAYER:
         for feature in tracings.get(layer, {}).get(LINES, []):
-            obstacles += piecesOf(curveOf(feature), setBackMetresOf(layer, feature["kind"]))
+            obstacles += standingClearOf(feature, curveOf(feature), setBackMetresOf(layer, feature["kind"]))
     return obstacles
 
 
@@ -72,6 +66,7 @@ def tracedLine(feature: dict, curve: list[tuple[float, float]]) -> dict:
     record = lineRecord(feature["kind"], flatDecimetres(curve))
     if WIDTH in feature:
         record[WIDTH] = feature[WIDTH]
+    record.update(earthworkFields(feature, curve))
     return record
 
 
