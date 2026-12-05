@@ -7,7 +7,7 @@ from __future__ import annotations
 import math
 from typing import NamedTuple
 
-SET_BACK_METRES_BY_LAYER = {"roads": 9.0, "pound": 15.0, "canal": 9.0, "river": 11.0, "railway": 7.0}
+SET_BACK_METRES_BY_LAYER = {"roads": 9.0, "pound": 15.0, "canal": 9.0, "river": 22.0, "railway": 7.0}
 CLEARANCE_BEYOND_THE_SET_BACK_METRES = 0.5
 MOVES_BEFORE_GIVING_UP = 6
 NOTHING = 0.0

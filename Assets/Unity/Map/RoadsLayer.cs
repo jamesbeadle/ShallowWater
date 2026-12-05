@@ -45,7 +45,7 @@ namespace ShallowWater.Unity.Map
             var clearings = new RoadsideClearings();
             clearings.ClearAroundThePound(pound.Line);
             ClearAroundLayer(MapLayers.Canal, clearings.ClearAroundCanal);
-            ClearAroundLayer(MapLayers.River, clearings.ClearAroundTheRiver);
+            foreach (var river in RiversLayer.OnTheMap()) clearings.ClearAroundTheRiver(river);
             ClearAroundLayer(MapLayers.Railway, clearings.ClearAroundTheRailway);
             foreach (var road in roads) clearings.ClearAroundRoad(road);
             FarmsLayer.OpenTheDrives(clearings, pound);

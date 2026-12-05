@@ -9,12 +9,15 @@ import json
 from pathlib import Path
 
 from .curves import smoothThrough
-from .farms import FARMS, Farm, farmRecord, standingFarms
-from .ground import toDecimetres
-from .inns import INNS, Inn, standingInns
+from .ground import flatDecimetres
 from .layer_files import areaRecord, lineRecord
+from .courts import COURT, setBackMetresOf
+from .mouths import Joiner, mouthsOn
 from .set_backs import SET_BACK_METRES_BY_LAYER, Obstacle, obstacle
+from .standing import FARMS, INNS, Standing
 from .standing_rows import BLOCKS, metresOf, standingRows
+from .street_frontage import Street
+from .watercourses import settledCurves
 
 TRACED_FOLDER = Path("docs") / "map" / "traced"
 LINES = "lines"
@@ -22,12 +25,9 @@ AREAS = "areas"
 VILLAGES = "villages"
 ROADS = "roads"
 SPACING_METRES = 10
+WIDTH = "width"
 POINTS_PER_OBSTACLE = 12
 SHARED_POINT = 1
-
-
-def flatDecimetres(points: list[tuple[float, float]]) -> list[float]:
-    return [toDecimetres(coordinate) for point in points for coordinate in point]
 
 
 def curveOf(feature: dict) -> list[tuple[float, float]]:
@@ -41,40 +41,40 @@ def piecesOf(curve: list[tuple[float, float]], setBackMetres: float) -> list[Obs
 
 def obstaclesIn(tracings: dict[str, dict]) -> list[Obstacle]:
     obstacles = []
-    for layer, setBackMetres in SET_BACK_METRES_BY_LAYER.items():
-        features = tracings.get(layer, {}).get(LINES, [])
-        obstacles += [piece for feature in features for piece in piecesOf(curveOf(feature), setBackMetres)]
+    for layer in SET_BACK_METRES_BY_LAYER:
+        for feature in tracings.get(layer, {}).get(LINES, []):
+            obstacles += piecesOf(curveOf(feature), setBackMetresOf(layer, feature["kind"]))
     return obstacles
 
 
 def streetsIn(tracings: dict[str, dict]) -> tuple[list, list]:
     villages = [(area["name"], metresOf(area["pixels"])) for area in tracings.get(VILLAGES, {}).get(AREAS, [])]
-    roads = [(line["name"], curveOf(line)) for line in tracings.get(ROADS, {}).get(LINES, [])]
-    return villages, roads
+    lines = tracings.get(ROADS, {}).get(LINES, [])
+    joiners = {line["name"]: Joiner(curveOf(line), setBackMetresOf(ROADS, line["kind"])) for line in lines}
+    fronted = [line["name"] for line in lines if line["kind"] != COURT]
+    streets = [Street(name, joiners[name].curve, mouthsOn(joiners[name].curve, list(joiners.values()))) for name in fronted]
+    return villages, streets
 
 
-def innRecord(inn: Inn) -> dict:
-    record = areaRecord(flatDecimetres(inn.corners), [])
-    record["name"] = inn.name
-    record["hasYard"] = inn.hasYard
-    record.update(inn.look)
+def tracedLine(feature: dict, curve: list[tuple[float, float]]) -> dict:
+    record = lineRecord(feature["kind"], flatDecimetres(curve))
+    if WIDTH in feature:
+        record[WIDTH] = feature[WIDTH]
     return record
 
 
-class Standing:
-    def __init__(self, inns: list[Inn], farms: list[Farm]):
-        self.inns = inns
-        self.farms = farms
-        self.plots = [ground for inn in inns for ground in inn.groundTaken()] + [farm.corners for farm in farms]
+def tracedLines(features: list[dict]) -> list[dict]:
+    curves = settledCurves(features, SPACING_METRES)
+    return [tracedLine(feature, curve) for feature, curve in zip(features, curves)]
 
 
 def tracedLayer(tracing: dict, tracings: dict[str, dict], standing: Standing, obstacles: list[Obstacle]) -> tuple[str, list[dict]]:
     if LINES in tracing:
-        return LINES, [lineRecord(feature["kind"], flatDecimetres(curveOf(feature))) for feature in tracing[LINES]]
+        return LINES, tracedLines(tracing[LINES])
     if INNS in tracing:
-        return AREAS, [innRecord(inn) for inn in standing.inns]
+        return AREAS, standing.innRecords()
     if FARMS in tracing:
-        return FARMS, [farmRecord(farm) for farm in standing.farms]
+        return FARMS, standing.farmRecords()
     if BLOCKS in tracing:
         rows = standingRows(tracing, streetsIn(tracings), standing.plots, obstacles)
         return AREAS, [areaRecord(flatDecimetres(row), []) for row in rows]
@@ -85,5 +85,5 @@ def tracedLayers(repositoryRoot: Path) -> dict[str, tuple[str, list[dict]]]:
     paths = sorted((repositoryRoot / TRACED_FOLDER).glob("*.json"))
     tracings = {path.stem: json.loads(path.read_text(encoding="utf-8")) for path in paths}
     obstacles = obstaclesIn(tracings)
-    standing = Standing(standingInns(tracings.get(INNS, {}), obstacles), standingFarms(tracings.get(FARMS, {}), obstacles))
+    standing = Standing(tracings, obstacles)
     return {layer: tracedLayer(tracing, tracings, standing, obstacles) for layer, tracing in tracings.items()}

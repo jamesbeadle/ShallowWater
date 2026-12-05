@@ -6,7 +6,7 @@ whether the farm had put up a Dutch barn by 1938. The game reads those words as 
 """
 from __future__ import annotations
 
-from .ground import toDecimetres
+from .ground import flatDecimetres
 from .period_map import pixelPoint
 from .plane import Point, opposite, rightAngleClockwise, stepped
 from .set_backs import Obstacle, setBack
@@ -47,7 +47,6 @@ def standingFarms(tracing: dict, obstacles: list[Obstacle]) -> list[Farm]:
 
 
 def farmRecord(farm: Farm) -> dict:
-    outline = [toDecimetres(coordinate) for corner in farm.corners for coordinate in corner]
-    record = {"name": farm.feature["name"], "outline": outline}
+    record = {"name": farm.feature["name"], "outline": flatDecimetres(farm.corners)}
     record.update({word: farm.feature[word] for word in WHAT_STOOD_THERE})
     return record

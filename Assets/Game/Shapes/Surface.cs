@@ -10,6 +10,8 @@ namespace ShallowWater.Game.Shapes
         Grass,
         Bank,
         River,
+        Brook,
+        RiverShoal,
         Railway,
         MainRoad,
         Road,
@@ -112,6 +114,7 @@ namespace ShallowWater.Game.Shapes
         AlderLeaves,
         WillowBark,
         WillowLeaves,
+        Rush,
         CorrugatedIron,
         BarnShadow
     }
