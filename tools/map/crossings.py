@@ -13,6 +13,7 @@ from __future__ import annotations
 from .ground import groundPoint, toDecimetres
 from .plane import Point
 from .pound_line import Line, crossingsByRoad
+from .traced_curves import curveOf
 
 BRIDGES = "bridges"
 UNBRIDGED = "unbridged"
@@ -62,7 +63,7 @@ def bridgeRecord(entry: dict, along: float, pound: Line, roadNames: list[str]) -
     }
 
 
-def bridgeRecords(tracing: dict, tracings: dict[str, dict], curveOf) -> list[dict]:
+def bridgeRecords(tracing: dict, tracings: dict[str, dict]) -> list[dict]:
     pound = Line(curveOf(tracings[POUND][LINES][0]))
     roads = [(line["name"], curveOf(line)) for line in tracings[ROADS][LINES]]
     crossed = crossingsByRoad(pound, roads)
