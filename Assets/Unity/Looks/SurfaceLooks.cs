@@ -86,13 +86,6 @@ namespace ShallowWater.Unity.Looks
             { Surface.Eyes, PeopleLooks.Eyes },
             { Surface.Cap, PeopleLooks.Cap },
             { Surface.Boots, PeopleLooks.Boots },
-            { Surface.Reeds, ReedLook.Reeds },
-            { Surface.Reedmace, ReedLook.Reedmace },
-            { Surface.Sedge, ReedLook.Sedge },
-            { Surface.AlderBark, BarkLook.Alder },
-            { Surface.AlderLeaves, FoliageLook.Alder },
-            { Surface.WillowBark, BarkLook.Willow },
-            { Surface.WillowLeaves, FoliageLook.Willow },
             { Surface.WoodlandFloor, () => WeatheredLook.Of(WoodsPalette.LeafLitter, Weathering.LeafLitter) },
         };
 
