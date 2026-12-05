@@ -46,6 +46,12 @@ namespace ShallowWater.Game.Fields
             Around(road.Line, RoadSection.ReachOf(road, Roadside.Hedgerow) + BesideTheRoadHedgeMetres);
         }
 
+        public void AroundAYard(GroundPoint middle, double reachMetres)
+        {
+            var clear = new ClearSegment(middle, middle, reachMetres);
+            segments.Add(clear, clear.SouthWest, clear.NorthEast);
+        }
+
         public void AroundBridgeApproach(GroundLine approach, double reachMetres)
         {
             Around(approach, reachMetres);

@@ -50,6 +50,7 @@ namespace ShallowWater.Unity.Map
             foreach (var river in RiversLayer.OnTheMap()) clearings.ClearAroundTheRiver(river);
             ClearAroundLayer(MapLayers.Railway, clearings.ClearAroundTheRailway);
             foreach (var road in roads) clearings.ClearAroundRoad(road);
+            FarmsLayer.OpenTheDrives(clearings, pound);
             return clearings;
         }
 

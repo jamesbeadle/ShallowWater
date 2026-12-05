@@ -22,6 +22,7 @@ namespace ShallowWater.Unity.Player
             var obstacles = new Obstacles();
             obstacles.AddFootprints(Buildings.Footings(MapAreas.ReadIfPresent(MapLayers.Buildings)));
             obstacles.AddFootprints(Inns.Footings(InnSites.ReadIfPresent()));
+            obstacles.AddFootprints(FarmsLayer.Footings());
             obstacles.AddTrunks(TreeTrunks.Standing(scenery.Trees));
             obstacles.AddFootprints(scenery.Footings);
             obstacles.AddFootprints(LockShapes.Footings(pound));

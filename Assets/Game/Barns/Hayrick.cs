@@ -1,11 +1,13 @@
 using ShallowWater.Game.Shapes;
 
-namespace ShallowWater.Game.Farmyard
+namespace ShallowWater.Game.Barns
 {
     public static class Hayrick
     {
         private const int Sides = 16;
-        private const double Radius = FarmyardPlan.RickRadiusMetres;
+        public const double RadiusMetres = 3.2;
+        public const double ApexMetres = 4.6;
+        private const double Radius = RadiusMetres;
         private const double EavesOverhangMetres = 0.3;
         private const double ThatchShoulderShare = 0.62;
         private const double ApexRadiusMetres = 0.15;
@@ -18,7 +20,7 @@ namespace ShallowWater.Game.Farmyard
         private static readonly ProfilePoint[] Thatch =
         {
             new ProfilePoint(Radius + EavesOverhangMetres, 2.8), new ProfilePoint(Radius * ThatchShoulderShare, 3.9),
-            new ProfilePoint(ApexRadiusMetres, FarmyardPlan.RickApexMetres)
+            new ProfilePoint(ApexRadiusMetres, ApexMetres)
         };
 
         public static void Stand(SurfaceShapes shapes, WorldPoint foot)
