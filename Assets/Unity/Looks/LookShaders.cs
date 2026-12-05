@@ -22,6 +22,8 @@ namespace ShallowWater.Unity.Looks
         public const string Fields = "Shallow Water/Fields";
         public const string Crops = "Shallow Water/Crops";
         public const string Water = "Shallow Water/Water";
+        public const string River = "Shallow Water/River";
+        public const string GroundOpening = "Shallow Water/Ground Opening";
         public const string Sky = "Shallow Water/Sky";
         public const string Grade = "Hidden/Shallow Water/Grade";
         public const string Radar = "Hidden/Shallow Water/Radar";

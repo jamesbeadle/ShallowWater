@@ -33,7 +33,7 @@ namespace ShallowWater.Game.Rivers
                 surfaces.Add(Banks[band], SectionSweep.Band(reach.Stations, sections, band));
                 surfaces.Add(Banks[band], SectionSweep.Band(reach.Stations, sections, lastBand - band));
             }
-            surfaces.Add(water.Channel.Water, SectionSweep.Water(reach.Stations, sections, waterBand));
+            surfaces.Add(water.WaterSurface, SectionSweep.Water(reach.Stations, sections, waterBand));
         }
 
         private static List<BandEdge[]> SectionsOf(Reach reach)

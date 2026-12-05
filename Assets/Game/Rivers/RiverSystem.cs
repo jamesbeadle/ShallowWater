@@ -15,7 +15,7 @@ namespace ShallowWater.Game.Rivers
         public static RiverSystem Of(IReadOnlyList<Watercourse> traced)
         {
             var waters = traced.Select(water => JoinedWater.Of(water, traced)).ToList();
-            var drawable = waters.Where(water => water.Shortened.Line.IsDrawable);
+            var drawable = waters.Where(water => water.IsDrawable);
             return new RiverSystem(drawable.Select(water => ReachOf(water, waters)).ToList());
         }
 

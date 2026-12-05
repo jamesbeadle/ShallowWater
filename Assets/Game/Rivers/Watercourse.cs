@@ -1,4 +1,5 @@
 using ShallowWater.Game.Ground;
+using ShallowWater.Game.Shapes;
 
 namespace ShallowWater.Game.Rivers
 {
@@ -19,10 +20,12 @@ namespace ShallowWater.Game.Rivers
         public GroundLine Line { get; }
         public Channel Channel { get; }
         public double WidthMetres { get; }
+        public bool IsDrawable => Line.IsDrawable;
         public bool IsARiver => Kind == LineKinds.River;
         public bool IsABrook => Kind == LineKinds.Brook;
         public double ReachMetres => RiverSection.WidestReachOf(WidthMetres);
         public double WaterMetres => Channel.WaterMetres;
+        public Surface WaterSurface => Channel.Water;
 
         public Watercourse Along(GroundLine shortened)
         {

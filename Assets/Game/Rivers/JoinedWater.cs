@@ -18,6 +18,7 @@ namespace ShallowWater.Game.Rivers
         public Watercourse Traced { get; }
         public Watercourse Shortened { get; }
         public IReadOnlyList<Meeting> Meetings { get; }
+        public bool IsDrawable => Shortened.IsDrawable;
 
         public static JoinedWater Of(Watercourse traced, IReadOnlyList<Watercourse> all)
         {

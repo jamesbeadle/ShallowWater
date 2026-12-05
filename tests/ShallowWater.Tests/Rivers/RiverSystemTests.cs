@@ -9,32 +9,36 @@ namespace ShallowWater.Tests
     {
         private const double Tolerance = 0.01;
         private const double WellUpTheBrookMetres = 100;
+        private const int TheRiver = 0;
+        private const int TheBrook = 1;
 
         private Watercourse river;
         private Reach riverReach;
         private Reach brookReach;
 
         [SetUp]
-        public void JoinTheBrookToTheRiver()
+        public void JoinBrookAndRiver()
         {
             river = Waters.RiverRunningNorth();
             var system = RiverSystem.Of(new[] { river, Waters.BrookFromTheEast() });
-            riverReach = system.Reaches.Single(reach => reach.Water.IsARiver);
-            brookReach = system.Reaches.Single(reach => reach.Water.IsABrook);
+            riverReach = system.Reaches[TheRiver];
+            brookReach = system.Reaches[TheBrook];
         }
 
         [Test]
         public void BrookStopsAtTheBank()
         {
             var mouth = brookReach.Stations[0].Centre;
-            Assert.That(river.Line.DistanceTo(mouth), Is.EqualTo(river.ReachMetres).Within(Tolerance));
+            var line = river.Line;
+            var fromTheRiver = line.DistanceTo(mouth);
+            Assert.That(fromTheRiver, Is.EqualTo(river.ReachMetres).Within(Tolerance));
         }
 
         [Test]
         public void BankOpensForTheBrook()
         {
             var opened = riverReach.Stations.Where(station => station.IsOpenOn(RiverSection.RightSide)).ToList();
-            Assert.That(opened, Is.Not.Empty);
+            Assert.That(opened.Any(), Is.True);
             Assert.That(opened.All(station => IsBesideTheMouth(station)), Is.True);
         }
 
@@ -54,7 +58,7 @@ namespace ShallowWater.Tests
         }
 
         [Test]
-        public void OpenBankLiesAtWaterLevel()
+        public void OpenBankIsWater()
         {
             var opened = riverReach.Stations.First(station => station.IsOpenOn(RiverSection.RightSide));
             var section = RiverSection.Across(river, opened);
@@ -64,7 +68,8 @@ namespace ShallowWater.Tests
         private bool IsBesideTheMouth(Station station)
         {
             var brook = brookReach.Water;
-            var fromTheMouth = System.Math.Abs(station.Centre.North - Waters.BrookMeetsTheRiverAtNorth);
+            var centre = station.Centre;
+            var fromTheMouth = System.Math.Abs(centre.North - Waters.BrookMeetsTheRiverAtNorth);
             return fromTheMouth <= brook.ReachMetres * 2;
         }
     }

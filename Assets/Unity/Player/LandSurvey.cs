@@ -1,3 +1,4 @@
+using System.Linq;
 using ShallowWater.Game.Ground;
 using ShallowWater.Game.Pound;
 using ShallowWater.Game.Walking;
@@ -8,14 +9,12 @@ namespace ShallowWater.Unity.Player
 {
     public static class LandSurvey
     {
-        private const double Halved = 2;
-
         public static Land Of(Pound pound, Scenery scenery)
         {
             var water = new WaterLines();
             water.Add(pound.Line, pound.HalfWidth);
             foreach (var canal in MapLines.ReadIfPresent(MapLayers.Canal)) water.Add(canal, PoundLimits.ChannelHalfWidthMetres);
-            foreach (var river in MapLines.ReadIfPresent(MapLayers.River)) water.Add(river, LineBands.RiverWidthMetres / Halved);
+            foreach (var river in RiversLayer.OnTheMap().Where(course => !course.IsABrook)) water.Add(river.Line, river.ReachMetres);
             var obstacles = new Obstacles();
             obstacles.AddFootprints(Buildings.Footings(MapAreas.ReadIfPresent(MapLayers.Buildings)));
             obstacles.AddFootprints(Inns.Footings(MapAreas.ReadIfPresent(MapLayers.Inns)));

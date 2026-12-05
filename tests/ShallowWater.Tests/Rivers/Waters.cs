@@ -22,7 +22,8 @@ namespace ShallowWater.Tests
 
         public static Watercourse BrookFromTheEast()
         {
-            var points = Enumerable.Range(0, (int)(BrookLengthMetres / StepMetres) + 1).Select(step => new GroundPoint(step * StepMetres, BrookMeetsTheRiverAtNorth));
+            var steps = (int)(BrookLengthMetres / StepMetres);
+            var points = Enumerable.Range(0, steps + 1).Select(step => new GroundPoint(step * StepMetres, BrookMeetsTheRiverAtNorth));
             return new Watercourse(LineKinds.Brook, new GroundLine(points), BrookWidthMetres);
         }
 
