@@ -65,3 +65,7 @@ InitTestScene*.unity*
 /[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Core/Property Providers.meta
 
 __pycache__/
+
+/tests/**/[Bb]in/
+/tests/**/[Oo]bj/
+!/tests/**/*.csproj
