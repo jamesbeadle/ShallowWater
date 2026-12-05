@@ -8,9 +8,8 @@ namespace ShallowWater.Unity.Map
 
         public static void Raise()
         {
-            if (!OptionalLayer.IsPresent(MapLayers.Inns)) return;
-            var footprints = MapAreas.Read(MapLayers.Inns);
-            Solidity.Hardened(ShapeMeshes.BuildEach(LayerName, Inns.Raised(footprints)));
+            var sites = InnSites.ReadIfPresent();
+            Solidity.Hardened(ShapeMeshes.BuildEach(LayerName, Inns.Raised(sites)));
         }
     }
 }

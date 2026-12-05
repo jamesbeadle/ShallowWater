@@ -4,7 +4,7 @@ Two lists. The people of the home pound, who carry the demo and Game 1. Then the
 
 ## The home pound
 
-**Nell Cobbett**, landlady of the Tame Otter. Widowed, forties, runs the pub and the village's information. She likes Granger and does not trust him, in that order. She is the demo's first paying client outside the barracks, and the person who tells him things he did not ask.
+**Nell Cobbett**, landlady of the Chequers. Widowed, forties, runs the pub and the village's information. She likes Granger and does not trust him, in that order. She is the demo's first paying client outside the barracks, and the person who tells him things he did not ask.
 
 **Company Sergeant Major Harry Garner**, Whittington depot. Granger trained him as a cadet in 1921. Now outranks him in every way that counts and knows it does not count. Brings him the work the barracks cannot put on paper: a deserter, a missing rifle, a recruit's father who will not go away. Looks away on the butts. Will one day be asked to look away from something worse and will not.
 
