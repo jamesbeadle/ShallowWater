@@ -28,9 +28,8 @@ namespace ShallowWater.Game.Walking
 
         public GroundPoint Stepped(GroundPoint from, GroundPoint step)
         {
-            var candidates = new[] { from + step, from + new GroundPoint(step.East, 0), from + new GroundPoint(0, step.North) };
-            var open = candidates.Where(IsOpen).ToList();
-            return open.Any() ? open.First() : from;
+            var open = Sidestep.Ways(step).Select(way => from + way).Where(IsOpen);
+            return open.DefaultIfEmpty(from).First();
         }
 
         public double HeightAt(GroundPoint place)
