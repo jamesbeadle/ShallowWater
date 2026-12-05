@@ -8,8 +8,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .curves import smoothThrough
-from .ground import toDecimetres
+from .crossings import BRIDGES, bridgeRecords
 from .inns import INNS, Inn, standingInns
 from .layer_files import areaRecord, lineRecord
 from .courts import COURT, setBackMetresOf
@@ -17,6 +16,7 @@ from .mouths import Joiner, mouthsOn
 from .set_backs import SET_BACK_METRES_BY_LAYER, Obstacle, obstacle
 from .standing_rows import BLOCKS, metresOf, standingRows
 from .street_frontage import Street
+from .traced_curves import SPACING_METRES, curveOf, flatDecimetres
 from .watercourses import settledCurves
 
 TRACED_FOLDER = Path("docs") / "map" / "traced"
@@ -24,18 +24,9 @@ LINES = "lines"
 AREAS = "areas"
 VILLAGES = "villages"
 ROADS = "roads"
-SPACING_METRES = 10
 WIDTH = "width"
 POINTS_PER_OBSTACLE = 12
 SHARED_POINT = 1
-
-
-def flatDecimetres(points: list[tuple[float, float]]) -> list[float]:
-    return [toDecimetres(coordinate) for point in points for coordinate in point]
-
-
-def curveOf(feature: dict) -> list[tuple[float, float]]:
-    return smoothThrough(metresOf(feature["pixels"]), SPACING_METRES)
 
 
 def piecesOf(curve: list[tuple[float, float]], setBackMetres: float) -> list[Obstacle]:
@@ -85,6 +76,8 @@ def tracedLayer(tracing: dict, tracings: dict[str, dict], inns: list[Inn], obsta
         return LINES, tracedLines(tracing[LINES])
     if INNS in tracing:
         return AREAS, [innRecord(inn) for inn in inns]
+    if BRIDGES in tracing:
+        return BRIDGES, bridgeRecords(tracing, tracings)
     if BLOCKS in tracing:
         rows = standingRows(tracing, streetsIn(tracings), [ground for inn in inns for ground in inn.groundTaken()], obstacles)
         return AREAS, [areaRecord(flatDecimetres(row), []) for row in rows]

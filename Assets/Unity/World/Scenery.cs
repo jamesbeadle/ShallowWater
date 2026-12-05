@@ -51,6 +51,7 @@ namespace ShallowWater.Unity.World
 
         public static Scenery Built(Pound pound)
         {
+            BridgesLayer.NarrowThePound(pound);
             var countryside = FieldsLayer.Lay(pound);
             var periodMap = GroundLayer.Lay(countryside.Fields);
             RiversLayer.Lay();
@@ -60,6 +61,7 @@ namespace ShallowWater.Unity.World
             BuildingsLayer.Raise();
             InnsLayer.Raise();
             CanalLayer.Dig(pound);
+            BridgesLayer.Raise(pound);
             HuddlesfordPlanks.Drop(pound);
             GlascoteLock.CloseItsBottomGates(pound);
             FazeleyChain.Hang();

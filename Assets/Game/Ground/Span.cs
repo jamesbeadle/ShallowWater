@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace ShallowWater.Game.Ground
 {
@@ -26,6 +27,23 @@ namespace ShallowWater.Game.Ground
         public bool IsAround(double along)
         {
             return along >= From && along <= To;
+        }
+
+        public IReadOnlyList<Span> Outside(IEnumerable<Span> taken)
+        {
+            var left = new List<Span>();
+            var from = From;
+            foreach (var gap in taken.OrderBy(gap => gap.From))
+            {
+                var open = new Span(from, Math.Min(gap.From, To));
+                var isOpenBeforeIt = gap.From > from;
+                if (isOpenBeforeIt) left.Add(open);
+                from = Math.Max(from, gap.To);
+            }
+            var rest = new Span(from, To);
+            var isAnyLeft = from < To;
+            if (isAnyLeft) left.Add(rest);
+            return left;
         }
 
         public IEnumerable<Span> Pieces(double longestMetres)
