@@ -22,7 +22,7 @@ Every shape the game builds is filed under a `Surface` (`Assets/Game/Shapes/Surf
 | Hull Plates | riveted iron plates lapped in strakes, tar, coal dust, rust streaks, scrapes and weed at the waterline | *Sparrow*'s hull |
 | Rope | laid strands, or hair | cloth strings, Turk's heads, the mop, the fender and coiled line, the horse tail |
 | Smoke | puffs that rise, grow, drift and fade, left behind as the boat moves | the stove chimney, and the Bolinder's exhaust at one puff a second |
-| Railway | ballast, sleepers and rails | both railways |
+| Railway | ballast, sleepers and rails | all three railways |
 | Crops | worked from each field's own direction: pasture with tussocks, the old ridge and furrow of the open fields, rushy water meadow, clover ley, wheat, barley and oat stubble in drilled rows, horse-ploughed furrow slices with the open furrows between the lands, winter wheat just drilled, mangolds, swedes, sugar beet and kale in rows of plants with some rows lifted and heaped, potato ridges half lifted, the rough grass and fallen leaves at the hedge foot, and the trodden dirt of a footpath | every field within a mile of the canal, its headland, its hedge foot and its footpath |
 | Fields | a patchwork of pasture, stubble and plough with hedgerow lines | the countryside beyond the farmland, under everything |
 | Water | ripples, the sky and its clouds reflected, and laid over them the far bank, the woods, the houses and *Sparrow* herself mirrored in the cut and broken up by the ripples and her wash; without the mirror, the banks darkening the edges; silt, fallen leaves, and *Sparrow*'s bow wave, her wake along the path she took, the prop wash and churned silt, and her wash breaking on the banks | the canal, the canals beyond the pound, the Tame |
@@ -72,6 +72,23 @@ The Tame, the Anker, the brooks and the mill streams are shaped in plain C# in `
 - **Reeds and trees.** A `RiverBank` is a waterside like the canal's offside, so the same reed, reedmace, sedge, alder and willow grow along it. Reeds keep off the bank the stream cuts and off a confluence; a brook carries sedge alone; trees stand behind the bank top, and a tree line grows only on the stretches the cattle are kept off, so the grazed meadow bank is mostly bare.
 
 Everything here that lies below the meadow, the reeds included, is drawn with `RiverFinishes`.
+
+## The railways
+
+Three railways are on the map, and `Assets/Game/Railways` builds each the same way from its line in `railway.json`. A line may carry `levels`, the height of its rails above the natural ground beside them at every point; one that carries none runs on the ground. Only the Birmingham to Derby line has them so far (`docs/map/README.md`, "The railway's banks and cuttings").
+
+- `Railway` is the line with its levels. `TrackBed` holds every figure of the cross-section: two tracks 3.4 metres apart, ballast 0.3 metres deep, a cinder cess to 4.5 metres from the middle, and banks battered at one and a half to one. `TrackSection` and `Formation` sweep that section along the line every ten metres. `Railway.shader` still draws the sleepers and rails, once for each track.
+- Where the rails stand above the ground the bank is grass down to its toe. Where they run below it the cutting is built the way the rivers are: its track and slopes are drawn before the ground, and an opening from lip to lip (`RiverFinishes`) leaves the ground out above them. `RailwayShapes` keeps the two apart as `Raised` and `Sunk`.
+- `CrossingFinder` finds every road, canal, river and other railway the line meets, with the angle it meets it at. `RailwayWorks` decides what is built there from the level alone: three metres or more above the ground and the railway is carried over on an `Arcade`; three metres or more below a road and the road is carried over on an `Overbridge`; anything between is a level crossing and nothing is built.
+- An `Arcade` is one or more openings between piers, with jambs, a soffit, flanks, wing walls in line with the abutment, a string course and parapets with stone copings. A road goes through a brick arch with a ring of voussoirs; water or another railway is crossed on a flat iron girder span. The abutments stand parallel to what passes beneath, so a skew crossing gets a skew span.
+- A `Viaduct` is an arcade between two named ends, filled with thirty-foot arches on six-foot piers, with a skew arch wherever a road passes beneath it.
+- An `Overbridge` is a segmental brick arch over both tracks, skewed to the road, with its spandrels filling the cutting from slope to slope and parapets along the road.
+- A brook that passes under a railway is culverted from one foot of the bank to the other, or one lip of the cutting to the other (`RailwayCoverings`), so its headwalls stand clear of the earthwork.
+- The piers' footings go three metres below the ground and are drawn with the cuttings, so a pier standing in a river's channel reaches its bed.
+
+Built on the Birmingham to Derby line, north to south: the bridge carrying the Coton to Amington road over the Wigginton cutting, the girder span over the Trent Valley line at Tamworth station, Bolebridge viaduct (nineteen arches over the Anker and the Glascote road), the girder span over the cut at Kettlebrook, and Watling Street's bridge over the cutting at Wilnecote.
+
+Not built yet: the stations at Tamworth and Wilnecote, the signal boxes and signals, the lineside fences and telegraph, the goods yards and the Kettlebrook sidings, and any train. The other two railways run on the ground with the same double track and no bridges.
 
 ## The fields
 

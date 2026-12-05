@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using ShallowWater.Game.Ground;
 using ShallowWater.Game.Pound;
+using ShallowWater.Game.Railways;
 using ShallowWater.Game.Rivers;
 using ShallowWater.Game.Roads;
 using ShallowWater.Game.Walking;
@@ -14,7 +15,6 @@ namespace ShallowWater.Game.Fields
         private const double BesideTheRiverMetres = 2.5;
         private const double BesideTheRailwayMetres = 4;
         private const double BesideTheRoadHedgeMetres = 1;
-        private const double Half = 0.5;
 
         private readonly PlaceGrid<ClearSegment> segments = new PlaceGrid<ClearSegment>(CellMetres);
         private readonly List<FollowedLine> lines = new List<FollowedLine>();
@@ -36,9 +36,9 @@ namespace ShallowWater.Game.Fields
             Around(river.Line, river.ReachMetres + BesideTheRiverMetres);
         }
 
-        public void AroundTheRailway(GroundLine railway)
+        public void AroundTheRailway(Railway railway)
         {
-            Around(railway, LineBands.RailwayTrackWidthMetres * Half + BesideTheRailwayMetres);
+            Around(railway.Line, railway.ReachMetres + BesideTheRailwayMetres);
         }
 
         public void AroundRoad(Road road)

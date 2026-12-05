@@ -56,8 +56,8 @@ namespace ShallowWater.Unity.World
             var countryside = FieldsLayer.Lay(pound);
             var periodMap = GroundLayer.Lay(countryside.Fields);
             var rivers = RiversLayer.Lay(pound, countryside.Footpaths);
-            LandLinesLayer.Lay(MapLayers.Railway);
             var roads = RoadsLayer.Lay(pound);
+            RailwayLayer.Lay(pound.Line, roads.Roads);
             VillagesLayer.Turf();
             BuildingsLayer.Raise();
             InnsLayer.Raise();

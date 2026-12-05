@@ -9,10 +9,11 @@ import json
 from pathlib import Path
 
 from .crossings import BRIDGES, bridgeRecords
+from .earthworks import earthworkFields, standingClearOf
 from .layer_files import areaRecord, lineRecord
 from .courts import COURT, setBackMetresOf
 from .mouths import Joiner, mouthsOn
-from .set_backs import SET_BACK_METRES_BY_LAYER, Obstacle, obstacle
+from .set_backs import SET_BACK_METRES_BY_LAYER, Obstacle
 from .standing import FARMS, INNS, Standing
 from .standing_rows import BLOCKS, metresOf, standingRows
 from .street_frontage import Street
@@ -25,20 +26,13 @@ AREAS = "areas"
 VILLAGES = "villages"
 ROADS = "roads"
 WIDTH = "width"
-POINTS_PER_OBSTACLE = 12
-SHARED_POINT = 1
-
-
-def piecesOf(curve: list[tuple[float, float]], setBackMetres: float) -> list[Obstacle]:
-    step = POINTS_PER_OBSTACLE - SHARED_POINT
-    return [obstacle(curve[start:start + POINTS_PER_OBSTACLE], setBackMetres) for start in range(0, len(curve) - 1, step)]
 
 
 def obstaclesIn(tracings: dict[str, dict]) -> list[Obstacle]:
     obstacles = []
     for layer in SET_BACK_METRES_BY_LAYER:
         for feature in tracings.get(layer, {}).get(LINES, []):
-            obstacles += piecesOf(curveOf(feature), setBackMetresOf(layer, feature["kind"]))
+            obstacles += standingClearOf(feature, curveOf(feature), setBackMetresOf(layer, feature["kind"]))
     return obstacles
 
 
@@ -55,6 +49,7 @@ def tracedLine(feature: dict, curve: list[tuple[float, float]]) -> dict:
     record = lineRecord(feature["kind"], flatDecimetres(curve))
     if WIDTH in feature:
         record[WIDTH] = feature[WIDTH]
+    record.update(earthworkFields(feature, curve))
     return record
 
 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ShallowWater.Game.Ground;
 using ShallowWater.Game.Pound;
+using ShallowWater.Game.Railways;
 using ShallowWater.Game.Rivers;
 
 namespace ShallowWater.Game.Roads
@@ -35,9 +36,9 @@ namespace ShallowWater.Game.Roads
             ClearAround(river.Line, river.ReachMetres + BesideTheRiverMetres, NotARoad);
         }
 
-        public void ClearAroundTheRailway(GroundLine railway)
+        public void ClearAroundTheRailway(Railway railway)
         {
-            ClearAround(railway, LineBands.RailwayTrackWidthMetres * Half + BesideTheRailwayMetres, NotARoad);
+            ClearAround(railway.Line, railway.ReachMetres + BesideTheRailwayMetres, NotARoad);
         }
 
         public void ClearAroundRoad(Road road)

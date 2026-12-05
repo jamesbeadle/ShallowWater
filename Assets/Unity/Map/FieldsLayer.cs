@@ -31,7 +31,7 @@ namespace ShallowWater.Unity.Map
             keptClear.AroundThePound(pound.Line);
             foreach (var canal in MapLines.ReadIfPresent(MapLayers.Canal)) keptClear.AroundCanal(canal);
             foreach (var river in RiversLayer.OnTheMap()) keptClear.AroundTheRiver(river);
-            foreach (var railway in MapLines.ReadIfPresent(MapLayers.Railway)) keptClear.AroundTheRailway(railway);
+            foreach (var railway in RailwayLayer.OnTheMap()) keptClear.AroundTheRailway(railway);
             foreach (var road in RoadsLayer.OnTheMap()) keptClear.AroundRoad(road);
             FarmsLayer.KeepTheHedgesOff(keptClear, pound);
             foreach (var approach in BridgesLayer.Approaches(pound)) keptClear.AroundBridgeApproach(approach, BridgeApproaches.EmbankmentReachMetres);
