@@ -6,6 +6,8 @@ namespace ShallowWater.Game.Woods
         Ash,
         Birch,
         ScotsPine,
-        Hazel
+        Hazel,
+        Alder,
+        Willow
     }
 }

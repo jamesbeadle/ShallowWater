@@ -56,6 +56,8 @@ def streetsIn(tracings: dict[str, dict]) -> tuple[list, list]:
 def innRecord(inn: Inn) -> dict:
     record = areaRecord(flatDecimetres(inn.corners), [])
     record["name"] = inn.name
+    record["hasYard"] = inn.hasYard
+    record.update(inn.look)
     return record
 
 
@@ -63,7 +65,7 @@ class Standing:
     def __init__(self, inns: list[Inn], farms: list[Farm]):
         self.inns = inns
         self.farms = farms
-        self.plots = [inn.corners for inn in inns] + [farm.corners for farm in farms]
+        self.plots = [ground for inn in inns for ground in inn.groundTaken()] + [farm.corners for farm in farms]
 
 
 def tracedLayer(tracing: dict, tracings: dict[str, dict], standing: Standing, obstacles: list[Obstacle]) -> tuple[str, list[dict]]:

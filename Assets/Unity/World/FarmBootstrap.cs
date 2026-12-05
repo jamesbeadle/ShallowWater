@@ -1,6 +1,6 @@
 using ShallowWater.Game.Farmyard;
-using ShallowWater.Game.Missions;
 using ShallowWater.Game.Paddock;
+using ShallowWater.Game.Saving;
 using ShallowWater.Game.Walking;
 using ShallowWater.Unity.Player;
 using UnityEngine;
@@ -10,13 +10,13 @@ namespace ShallowWater.Unity.World
 {
     public static class FarmBootstrap
     {
-        public static void Begin(GameObject boat, Scenery scenery, Land land, OrbitCamera camera, VisualElement screen)
+        public static void Begin(GameObject boat, Scenery scenery, Land land, OrbitCamera camera, VisualElement screen, GameStart start)
         {
             var shore = boat.GetComponent<ShoreLeave>();
             var farmFlock = FarmyardStock.Stocked(scenery.Farm);
             var paddockFlock = PaddockStock.Stocked(scenery.Paddock);
+            var job = start.FarmJobOn(farmFlock);
             var wildlife = Wildlife.Stocked(new[] { farmFlock, paddockFlock });
-            var job = new FarmJob(farmFlock);
             var yard = scenery.Yard;
             FarmerFigure.Standing(yard, land, shore.Askew);
             var marksman = boat.AddComponent<Marksman>();

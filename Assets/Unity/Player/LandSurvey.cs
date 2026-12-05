@@ -1,4 +1,5 @@
 using ShallowWater.Game.Ground;
+using ShallowWater.Game.Locks;
 using ShallowWater.Game.Pound;
 using ShallowWater.Game.Walking;
 using ShallowWater.Unity.Map;
@@ -18,9 +19,10 @@ namespace ShallowWater.Unity.Player
             foreach (var river in MapLines.ReadIfPresent(MapLayers.River)) water.Add(river, LineBands.RiverWidthMetres / Halved);
             var obstacles = new Obstacles();
             obstacles.AddFootprints(Buildings.Footings(MapAreas.ReadIfPresent(MapLayers.Buildings)));
-            obstacles.AddFootprints(Inns.Footings(MapAreas.ReadIfPresent(MapLayers.Inns)));
+            obstacles.AddFootprints(Inns.Footings(InnSites.ReadIfPresent()));
             obstacles.AddTrunks(TreeTrunks.Standing(scenery.Trees));
             obstacles.AddFootprints(scenery.Footings);
+            obstacles.AddFootprints(LockShapes.Footings(pound));
             obstacles.AddHedges(scenery.Hedges);
             var relief = new Relief(MapAreas.ReadIfPresent(MapLayers.Woods), MapAreas.ReadIfPresent(MapLayers.Villages), scenery.Floors);
             return new Land(pound, water, obstacles, relief);

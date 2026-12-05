@@ -41,6 +41,7 @@ Shader "Shallow Water/Paintwork"
         #define BACK_DOORS 2.0
         #define DIAMONDS 3.0
         #define CAN 4.0
+        #define PLAIN_CABIN_SIDE 5.0
         #define DIAMOND_METRES 0.2
 
         fixed4 _Frame;
@@ -94,6 +95,7 @@ Shader "Shallow Water/Paintwork"
             float middle = (_FirstPanel.x + _FirstPanel.y) * 0.5;
             if (IsDecoration(CABIN_SIDE) && firstInside > 0.0) artwork = NameAndRoses(place, side, middle, _Lettering.rgb, _LetterShade.rgb);
             if (IsDecoration(CABIN_SIDE) && secondInside > 0.0) artwork = EngineRoomSide(place);
+            if (IsDecoration(PLAIN_CABIN_SIDE) && secondInside > 0.0) artwork = EngineRoomSide(place);
             if (IsDecoration(BACK_DOORS) && firstInside > 0.0) artwork = DoorPainting(place, _FirstPanel.xy, _PanelHeights.xy);
             if (IsDecoration(BACK_DOORS) && secondInside > 0.0) artwork = DoorPainting(place, _SecondPanel.xy, _PanelHeights.xy);
             if (IsDecoration(DIAMONDS)) artwork = Laid(artwork, float4(Diamonds(place, DIAMOND_METRES), 1.0), 0.0);

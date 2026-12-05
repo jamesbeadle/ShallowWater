@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ShallowWater.Game.Shapes;
 using ShallowWater.Unity.Looks;
+using ShallowWater.Unity.Picture;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -25,8 +26,15 @@ namespace ShallowWater.Unity.Map
 
         public static List<GameObject> BuildEach(string layerName, SurfaceShapes surfaces)
         {
-            var built = surfaces.BySurface.Select(surface => Build($"{layerName} {surface.Key}", surface.Value, Finishes.For(surface.Key)));
+            var built = surfaces.BySurface.Select(surface => Build($"{layerName} {surface.Key}", surface.Value, surface.Key));
             return built.ToList();
+        }
+
+        private static GameObject Build(string name, Shape shape, Surface surface)
+        {
+            var built = Build(name, shape, Finishes.For(surface));
+            built.layer = PictureLayers.Of(surface);
+            return built;
         }
 
         public static Mesh MeshOf(Shape shape)

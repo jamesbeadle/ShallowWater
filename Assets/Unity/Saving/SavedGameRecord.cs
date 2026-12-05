@@ -15,6 +15,7 @@ namespace ShallowWater.Unity.Saving
         public string place;
         public long savedAtTicks;
         public bool isAutosave;
+        public FarmJobRecord farmJob;
 
         public static SavedGameRecord Of(SavedGame game)
         {
@@ -30,6 +31,7 @@ namespace ShallowWater.Unity.Saving
                 place = game.Place,
                 savedAtTicks = savedAt.Ticks,
                 isAutosave = game.IsAutosave,
+                farmJob = FarmJobRecord.Of(game.FarmJobProgress),
             };
         }
 
@@ -38,7 +40,8 @@ namespace ShallowWater.Unity.Saving
             var position = new GroundPoint(boatEast, boatNorth);
             var time = new TimeOfDay(minutesSinceMidnight);
             var savedAt = new DateTime(savedAtTicks, DateTimeKind.Utc);
-            return new SavedGame(position, boatBearing, time, place, savedAt, isAutosave);
+            var keptFarmJob = farmJob ?? new FarmJobRecord();
+            return new SavedGame(position, boatBearing, time, place, savedAt, isAutosave, keptFarmJob.Progress());
         }
     }
 }
