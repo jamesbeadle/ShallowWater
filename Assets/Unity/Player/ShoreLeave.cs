@@ -1,10 +1,8 @@
 using ShallowWater.Game.Boat;
 using ShallowWater.Game.Mooring;
-using ShallowWater.Game.People;
 using ShallowWater.Game.Pound;
 using ShallowWater.Game.Walking;
 using ShallowWater.Unity.Helm;
-using ShallowWater.Unity.Map;
 using ShallowWater.Unity.World;
 using UnityEngine;
 
@@ -17,8 +15,9 @@ namespace ShallowWater.Unity.Player
         private FigureModel figure;
         private WalkerController walking;
         private OrbitCamera view;
-        private Transform deck;
         private Moorer moorer;
+        private BoatStep step;
+        private HelmStand helm;
 
         public FigureModel Figure => figure;
         public Transform Askew => figure.Root;
@@ -33,7 +32,7 @@ namespace ShallowWater.Unity.Player
             pound = water;
             view = camera;
             boat = GetComponent<BoatController>();
-            deck = GetComponentInChildren<Riding>().transform;
+            var deck = GetComponentInChildren<Riding>().transform;
             figure = FigureModel.Askew();
             var askew = figure.Root;
             walking = askew.gameObject.AddComponent<WalkerController>();
@@ -41,14 +40,19 @@ namespace ShallowWater.Unity.Player
             moorer = gameObject.AddComponent<Moorer>();
             var trapped = boat.Fleet;
             moorer.Ready(figure, walking, new MooringPosts(trapped.BollardsLeftFree(water), ground), new SurfaceBeneath(water, boat.Motion));
-            StepAboard();
+            step = gameObject.AddComponent<BoatStep>();
+            step.Ready(figure, deck);
+            helm = new HelmStand(figure, deck, boat);
+            walking.enabled = false;
+            helm.Take();
+            view.Follow(transform, CameraFraming.AtTheHelm);
         }
 
         private void Update()
         {
-            if (boat == null) return;
+            if (boat == null || step.IsCrossing) return;
             var motion = boat.Motion;
-            if (!IsAshore) HoldTheTiller();
+            if (!IsAshore) helm.Hold();
             CanStepAshore = !IsAshore && Landing.CanStepAshore(motion, pound);
             var isBesideTheHelm = IsAshore && Landing.CanStepAboard(motion, walking.Position);
             var isHoldingTheLine = moorer.IsHoldingTheLine && !moorer.IsWorking;
@@ -66,31 +70,29 @@ namespace ShallowWater.Unity.Player
             var askew = figure.Root;
             askew.SetParent(null, true);
             walking.SetOff(Landing.AshoreFrom(motion, pound), motion.Bearing);
-            walking.enabled = true;
-            moorer.TakeTheLineAshore();
             view.Follow(askew, CameraFraming.Ashore);
+            CanStepAshore = false;
+            moorer.enabled = false;
+            step.Ashore(askew.position, Landed);
+        }
+
+        private void Landed()
+        {
+            walking.SetOff(walking.Position, step.FacingRadians);
+            walking.enabled = true;
+            moorer.enabled = true;
+            moorer.TakeTheLineAshore();
             IsAshore = true;
-            CanStepAboard = false;
         }
 
         private void StepAboard()
         {
             moorer.TakeTheLineAboard();
             walking.enabled = false;
-            var askew = figure.Root;
-            askew.SetParent(deck, false);
-            askew.localPosition = WorldVectors.Of(HelmStance.Feet);
-            askew.localRotation = Quaternion.identity;
-            boat.TakeTheHelm();
-            HoldTheTiller();
             view.Follow(transform, CameraFraming.AtTheHelm);
             IsAshore = false;
-        }
-
-        private void HoldTheTiller()
-        {
-            var holding = TillerHold.At(boat.RudderShare, Time.time);
-            figure.Pose(holding);
+            CanStepAboard = false;
+            step.Aboard(helm.Take);
         }
     }
 }

@@ -13,6 +13,7 @@ namespace ShallowWater.Unity.World
         private const float LowestAboveTheWaterMetres = 0.6f;
         private const float AtOnce = 1f;
 
+        private readonly TrailedPivot trail = new TrailedPivot();
         private Transform target;
         private CameraFraming framing;
         private float yawDegrees;
@@ -46,8 +47,7 @@ namespace ShallowWater.Unity.World
 
         private void Update()
         {
-            if (target == null) return;
-            Turn();
+            if (target != null) Turn();
         }
 
         private void LateUpdate()
@@ -87,8 +87,8 @@ namespace ShallowWater.Unity.World
 
         private void Orbit()
         {
-            var pivot = Pivot;
-            var place = Place;
+            var pivot = trail.Towards(Pivot);
+            var place = pivot - Facing * Vector3.forward * distanceMetres;
             var wanted = CameraClearance.KeptClear(pivot, place);
             wanted.y = Mathf.Max(wanted.y, LowestAboveTheWaterMetres);
             var isPulledIn = wanted != place;

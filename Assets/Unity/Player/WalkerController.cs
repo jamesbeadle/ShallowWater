@@ -9,6 +9,7 @@ namespace ShallowWater.Unity.Player
     public sealed class WalkerController : MonoBehaviour
     {
         private readonly Walker walker = new Walker(new GroundPoint(0, 0), 0);
+        private readonly Footing footing = new Footing();
         private Land land;
         private FigureModel figure;
         private OrbitCamera view;
@@ -16,7 +17,6 @@ namespace ShallowWater.Unity.Player
         private double cycleShare;
 
         private const double ClosestToFaceMetres = 0.05;
-        private const double Still = 0;
         private const double WholeCycle = 1;
 
         public GroundPoint Position => walker.Position;
@@ -33,6 +33,7 @@ namespace ShallowWater.Unity.Player
         public void SetOff(GroundPoint place, double bearing)
         {
             walker.StandAt(place, bearing);
+            footing.StandOn(land.HeightAt(place));
             Place();
         }
 
@@ -52,7 +53,7 @@ namespace ShallowWater.Unity.Player
         public void Stand()
         {
             walker.StandAt(walker.Position, walker.Bearing);
-            Stride = Gait.At(cycleShare, Still, Still, Time.time);
+            Stride = Gait.At(cycleShare, walker.Travel, Time.time);
             figure.Pose(Stride);
             Place();
         }
@@ -62,9 +63,9 @@ namespace ShallowWater.Unity.Player
             var seconds = Time.deltaTime;
             if (land == null || seconds <= 0) return;
             walker.Stride(seconds, WalkInput.Wish(view.YawDegrees), WalkInput.IsRunning(), land, tether);
-            var speed = walker.SpeedMetresPerSecond;
-            cycleShare = (cycleShare + Gait.CyclesPerSecond(speed) * seconds) % WholeCycle;
-            Stride = Gait.At(cycleShare, speed, walker.TurnRadiansPerSecond, Time.time);
+            footing.Settle(seconds, land.HeightAt(walker.Position));
+            cycleShare = (cycleShare + Gait.CyclesPerSecond(walker.SpeedMetresPerSecond) * seconds) % WholeCycle;
+            Stride = Gait.At(cycleShare, walker.Travel, Time.time);
             figure.Pose(Stride);
             Place();
         }
@@ -72,7 +73,7 @@ namespace ShallowWater.Unity.Player
         private void Place()
         {
             var position = walker.Position;
-            transform.position = new Vector3((float)position.East, (float)land.HeightAt(position), (float)position.North);
+            transform.position = new Vector3((float)position.East, (float)footing.HeightMetres, (float)position.North);
             transform.rotation = Quaternion.Euler(0, (float)walker.Bearing * Mathf.Rad2Deg, 0);
         }
     }
