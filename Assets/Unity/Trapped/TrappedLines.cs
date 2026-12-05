@@ -1,4 +1,3 @@
-using ShallowWater.Game.Boat;
 using ShallowWater.Game.Mooring;
 using ShallowWater.Game.Trapped;
 using ShallowWater.Unity.World;
@@ -11,29 +10,26 @@ namespace ShallowWater.Unity.Trapped
         private const string BowLineName = "Bow line";
         private const string SternLineName = "Stern line";
 
+        private readonly MooredBoat boat;
         private readonly RopeMesh bow;
         private readonly RopeMesh stern;
         private readonly SurfaceBeneath beneath;
 
-        public TrappedLines(Transform ashore, SurfaceBeneath surfaceBeneath)
+        public TrappedLines(Transform ashore, SurfaceBeneath surfaceBeneath, MooredBoat mooredBoat)
         {
+            boat = mooredBoat;
             beneath = surfaceBeneath;
             bow = new RopeMesh(BowLineName, ashore);
             stern = new RopeMesh(SternLineName, ashore);
         }
 
-        public void Lay(MooredBoat boat)
+        public void Lay()
         {
             var hull = boat.Hull;
             var lines = boat.Lines;
-            Lay(bow, MooringLine.Bow, hull, lines.Bow);
-            Lay(stern, MooringLine.Stern, hull, lines.Stern);
-        }
-
-        private void Lay(RopeMesh rope, MooringLine line, BoatMotion hull, LaidLine laid)
-        {
-            var onTheBoat = LineEnds.OnTheBoat(line, hull, laid.Anchor);
-            rope.Lay(MooringLineShape.MadeFast(onTheBoat, laid, beneath));
+            var sternLine = lines.Stern;
+            bow.Lay(MooringLineShape.MadeFast(BoatLineEnds.Bow(hull), lines.Bow, beneath));
+            stern.Lay(MooringLineShape.MadeFast(BoatLineEnds.Stern(hull, boat.Form, sternLine.Anchor), sternLine, beneath));
         }
     }
 }

@@ -42,7 +42,7 @@ namespace ShallowWater.Tests
         [Test]
         public void LinesLeadForeAndAft()
         {
-            foreach (var boat in fleet.Boats)
+            foreach (var boat in fleet.Boats.Where(boat => boat.IsAshore))
             {
                 var bowBollard = HullPoint.On(boat.Hull, boat.Bollards.First());
                 var sternBollard = HullPoint.On(boat.Hull, boat.Bollards.Last());

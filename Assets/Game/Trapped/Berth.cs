@@ -7,20 +7,31 @@ namespace ShallowWater.Game.Trapped
         public const double HeadedSouth = 1;
         public const double HeadedNorth = -1;
 
-        public Berth(Landmark landmark, double metresSouth, double heading, BoatOwner owner, Stove stove)
+        private const bool HasAButty = true;
+        private const bool LiesAlone = false;
+
+        public Berth(Landmark landmark, double metresSouth, double heading, Craft craft)
+            : this(new BerthPlace(landmark, metresSouth, heading), craft, default, LiesAlone)
         {
-            Landmark = landmark;
-            MetresSouth = metresSouth;
-            Heading = heading;
-            Owner = owner;
-            IsRangeLit = stove == Stove.Lit;
         }
 
-        public Landmark Landmark { get; }
-        public double MetresSouth { get; }
-        public double Heading { get; }
-        public BoatOwner Owner { get; }
-        public bool IsRangeLit { get; }
-        public bool IsHeadedSouth => Heading == HeadedSouth;
+        private Berth(BerthPlace place, Craft craft, Craft butty, bool hasAButtyAbreast)
+        {
+            Place = place;
+            Craft = craft;
+            Butty = butty;
+            HasAButtyAbreast = hasAButtyAbreast;
+        }
+
+        public BerthPlace Place { get; }
+        public Craft Craft { get; }
+        public Craft Butty { get; }
+        public bool HasAButtyAbreast { get; }
+        public double Heading => Place.Heading;
+
+        public Berth WithAbreast(Craft butty)
+        {
+            return new Berth(Place, Craft, butty, HasAButty);
+        }
     }
 }

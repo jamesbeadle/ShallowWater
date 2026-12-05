@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using ShallowWater.Game.Boat;
 using ShallowWater.Game.Ground;
 
@@ -6,37 +7,45 @@ namespace ShallowWater.Game.Trapped
 {
     public sealed class MooredBoat
     {
-        private const double NoPull = 0;
-
-        private readonly SurgeOnTheLines surge;
+        private readonly Craft craft;
+        private readonly BerthSurge surge;
         private double rangedMetres;
 
-        public MooredBoat(BoatMotion hull, Berth berth, double waterSide, MooredLines lines)
+        private MooredBoat(BoatMotion hull, Craft craft, double waterSide, BerthSurge surge)
         {
             Hull = hull;
-            Owner = berth.Owner;
-            IsRangeLit = berth.IsRangeLit;
+            this.craft = craft;
             WaterSide = waterSide;
-            Lines = lines;
-            surge = new SurgeOnTheLines(lines.SlackMetres);
+            this.surge = surge;
+        }
+
+        public static MooredBoat Ashore(BoatMotion hull, Craft craft, MooredLines lines, BerthSurge surge)
+        {
+            return new MooredBoat(hull, craft, lines.WaterSide, surge) { Lines = lines, IsAshore = true };
+        }
+
+        public static MooredBoat Abreast(BoatMotion hull, Craft craft, MooredBoat inside)
+        {
+            return new MooredBoat(hull, craft, inside.WaterSide, inside.surge) { MadeFastTo = inside };
         }
 
         public BoatMotion Hull { get; }
-        public BoatOwner Owner { get; }
-        public bool IsRangeLit { get; }
+        public string Name => craft.Name;
+        public BoatForm Form => craft.Form;
+        public BoatOwner Owner => craft.Owner;
+        public bool IsRangeLit => craft.IsRangeLit;
         public double WaterSide { get; }
-        public MooredLines Lines { get; }
-        public IEnumerable<GroundPoint> Bollards => Lines.Bollards;
+        public bool IsAshore { get; private set; }
+        public MooredLines Lines { get; private set; }
+        public MooredBoat MadeFastTo { get; private set; }
+        public IEnumerable<GroundPoint> Bollards => IsAshore ? Lines.Bollards : Enumerable.Empty<GroundPoint>();
         public bool IsStirring => !surge.IsStill;
         public double RangedMetres => surge.Metres;
         public double RangingMetresPerSecond => surge.MetresPerSecond;
 
         public void Range(double seconds, BoatMotion passing)
         {
-            var isPassingClose = Hull.Position.DistanceTo(passing.Position) < LineSurge.ReachMetres;
-            if (!isPassingClose && surge.IsStill) return;
-            var pull = isPassingClose ? LineSurge.PullAlong(Hull, passing) : NoPull;
-            surge.Advance(seconds, pull);
+            if (IsAshore) surge.Range(seconds, passing);
             Hull.Shift(Hull.Heading * (surge.Metres - rangedMetres));
             rangedMetres = surge.Metres;
         }

@@ -10,6 +10,8 @@ namespace ShallowWater.Unity.Trapped
 
         private static readonly Livery Company = new Livery(BoatPalette.CabinFrame, BoatPalette.CabinPanel, WorkedHard);
 
+        private static readonly Livery CoalMerchant = new Livery(BoatPalette.NumberOneGreen, BoatPalette.NumberOneRed, WorkedHard);
+
         private static readonly Livery[] NumberOnes =
         {
             new Livery(BoatPalette.NumberOneRed, BoatPalette.NumberOneBlue, KeptProud),
@@ -18,8 +20,9 @@ namespace ShallowWater.Unity.Trapped
 
         public static Livery Of(BoatOwner owner, int order)
         {
-            var isTheCompanys = owner == BoatOwner.Company;
-            return isTheCompanys ? Company : NumberOnes[order % NumberOnes.Length];
+            if (owner == BoatOwner.Company) return Company;
+            if (owner == BoatOwner.CoalMerchant) return CoalMerchant;
+            return NumberOnes[order % NumberOnes.Length];
         }
     }
 }

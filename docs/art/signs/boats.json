@@ -1,0 +1,15 @@
+{"note":"What is lettered on the cabin side of each boat the strike has trapped: her owner on the top line and her name beneath. The name is the one her berth carries in Assets/Game/Trapped/TrappedBerths.cs. A boat that is painted out shows fresh paint over both lines with the old lettering ghosting through.","boats":[
+{"name":"PROVIDENCE","owner":"J. HARNETT BEDWORTH","isPaintedOut":false},
+{"name":"LINNET","owner":"FELLOWS MORTON & CLAYTON LTD","isPaintedOut":true},
+{"name":"PEACOCK","owner":"FELLOWS MORTON & CLAYTON LTD","isPaintedOut":false},
+{"name":"ELIZABETH","owner":"W. BRAY POLESWORTH","isPaintedOut":false},
+{"name":"BREAM","owner":"FELLOWS MORTON & CLAYTON LTD","isPaintedOut":false},
+{"name":"MAYFLOWER","owner":"T. TOON ATHERSTONE","isPaintedOut":false},
+{"name":"DORY","owner":"FELLOWS MORTON & CLAYTON LTD","isPaintedOut":false},
+{"name":"KILDARE","owner":"FELLOWS MORTON & CLAYTON LTD","isPaintedOut":false},
+{"name":"SHAD","owner":"FELLOWS MORTON & CLAYTON LTD","isPaintedOut":false},
+{"name":"FOUR SISTERS","owner":"E. WELLAND NUNEATON","isPaintedOut":false},
+{"name":"LAMPREY","owner":"FELLOWS MORTON & CLAYTON LTD","isPaintedOut":false},
+{"name":"ROSE","owner":"A. ALDRIDGE FAZELEY","isPaintedOut":false},
+{"name":"BEATTY","owner":"SAMUEL BARLOW COAL CO. LTD","isPaintedOut":false}
+]}
