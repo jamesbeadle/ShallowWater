@@ -102,6 +102,8 @@ namespace ShallowWater.Game.Shapes
         SignGold,
         SignRed,
         SignGreen,
-        SignBlue
+        SignBlue,
+        PlainCabin,
+        WhiteLead
     }
 }

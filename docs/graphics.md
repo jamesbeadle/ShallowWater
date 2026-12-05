@@ -65,6 +65,26 @@ The fields are the farmland of October 1938 within 1.5 kilometres of the pound, 
 
 The ground sheet with the old patchwork drops a few centimetres below the fields and shows only beyond the farmland; M swaps the fields and the patchwork for the period map together.
 
+## The works on the water
+
+Three things close the pound, and each is built of what it was built of in 1938. They are plain C# like everything else, in `Assets/Game/Locks` and `Assets/Game/Obstructions`, measured from a `CutFrame` (`Assets/Game/Pound`): a place on a canal's centre line with the way ahead and the way across, so a wall or a gate is set out in metres ahead and metres from the centre line. `Baulk` (`Assets/Game/Shapes`) saws every squared timber, tapered or not, and the raking brick of the wing walls.
+
+**Glascote bottom lock** (`LockShapes`) is a narrow lock at its true size: a chamber 2.2 metres wide and 22.4 between the gates, rising 2.08 metres, so the lockside stands 2.43 metres above the pound's water. Sparrow's limit is still `Pound.LockGatesAlong`, which is the lock's tail: the bottom gates hang 1.2 metres inside it, where their balance beams swing over the lockside and not over the water.
+
+- `LockWalls` raises the brick chamber walls and the tail and head faces, with stone quoins at the tail corners, a nosed stone coping along the chamber and across both ends, setts on the lockside (`Lockside` says how far each side reaches and how much of it is paved) and grass beyond them on the offside.
+- `LockBatter` grasses the slope down each side, `WingWall` rakes a brick wing wall with its coping down the slope at the offside tail and at both sides of the head, and `TowpathRamp` carries the towpath up beside the tail: sixteen metres of setts behind a stone edge on a brick wall that rises with it, following the pound's own curve.
+- `BottomGates` hangs the pair of mitred gates and `TopGate` the single gate. `GateLeaf` is one leaf from its heel post to its head; `GateFrame` builds the heel and head posts, the upright sheeting board by board on the upstream face and the bars across the downstream face, closer together towards the bottom; `BalanceBeam` lays the tapered beam over the heel post with its iron strap and its end in white lead; `Footboard` hangs the plank a boatman crosses by on its two iron brackets.
+- `PaddleGear` is the rack, the stand with its pinion, the square spindle a windlass fits and the rod down to the paddle. Each bottom gate carries one, and a ground paddle stands on a post either side of the top gate.
+- `LockChamber` builds the cill under the top gate and the upper pound held behind it, with the company's stop-planks dropped across the head; `StrappingPosts` stands the rope-worn timber posts on the towpath side.
+
+The chamber stands empty, at the pound's level, as an unattended lock does once its gates have leaked. The gates stay shut. `LockShapes.Footings` gives the walker the lock and its ramp as ground he cannot cross, because the walker's ground has no heights yet to climb them by.
+
+**The Huddlesford stop-planks** (`StopNarrows`) lie in a narrows: two brick abutments under a stone coping that close the cut to 2.5 metres, with five oak planks (`StopPlank`) dropped between them, each with two iron staples to lift it by, and two spare planks left on bearers on the towpath side. The face of the narrows is `Pound.PlanksAlong`.
+
+**The Fazeley chain** (`ChainAcross`) hangs 25 metres into the Birmingham and Fazeley between two cast-iron posts (`ChainPost`, each with an eye for the chain), sagging to 0.3 metres above the water along `ChainSag`. Every link is a link (`ChainLink`): an oval of iron bar, each turned a quarter to the one before, and the first is padlocked to the towpath-side post (`Padlock`).
+
+In the Unity layer `GlascoteLock`, `HuddlesfordPlanks` and `FazeleyChain` only draw those shapes through `ShapeMeshes.BuildEach` and make them solid. Brick, stone, setts, timber and iron take the looks they have everywhere else; `Surface.WhiteLead` is the one new surface, the worn white paint of the beam ends.
+
 ## Relief
 
 Every look also shapes the light, not just the colour: mortar sits back from the brick, slates step down at their laps, rivets stand proud of the hull, leaf clumps bulge and furrows run across the plough. `Relief.cginc` turns a height in metres into a bent normal from the screen-space change in that height, so no normal maps are needed, and every mesh carries tangents (`ShapeMeshes`) so the bent normal can be handed to Unity's lighting. Fine relief fades with distance like the patterns do, so nothing sparkles far off.
@@ -86,6 +106,29 @@ Every look also shapes the light, not just the colour: mortar sits back from the
 In the Unity layer, `SparrowModel` launches her with `Riding` (a gentle roll and heave, squatting with speed and heeling as she swings), `WakeSignal` (which tells the water and the smoke where the boat is, how fast she is going and how hard the engine is working), `WakeTrail`, `EngineSound` and two `Plume`s of smoke.
 
 Her wake follows where she has been, not where she is pointing. `WakeTrail` keeps the stern's last 24 places, one every 0.6 seconds, with her speed and the engine's work at each, and hands them to the water. `Kelvin.cginc` finds the nearest point of that trail for every patch of water and draws the Kelvin pattern from it: the transverse waves astern, and the diverging arms spreading at 19.5 degrees from the bow, their wavelength set by her speed and their height by its square, dying away over seven seconds. `Wake.cginc` adds the cushion of water heaped at the bow, the prop wash (streaky foam for a few seconds and churned silt for half a minute, as heavy as the engine was working) and foam on the crests when she goes faster than a walk; the water shader breaks the swell into foam where it reaches the banks. Turn her and the wake bends; stop her and it spreads out and settles.
+
+## The boats the strike has trapped
+
+Twelve boats lie on the pound's moorings, tied up since the planks went in: two below Huddlesford Junction, one by Whittington, one above Hopwas bridge and two below it, four above Fazeley Junction and two waiting below Glascote locks. The mooring under Hopwas Hays Wood is left empty, because that one is Granger's. Until each boat has a form of its own they all take *Sparrow*'s, so every one is a motor.
+
+The game's side is plain C# in `Assets/Game/Trapped`:
+
+- `TrappedBerths` is the list: each berth a distance south of a landmark, which way she heads, whose she is (`BoatOwner`: the company's, or a Number One's) and whether her range is lit. Moving, adding or taking away a boat is one line there.
+- `BerthSlot` moves each berth to the nearest place where she lies midway between two bollards, so her bow line leads to the bollard ahead of her stem and her stern line to the one astern of her counter, and no two boats share a bollard.
+- `Lying` lays her along the bank's own line there, not the centreline's, and brings her side to 0.3 metres off the edge, so she sits right on a bend.
+- `MooringUp` makes her lines off with a little slack, between 0.12 and 0.32 metres, a different amount for each boat; `TrappedFleet` is the fleet, and knows which bollards it has left free for the player.
+- `LineSurge` is what a passing boat does to her: a pull that draws her back towards the boat coming and then on after it, rising with the square of its speed and falling with the water between the two hulls. `SurgeOnTheLines` is how she answers: she swings on her lines over about five seconds, and when she reaches the end of her slack she comes up on the line with a jerk. Passed out of gear she barely stirs, at dead slow she ranges a couple of inches, and at full ahead down the middle of the cut every boat on the mooring snatches at her lines.
+- `HullContact` keeps *Sparrow* off them. It runs after `Banks.Keep`, pushes her out through the moored hull's water side or its nearer end, never through the bank, tests her corners against their hulls and their corners against hers, and a running hit sets the moored boat ranging.
+
+In the Unity layer, `Assets/Unity/Trapped`:
+
+- `TrappedBoats.Moor` is called once from `PoundBootstrap`. `TrappedBoatYard` builds each boat under one object, *Boats trapped by the strike*, each named for where she lies.
+- `TrappedBoatParts` makes the meshes once, and every boat shares them and the finishes *Sparrow* has, so twelve boats cost one boat's memory and the looks that allow it are drawn together.
+- The cabin sides are a surface of their own, `PlainCabin`: the same panels, coach lines, engine room doors and porthole, with no name and no roses, so none of them reads SPARROW. Whether they carry fleet lettering or names is still to be decided.
+- `Liveries` gives each her paint through a property block on her own cabin sides, back doors, deck board and cans: the company's boats in *Sparrow*'s red and green, the Number Ones in red and blue or green and grained oak, and all of them cleaner than she is.
+- A boat with her range lit has a `Plume` at her chimney, with `SmokeLook.StoveOfAMooredBoat`: the smoke look leaves a moving boat's smoke behind her, and `_Carried` turns that off for a boat that is not the one moving.
+- `TrappedLines` draws her bow and stern lines with the same rope and the same drape as *Sparrow*'s, over her own deck and the coping, and `Ranging` moves her as `Riding` moves *Sparrow*: a slow roll and heave out of step with her neighbours, the surge along her lines, a rock as she surges, and her lines laid again whenever she has moved.
+- Each has a box round her hull, so the camera and the rifle's sight line stop at her as they do at a wall.
 
 ## The mirror in the cut
 

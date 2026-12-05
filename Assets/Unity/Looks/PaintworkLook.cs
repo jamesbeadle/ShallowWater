@@ -10,6 +10,7 @@ namespace ShallowWater.Unity.Looks
         private const float BackDoorsDecoration = 2;
         private const float DiamondsDecoration = 3;
         private const float CanDecoration = 4;
+        private const float PlainCabinSideDecoration = 5;
         private const float CabinSoot = 0.45f;
         private const float DoorSoot = 0.55f;
         private const float CratchSoot = 0.5f;
@@ -27,10 +28,20 @@ namespace ShallowWater.Unity.Looks
 
         public static Material CabinSides()
         {
+            return CabinSides(CabinSideDecoration);
+        }
+
+        public static Material PlainCabinSides()
+        {
+            return CabinSides(PlainCabinSideDecoration);
+        }
+
+        private static Material CabinSides(float decoration)
+        {
             var inset = SparrowForm.PanelInsetMetres;
             var cabin = Span(SparrowForm.CabinBackAlong + inset, SparrowForm.EngineRoomAlong - inset);
             var engineRoom = Span(SparrowForm.EngineRoomAlong + inset, SparrowForm.CabinFrontAlong - inset);
-            var panels = Painted(CabinSideDecoration, CabinSoot, CabinFade);
+            var panels = Painted(decoration, CabinSoot, CabinFade);
             return Panelled(panels, cabin, engineRoom, Span(SparrowForm.PanelFootMetres, SparrowForm.PanelTopMetres));
         }
 

@@ -43,6 +43,7 @@ namespace ShallowWater.Unity.Looks
             { Surface.RidgeTiles, () => WeatheredLook.Of(BuildingPalette.RidgeTiles, Weathering.Terracotta) },
             { Surface.ChimneyPot, () => WeatheredLook.Of(BuildingPalette.ChimneyPot, Weathering.Terracotta) },
             { Surface.Timber, () => WeatheredLook.Of(BuildingPalette.Timber, Weathering.Timber) },
+            { Surface.WhiteLead, () => WeatheredLook.Of(BuildingPalette.WhiteLead, Weathering.Enamel) },
             { Surface.SignBoard, () => WeatheredLook.Of(BuildingPalette.SignBoard, Weathering.Timber) },
             { Surface.SignBlack, () => WeatheredLook.Of(BuildingPalette.SignBlack, Weathering.Enamel) },
             { Surface.SignCream, () => WeatheredLook.Of(BuildingPalette.SignCream, Weathering.Enamel) },
@@ -54,6 +55,7 @@ namespace ShallowWater.Unity.Looks
             { Surface.RubbingStrake, () => WeatheredLook.Aboard(BoatPalette.Strakes, Weathering.Tarred, BoatSoot.Light) },
             { Surface.Deck, () => WeatheredLook.Aboard(BoatPalette.Deck, Weathering.Timber, BoatSoot.Heavy) },
             { Surface.Cabin, PaintworkLook.CabinSides },
+            { Surface.PlainCabin, PaintworkLook.PlainCabinSides },
             { Surface.BackDoors, PaintworkLook.BackDoors },
             { Surface.CabinRoof, () => WeatheredLook.Aboard(BoatPalette.CabinRoof, Weathering.Gloss, BoatSoot.Heavy) },
             { Surface.Cloths, () => WeatheredLook.Aboard(BoatPalette.Cloths, Weathering.Tarpaulin, BoatSoot.Light) },
@@ -65,16 +67,6 @@ namespace ShallowWater.Unity.Looks
             { Surface.Rope, RopeLook.Cotton },
             { Surface.TarredRope, RopeLook.TarredHemp },
             { Surface.HorseTail, RopeLook.HorseHair },
-            { Surface.OakBark, BarkLook.Oak },
-            { Surface.AshBark, BarkLook.Ash },
-            { Surface.BirchBark, BarkLook.Birch },
-            { Surface.PineBark, BarkLook.Pine },
-            { Surface.OakLeaves, FoliageLook.Oak },
-            { Surface.AshLeaves, FoliageLook.Ash },
-            { Surface.BirchLeaves, FoliageLook.Birch },
-            { Surface.PineNeedles, FoliageLook.Pine },
-            { Surface.HazelBark, BarkLook.Hazel },
-            { Surface.HazelLeaves, FoliageLook.Hazel },
             { Surface.Coat, PeopleLooks.Coat },
             { Surface.Trousers, PeopleLooks.Trousers },
             { Surface.Shirt, PeopleLooks.Shirt },
@@ -93,7 +85,7 @@ namespace ShallowWater.Unity.Looks
         {
             var isKnown = BySurface.TryGetValue(surface, out var look);
             if (isKnown) return look();
-            return FarmLooks.Made(surface);
+            return TreeLooks.Made(surface);
         }
     }
 }
