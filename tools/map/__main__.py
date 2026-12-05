@@ -4,6 +4,7 @@ OpenStreetMap. Nobody edits those files by hand; run this from the repository ro
     python3 -m tools.map                          fetch from Overpass and write every layer
     python3 -m tools.map --answer overpass.json   write every layer from a saved Overpass answer
     python3 -m tools.map --traced                 write every layer traced by hand from the period map
+    python3 -m tools.map --heights                write only the heights of the ground, from the open LIDAR survey
 """
 from __future__ import annotations
 
@@ -13,6 +14,7 @@ import math
 from pathlib import Path
 
 from .features import layers
+from .heights import writeHeights
 from .layer_files import pointsOf, writeFeatures, writeRecord
 from .overpass import OverpassUnreachable, fetch, query
 from .period_map import copyImage, groundPlacement
@@ -69,7 +71,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--answer", help="a saved Overpass answer to write the layers from instead of fetching")
     parser.add_argument("--traced", action="store_true", help="write the layers traced by hand from the period map")
+    parser.add_argument("--heights", action="store_true", help="write only the heights layer, from the surveyed ground")
     arguments = parser.parse_args()
+    if arguments.heights:
+        writeHeights(REPOSITORY_ROOT, MAP_FOLDER)
+        return
     writeGround()
     for layer, (key, features) in chosenLayers(arguments).items():
         writeFeatures(MAP_FOLDER, layer, key, features)

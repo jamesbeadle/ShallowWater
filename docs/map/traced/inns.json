@@ -1,8 +1,12 @@
 {"inns": [
-{"name": "The Plough", "place": "Huddlesford, on the junction by the lane bridge", "pixel": [618.8, 506.5]},
-{"name": "The Red Lion", "place": "Hopwas, on the Lichfield road by the canal bridge, west of the water", "pixel": [1467.5, 2052.0]},
-{"name": "The Tame Otter", "place": "Hopwas, on the canal at the bridge, east of the water", "pixel": [1495.1, 2045.1]},
-{"name": "The Dog", "place": "Whittington, on the main street", "pixel": [939.7, 889.8]},
-{"name": "The Bell", "place": "Whittington, at the top of the village street", "pixel": [894.8, 822.4]},
-{"name": "The Three Tuns", "place": "Fazeley, between the junction and Watling Street", "pixel": [2364.4, 3121.8]}
+{"name": "The Plough", "place": "Huddlesford, on the junction by the lane bridge", "pixel": [618.8, 506.5], "walls": "Limewash", "roof": "RoofTiles", "frontage": 15.0, "eaves": 6.1},
+{"name": "The Red Lion", "place": "Hopwas, on the Lichfield road by the canal bridge, west of the water", "pixel": [1467.5, 2052.0], "walls": "Limewash", "roof": "RoofTiles", "frontage": 14.0, "eaves": 6.3},
+{"name": "The Chequers", "place": "Hopwas, on the canal at the bridge, east of the water", "pixel": [1495.1, 2045.1], "walls": "Wall", "roof": "RoofTiles", "frontage": 15.0, "eaves": 6.4},
+{"name": "The Dog", "place": "Whittington, on the main street", "pixel": [939.7, 889.8], "walls": "Limewash", "roof": "RoofTiles", "frontage": 13.0, "eaves": 6.1},
+{"name": "The Bell", "place": "Whittington, at the top of the village street", "pixel": [894.8, 822.4], "walls": "Limewash", "roof": "Roof", "frontage": 12.5, "eaves": 6.2},
+{"name": "The Three Tuns", "place": "Fazeley, between the junction and Watling Street", "pixel": [2364.4, 3121.8], "walls": "Limewash", "roof": "Roof", "frontage": 13.5, "eaves": 6.5},
+{"name": "The Swan", "place": "Whittington, on the Fisherwick road by the canal bridge, west of the water", "pixel": [1068.0, 978.0], "walls": "Wall", "roof": "RoofTiles", "frontage": 15.5, "eaves": 6.8},
+{"name": "The Park Inn", "place": "Kettlebrook, on the Tamworth road where the canal passes under it", "pixel": [2703.0, 2853.0], "walls": "Wall", "roof": "Roof", "frontage": 12.5, "eaves": 6.3},
+{"name": "The Anchor", "place": "Glascote, on the Glascote road by the canal bridge below the locks", "pixel": [2847.0, 2610.0], "walls": "Wall", "roof": "Roof", "frontage": 13.0, "eaves": 6.4},
+{"name": "The Plough and Harrow", "place": "Fazeley, on Watling Street east of the crossroads", "pixel": [2437.0, 3163.0], "walls": "Wall", "roof": "Roof", "frontage": 12.5, "eaves": 6.3}
 ]}
