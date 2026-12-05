@@ -16,20 +16,20 @@ namespace ShallowWater.Game.Boat
         private const double MastAboveThePlankMetres = 0.45;
         private const double MastCapMetres = 0.05;
 
-        public static void Build(SurfaceShapes surfaces)
+        public static void Build(SurfaceShapes surfaces, BoatForm form)
         {
-            var stations = Hull.Stations(SparrowForm.CabinFrontAlong, SparrowForm.HoldFrontAlong, ClothStationMetres);
-            surfaces.Add(Surface.Cloths, Sweep.Lengthways(stations.Select(Sheeting.Sagging).ToList()));
-            surfaces.Add(Surface.Cloths, FacingPolygon.Towards(Sheeting.Sagging(SparrowForm.CabinFrontAlong), BoatSides.Astern));
-            surfaces.Add(Surface.Cratch, FacingPolygon.Towards(Sheeting.Sagging(SparrowForm.HoldFrontAlong), BoatSides.Ahead));
-            TopPlank(surfaces);
+            var back = form.CabinFrontAlong;
+            var stations = Hull.Stations(back, SparrowForm.HoldFrontAlong, ClothStationMetres);
+            surfaces.Add(Surface.Cloths, Sweep.Lengthways(stations.Select(along => Sheeting.Sagging(along, form)).ToList()));
+            surfaces.Add(Surface.Cloths, FacingPolygon.Towards(Sheeting.Sagging(back, form), BoatSides.Astern));
+            surfaces.Add(Surface.Cratch, FacingPolygon.Towards(Sheeting.Sagging(SparrowForm.HoldFrontAlong, form), BoatSides.Ahead));
+            TopPlank(surfaces, back);
             Mast(surfaces);
-            ClothStrings.Build(surfaces);
+            ClothStrings.Build(surfaces, form);
         }
 
-        private static void TopPlank(SurfaceShapes surfaces)
+        private static void TopPlank(SurfaceShapes surfaces, double back)
         {
-            var back = SparrowForm.CabinFrontAlong;
             var front = SparrowForm.HoldFrontAlong;
             var middle = new GroundPoint(BoatSides.Amidships, (back + front) * Half);
             var plank = Footprints.Oblong(middle, BoatSides.Ahead, (front - back) * Half, SparrowForm.TopPlankHalfWidthMetres);

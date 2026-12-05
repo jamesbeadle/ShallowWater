@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ShallowWater.Game.Bridges;
 using ShallowWater.Game.Ground;
 using ShallowWater.Game.Pound;
 using ShallowWater.Game.Roads;
@@ -13,6 +14,7 @@ namespace ShallowWater.Unity.Map
         public static RoadNetwork Lay(Pound pound)
         {
             var roads = OnTheMap();
+            BridgeSites.TakeTheirRoads(BridgesLayer.On(pound, roads));
             var network = new RoadNetwork(roads, new RoadSurroundings(Clearings(pound, roads), Villages()));
             var isOnTheMap = OptionalLayer.IsPresent(MapLayers.Roads);
             if (isOnTheMap) Pave(network);
@@ -48,6 +50,7 @@ namespace ShallowWater.Unity.Map
             foreach (var river in RiversLayer.OnTheMap()) clearings.ClearAroundTheRiver(river);
             foreach (var railway in RailwayLayer.OnTheMap()) clearings.ClearAroundTheRailway(railway);
             foreach (var road in roads) clearings.ClearAroundRoad(road);
+            FarmsLayer.OpenTheDrives(clearings, pound);
             return clearings;
         }
 

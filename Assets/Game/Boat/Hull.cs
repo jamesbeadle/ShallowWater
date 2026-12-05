@@ -8,18 +8,14 @@ namespace ShallowWater.Game.Boat
         public const double KeelMetres = -0.65;
         public const double SternAlong = -BoatSize.HalfLengthMetres;
         public const double StemAlong = BoatSize.HalfLengthMetres;
-        private const double HalfBeamMetres = BoatSize.BeamMetres / 2;
+        public const double HalfBeamMetres = BoatSize.BeamMetres / 2;
         private const double FreeboardMetres = 0.45;
         private const double BowTaperMetres = 4.6;
-        private const double BowFullness = 1.1;
         private const double SternTaperMetres = 1.6;
-        private const double SternNarrowing = 0.4;
         private const double BowRiseMetres = 0.9;
         private const double BowRiseRunMetres = 6;
         private const double SternRiseMetres = 0.3;
         private const double SternRiseRunMetres = 5;
-        private const double StemRakeMetres = 0.3;
-        private const double CounterRakeMetres = 0.2;
         private const double StationSpacingMetres = 0.35;
         private const double DeckMetres = 0.62;
         private const double ForeDeckRiseMetres = 0.25;
@@ -28,11 +24,7 @@ namespace ShallowWater.Game.Boat
 
         public static double HalfBeamAt(double along)
         {
-            var intoTheBow = IntoTheBow(along, BowTaperMetres);
-            var intoTheStern = IntoTheStern(along, SternTaperMetres);
-            var bowTaper = Math.Pow(Whole - intoTheBow * intoTheBow, BowFullness);
-            var sternTaper = Whole - SternNarrowing * intoTheStern * intoTheStern;
-            return HalfBeamMetres * bowTaper * sternTaper;
+            return HullLines.OfAMotor.HalfBeamAt(along);
         }
 
         public static double GunwaleAt(double along)
@@ -44,22 +36,29 @@ namespace ShallowWater.Game.Boat
 
         public static double DeckAt(double along)
         {
-            var intoTheBow = IntoTheBow(along, BowTaperMetres);
+            var intoTheBow = IntoTheBow(along);
             var foreDeck = DeckMetres + ForeDeckRiseMetres * intoTheBow * intoTheBow;
             return Math.Min(GunwaleAt(along), foreDeck);
         }
 
         public static double RakeAt(double along, double heightMetres)
         {
-            var upTheSide = (heightMetres - KeelMetres) / (GunwaleAt(along) - KeelMetres);
-            return RakeAt(along) * upTheSide;
+            return HullLines.OfAMotor.RakeAt(along, heightMetres);
         }
 
         public static double RakeAt(double along)
         {
-            var intoTheBow = IntoTheBow(along, BowTaperMetres);
-            var intoTheStern = IntoTheStern(along, SternTaperMetres);
-            return StemRakeMetres * intoTheBow * intoTheBow - CounterRakeMetres * intoTheStern * intoTheStern;
+            return HullLines.OfAMotor.RakeAt(along);
+        }
+
+        public static double IntoTheBow(double along)
+        {
+            return IntoTheBow(along, BowTaperMetres);
+        }
+
+        public static double IntoTheStern(double along)
+        {
+            return IntoTheStern(along, SternTaperMetres);
         }
 
         public static List<double> Stations(double from, double to)

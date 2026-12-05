@@ -17,11 +17,16 @@ namespace ShallowWater.Tests
 
         public static CanalPound Surveyed()
         {
-            using var map = JsonDocument.Parse(File.ReadAllText(Path.Combine(MapFolderPath(), PoundFile)));
+            using var map = JsonDocument.Parse(File.ReadAllText(MapFile(PoundFile)));
             var line = map.RootElement.GetProperty(Lines).EnumerateArray().First();
             var flat = line.GetProperty(Points).EnumerateArray().Select(number => number.GetDouble()).ToArray();
             var places = Enumerable.Range(0, flat.Length / EastAndNorth).Select(place => PlaceAt(flat, place));
             return CanalPound.HuddlesfordToFazeley(new GroundLine(places));
+        }
+
+        public static string MapFile(string fileName)
+        {
+            return Path.Combine(MapFolderPath(), fileName);
         }
 
         private static GroundPoint PlaceAt(double[] flat, int place)
@@ -29,7 +34,7 @@ namespace ShallowWater.Tests
             return new GroundPoint(flat[place * EastAndNorth], flat[place * EastAndNorth + 1]);
         }
 
-        private static string MapFolderPath()
+        public static string MapFolderPath()
         {
             var context = TestContext.CurrentContext;
             var folder = new DirectoryInfo(context.TestDirectory);

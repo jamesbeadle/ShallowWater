@@ -27,7 +27,7 @@ namespace ShallowWater.Game.Trapped
         public static TrappedFleet LaidAlong(CanalPound pound)
         {
             var moorings = PoundStretches.Of(pound).Where(stretch => stretch.IsMooring).ToList();
-            var boats = TrappedBerths.All.Select((berth, order) =>
+            var boats = TrappedBerths.All.SelectMany((berth, order) =>
             {
                 var slot = BerthSlot.For(berth, pound, moorings);
                 return MooringUp.At(slot, berth, pound, SlackOf(order));

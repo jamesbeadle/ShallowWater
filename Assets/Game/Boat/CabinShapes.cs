@@ -6,23 +6,24 @@ namespace ShallowWater.Game.Boat
 {
     public static class CabinShapes
     {
-        private static readonly double[] Ends = { SparrowForm.CabinBackAlong, SparrowForm.CabinFrontAlong };
-        private static readonly double[] AheadOfTheHatch = { SparrowForm.HatchFrontAlong, SparrowForm.CabinFrontAlong };
         private static readonly double[] BesideTheHatch = { SparrowForm.CabinBackAlong, SparrowForm.HatchFrontAlong };
 
-        public static void Build(SurfaceShapes surfaces)
+        public static void Build(SurfaceShapes surfaces, BoatForm form)
         {
-            surfaces.Add(Surface.Cabin, Sweep.Lengthways(Ends.Select(PortSide).ToList()));
-            surfaces.Add(Surface.Cabin, Sweep.Lengthways(Ends.Select(StarboardSide).ToList()));
-            surfaces.Add(Surface.Cabin, Sweep.Lengthways(Ends.Select(along => Lip(along, BoatSides.Port)).ToList()));
-            surfaces.Add(Surface.Cabin, Sweep.Lengthways(Ends.Select(along => Lip(along, BoatSides.Starboard)).ToList()));
-            surfaces.Add(Surface.CabinRoof, Sweep.Lengthways(AheadOfTheHatch.Select(Roof).ToList()));
+            var front = form.CabinFrontAlong;
+            var ends = new[] { SparrowForm.CabinBackAlong, front };
+            var aheadOfTheHatch = new[] { SparrowForm.HatchFrontAlong, front };
+            surfaces.Add(Surface.Cabin, Sweep.Lengthways(ends.Select(PortSide).ToList()));
+            surfaces.Add(Surface.Cabin, Sweep.Lengthways(ends.Select(StarboardSide).ToList()));
+            surfaces.Add(Surface.Cabin, Sweep.Lengthways(ends.Select(along => Lip(along, BoatSides.Port)).ToList()));
+            surfaces.Add(Surface.Cabin, Sweep.Lengthways(ends.Select(along => Lip(along, BoatSides.Starboard)).ToList()));
+            surfaces.Add(Surface.CabinRoof, Sweep.Lengthways(aheadOfTheHatch.Select(Roof).ToList()));
             surfaces.Add(Surface.CabinRoof, Sweep.Lengthways(BesideTheHatch.Select(along => RoofBesideTheHatch(along, BoatSides.Port)).ToList()));
             surfaces.Add(Surface.CabinRoof, Sweep.Lengthways(BesideTheHatch.Select(along => RoofBesideTheHatch(along, BoatSides.Starboard)).ToList()));
             Hatchway.Build(surfaces);
-            CabinBack.Build(surfaces);
-            surfaces.Add(Surface.Cabin, FacingPolygon.Towards(Front(), BoatSides.Ahead));
-            RoofFittings.Build(surfaces);
+            CabinBack.Build(surfaces, form);
+            surfaces.Add(Surface.Cabin, FacingPolygon.Towards(Front(front), BoatSides.Ahead));
+            RoofFittings.Build(surfaces, form);
         }
 
         private static IReadOnlyList<WorldPoint> PortSide(double along)
@@ -55,9 +56,8 @@ namespace ShallowWater.Game.Boat
             return isPort ? new[] { top, edge } : new[] { edge, top };
         }
 
-        private static IReadOnlyList<WorldPoint> Front()
+        private static IReadOnlyList<WorldPoint> Front(double along)
         {
-            var along = SparrowForm.CabinFrontAlong;
             var port = BoatSides.Port;
             var starboard = BoatSides.Starboard;
             return new[]

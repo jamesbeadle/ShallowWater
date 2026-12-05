@@ -17,6 +17,7 @@ namespace ShallowWater.Unity.Looks
             { Surface.AlderLeaves, FoliageLook.Alder },
             { Surface.WillowBark, BarkLook.Willow },
             { Surface.WillowLeaves, FoliageLook.Willow },
+            { Surface.CulvertShadow, () => WeatheredLook.Of(RiverPalette.CulvertShadow, Weathering.Mud) },
         };
 
         public static Material Made(Surface surface)

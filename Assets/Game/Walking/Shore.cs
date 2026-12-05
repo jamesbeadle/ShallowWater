@@ -13,28 +13,30 @@ namespace ShallowWater.Game.Walking
         private const double RiseMetres = Heights.BankTopMetres - Heights.WaterMetres;
         private const double Whole = 1;
 
+        private readonly CanalPound pound;
         private readonly IReadOnlyList<Stretch> stretches;
 
-        private Shore(IReadOnlyList<Stretch> stretches)
+        private Shore(CanalPound pound)
         {
-            this.stretches = stretches;
+            this.pound = pound;
+            stretches = PoundStretches.Of(pound);
         }
 
         public static Shore Along(CanalPound pound)
         {
-            return new Shore(PoundStretches.Of(pound));
+            return new Shore(pound);
         }
 
         public bool IsWaterAt(WaterPosition position)
         {
-            return Math.Abs(position.Across) < PoundLimits.ChannelHalfWidthMetres;
+            return Math.Abs(position.Across) < pound.HalfWidthAt(position.Along);
         }
 
         public double HeightAt(WaterPosition position)
         {
             if (IsWaterAt(position)) return Heights.WaterMetres;
             var fromTheCentre = Math.Abs(position.Across);
-            var upTheEdge = (fromTheCentre - PoundLimits.ChannelHalfWidthMetres) / CanalSection.SoftEdgeWidthMetres;
+            var upTheEdge = (fromTheCentre - pound.HalfWidthAt(position.Along)) / CanalSection.SoftEdgeWidthMetres;
             var isOnTheSoftEdge = upTheEdge < Whole && !HasHardEdgeAt(position);
             if (isOnTheSoftEdge) return Heights.WaterMetres + RiseMetres * upTheEdge;
             return BankProfile.HeightAt(fromTheCentre);

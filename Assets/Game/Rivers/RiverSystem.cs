@@ -14,9 +14,22 @@ namespace ShallowWater.Game.Rivers
 
         public static RiverSystem Of(IReadOnlyList<Watercourse> traced)
         {
+            return Of(traced, new Covering[0]);
+        }
+
+        public static RiverSystem Of(IReadOnlyList<Watercourse> traced, IReadOnlyList<Covering> coverings)
+        {
             var waters = traced.Select(water => JoinedWater.Of(water, traced)).ToList();
             var drawable = waters.Where(water => water.IsDrawable);
-            return new RiverSystem(drawable.Select(water => ReachOf(water, waters)).ToList());
+            var reaches = drawable.Select(water => ReachOf(water, waters));
+            return new RiverSystem(reaches.SelectMany(reach => Culverted(reach, coverings)).ToList());
+        }
+
+        private static IEnumerable<Reach> Culverted(Reach reach, IReadOnlyList<Covering> coverings)
+        {
+            var water = reach.Water;
+            if (!water.IsABrook) return new[] { reach };
+            return ReachPieces.Between(reach, Culverts.Under(reach, coverings));
         }
 
         private static Reach ReachOf(JoinedWater water, List<JoinedWater> waters)

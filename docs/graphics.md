@@ -64,6 +64,15 @@ The Tame, the Anker, the brooks and the mill streams are shaped in plain C# in `
 - **The water.** `River.shader` runs the ripples, the fallen leaves and the Tame's scum downstream in the river's own coordinates, slower by the banks. The Tame is dark and foul, as it was below Birmingham (by 1945 it could support no life at all); the brooks run clearer over gravel. The cut keeps `Water.shader` and stays still.
 - Fields, hedges, roadside hedges and houses keep clear of every channel, woodland trees are left out of them, and Askew cannot walk into the rivers or the mill streams. He steps straight across a brook.
 
+### What crosses and lines the rivers
+
+- **Culverts.** Where a brook passes under the canal, a road or the railway, `Culverts` cuts its reach in two and `Headwall` closes each cut end with a brick wall: a segmental arch at the water, a ring of voussoirs, a dark bore behind and a low parapet with a coping. No channel and no opening in the ground lies under the covering. Rivers and mill streams are left whole for the bridges.
+- **Footbridges.** `Footbridges` puts a plank bridge wherever a footpath line from the field plan crosses a brook: three planks on two bearers, level with the turf, a handrail and knee rail upstream, and a trestle in the middle when the deck is over five metres.
+- **Walking.** A brook now stops Askew (`BrookBarriers`), except at a footbridge and under a culvert's covering.
+- **Reeds and trees.** A `RiverBank` is a waterside like the canal's offside, so the same reed, reedmace, sedge, alder and willow grow along it. Reeds keep off the bank the stream cuts and off a confluence; a brook carries sedge alone; trees stand behind the bank top, and a tree line grows only on the stretches the cattle are kept off, so the grazed meadow bank is mostly bare.
+
+Everything here that lies below the meadow, the reeds included, is drawn with `RiverFinishes`.
+
 ## The railways
 
 Three railways are on the map, and `Assets/Game/Railways` builds each the same way from its line in `railway.json`. A line may carry `levels`, the height of its rails above the natural ground beside them at every point; one that carries none runs on the ground. Only the Birmingham to Derby line has them so far (`docs/map/README.md`, "The railway's banks and cuttings").
@@ -74,6 +83,7 @@ Three railways are on the map, and `Assets/Game/Railways` builds each the same w
 - An `Arcade` is one or more openings between piers, with jambs, a soffit, flanks, wing walls in line with the abutment, a string course and parapets with stone copings. A road goes through a brick arch with a ring of voussoirs; water or another railway is crossed on a flat iron girder span. The abutments stand parallel to what passes beneath, so a skew crossing gets a skew span.
 - A `Viaduct` is an arcade between two named ends, filled with thirty-foot arches on six-foot piers, with a skew arch wherever a road passes beneath it.
 - An `Overbridge` is a segmental brick arch over both tracks, skewed to the road, with its spandrels filling the cutting from slope to slope and parapets along the road.
+- A brook that passes under a railway is culverted from one foot of the bank to the other, or one lip of the cutting to the other (`RailwayCoverings`), so its headwalls stand clear of the earthwork.
 - The piers' footings go three metres below the ground and are drawn with the cuttings, so a pier standing in a river's channel reaches its bed.
 
 Built on the Birmingham to Derby line, north to south: the bridge carrying the Coton to Amington road over the Wigginton cutting, the girder span over the Trent Valley line at Tamworth station, Bolebridge viaduct (nineteen arches over the Anker and the Glascote road), the girder span over the cut at Kettlebrook, and Watling Street's bridge over the cutting at Wilnecote.
@@ -113,6 +123,18 @@ The chamber stands empty, at the pound's level, as an unattended lock does once 
 
 In the Unity layer `GlascoteLock`, `HuddlesfordPlanks` and `FazeleyChain` only draw those shapes through `ShapeMeshes.BuildEach` and make them solid. Brick, stone, setts, timber and iron take the looks they have everywhere else; `Surface.WhiteLead` is the one new surface, the worn white paint of the beam ends.
 
+## The farms and their barns
+
+Every farm the 1900 sheet names stands as a farmstead on its own plot, sixty metres by fifty-two, with its front to the nearest road or water (`docs/map/farms-of-1938.md` says which details are from the records). `Assets/Game/Steadings` lays one out and `Assets/Game/Barns` builds what stands on it, in plain C# measured along a `Plot` like the houses.
+
+- **The yard** (`YardLayout`, `SteadingPlan`) takes one of three plans. An L-plan has the threshing barn across the back and a cow house down the west side. A U-plan adds an open-fronted shelter shed down the east side. A courtyard closes the front with a stable and stands a cart shed apart. A brick wall with a brick coping (`YardWall`) closes what the ranges leave open, a five-barred gate stands open into the yard, and a midden lies in the middle of it. The house stands apart at the front and looks away from the yard.
+- **The threshing barn** (`ThreshingBarn`) is brick under plain tiles, 6.6 metres deep and 4.7 to the eaves, in an odd number of bays so that the great doors stand in the middle bay, front and back opposite each other for the draught across the threshing floor. Every other bay has three ventilation slits, two low and one high (`Breathers`), dark inside. A timber-framed barn (`TimberFrame`) has no slits: square panels of posts and rails stand proud of the brick nogging on a brick plinth, with a king post in each gable.
+- **The low ranges**: `StallRange` builds the cow house and the stable, a boarded door (`BoardedDoor`) to every other bay with a shuttered hatch between and slits along the back. `OpenShed` builds the shelter shed and the cart shed: a back wall and two ends, lined inside, with timber posts and a bressumer along the open front.
+- **The Dutch barn** (`DutchBarn`, `DutchBarnRoof`) is the iron barn of the 1880s onward: four bays of fifteen feet, twenty-four feet across and sixteen to the eaves, on slender iron stanchions with a rail at the eaves, an arched rib and a tie rod at every frame, and a curved roof of corrugated iron with the curve sheeted in at both ends. Three bays are stacked with hay and the last stands empty. The roof is a smooth curve in the `CorrugatedIron` surface, whose places run along the barn and round the curve so a look can stripe the corrugations; a farm with no Dutch barn has two thatched ricks instead.
+- **The farmhouse** (`Farmhouse`, `FarmhouseFront`) is one of four: a three-bay brick house with gables, the same with a hipped slate roof, a limewashed hipped house for Bonehill, and for Tamhorn Park a five-bay house with three dormers in a hipped tile roof.
+
+Dunstall's steading (`HomeFarm`) stands behind the stackyard of the Rooks and Rats job. The hedges keep off every plot (`KeptClear.AroundAYard`), a track runs twenty metres out from each gate, and a roadside hedge opens where the track meets it. The farm tracks themselves are not on the traced map.
+
 ## Relief
 
 Every look also shapes the light, not just the colour: mortar sits back from the brick, slates step down at their laps, rivets stand proud of the hull, leaf clumps bulge and furrows run across the plough. `Relief.cginc` turns a height in metres into a bent normal from the screen-space change in that height, so no normal maps are needed, and every mesh carries tangents (`ShapeMeshes`) so the bent normal can be handed to Unity's lighting. Fine relief fades with distance like the patterns do, so nothing sparkles far off.
@@ -137,26 +159,59 @@ Her wake follows where she has been, not where she is pointing. `WakeTrail` keep
 
 ## The boats the strike has trapped
 
-Twelve boats lie on the pound's moorings, tied up since the planks went in: two below Huddlesford Junction, one by Whittington, one above Hopwas bridge and two below it, four above Fazeley Junction and two waiting below Glascote locks. The mooring under Hopwas Hays Wood is left empty, because that one is Granger's. Until each boat has a form of its own they all take *Sparrow*'s, so every one is a motor.
+Thirteen boats lie on the pound's moorings, tied up since the planks went in: two below Huddlesford Junction, one by Whittington, one above Hopwas bridge and two below it, a pair and three more above Fazeley Junction and two waiting below Glascote locks. The mooring under Hopwas Hays Wood is left empty, because that one is Granger's.
+
+Each has a form of her own, a `BoatForm` in `Assets/Game/Boat`, and *Sparrow*'s is one of them (`BoatForm.OfSparrow`):
+
+- A **motor** is *Sparrow*'s shape: the counter stern, the cabin with its engine room, the exhaust and the pigeon box, the steel rudder under a swan's neck.
+- A **butty** has no engine. Her cabin stops where a motor's engine room begins and her hold and cloths run back to it, she has no exhaust, pigeon box, coiled line or mop on the roof, her stern closes to an upright stern post (`HullLines.OfAButty`), and she steers with a wooden rudder, the ellum (`Ellum`), whose tiller is turned up out of the hatches' way while she lies tied up. A Number One's horse boat is the same form.
+- A boat whose range is cold is **shut up**: both back doors closed across the doorway with a hasp over the join, plain panels outside where the open doors show their painted insides, and the slide pulled back over the hatch.
+- All of them are built to the gauge of the cut, `BoatSize`, which is the locks' and not any one boat's.
+
+`BoatShapes.MooredAtTheOrigin(form)` builds one; `HullSection` is the hull's section at a station for whichever lines she has.
 
 The game's side is plain C# in `Assets/Game/Trapped`:
 
-- `TrappedBerths` is the list: each berth a distance south of a landmark, which way she heads, whose she is (`BoatOwner`: the company's, or a Number One's) and whether her range is lit. Moving, adding or taking away a boat is one line there.
+- `TrappedBerths` is the list: each berth a distance south of a landmark, which way she heads, and the `Craft` that lies there, which is her name, whether she is a motor or a butty, whose she is (`BoatOwner`: the company's, a coal merchant's, or a Number One's) and whether her range is lit. `WithAbreast` puts a butty outside her. Moving, adding or taking away a boat is one line there.
 - `BerthSlot` moves each berth to the nearest place where she lies midway between two bollards, so her bow line leads to the bollard ahead of her stem and her stern line to the one astern of her counter, and no two boats share a bollard.
-- `Lying` lays her along the bank's own line there, not the centreline's, and brings her side to 0.3 metres off the edge, so she sits right on a bend.
-- `MooringUp` makes her lines off with a little slack, between 0.12 and 0.32 metres, a different amount for each boat; `TrappedFleet` is the fleet, and knows which bollards it has left free for the player.
-- `LineSurge` is what a passing boat does to her: a pull that draws her back towards the boat coming and then on after it, rising with the square of its speed and falling with the water between the two hulls. `SurgeOnTheLines` is how she answers: she swings on her lines over about five seconds, and when she reaches the end of her slack she comes up on the line with a jerk. Passed out of gear she barely stirs, at dead slow she ranges a couple of inches, and at full ahead down the middle of the cut every boat on the mooring snatches at her lines.
+- `Lying` lays her along the bank's own line there, not the centreline's, and brings her side to 0.3 metres off the edge, so she sits right on a bend. `Lying.Abreast` lays a butty outside her, a hand's breadth of water between the hulls.
+- `MooringUp` makes her lines off with a little slack, between 0.12 and 0.32 metres, a different amount for each berth; `TrappedFleet` is the fleet, and knows which bollards it has left free for the player. A breasted butty takes no bollard: `BreastLines` are the two short ropes, stud to stud at the fore end and dolly to dolly at the stern, that hold her to her motor.
+- `LineSurge` is what a passing boat does to her: a pull that draws her back towards the boat coming and then on after it, rising with the square of its speed and falling with the water between the two hulls. `SurgeOnTheLines` is how she answers: she swings on her lines over about five seconds, and when she reaches the end of her slack she comes up on the line with a jerk. Passed out of gear she barely stirs, at dead slow she ranges a couple of inches, and at full ahead down the middle of the cut every boat on the mooring snatches at her lines. `BerthSurge` is the surge of one berth: a breasted pair shares it, feels the passing boat from the butty's hull, which is the nearer, and ranges as one.
 - `HullContact` keeps *Sparrow* off them. It runs after `Banks.Keep`, pushes her out through the moored hull's water side or its nearer end, never through the bank, tests her corners against their hulls and their corners against hers, and a running hit sets the moored boat ranging.
+- `CabinLettering` lays a boat's lettering on both cabin sides, leaning in with the side, reading from the stern on the starboard side and from the fore end on the port.
 
 In the Unity layer, `Assets/Unity/Trapped`:
 
 - `TrappedBoats.Moor` is called once from `PoundBootstrap`. `TrappedBoatYard` builds each boat under one object, *Boats trapped by the strike*, each named for where she lies.
-- `TrappedBoatParts` makes the meshes once, and every boat shares them and the finishes *Sparrow* has, so twelve boats cost one boat's memory and the looks that allow it are drawn together.
-- The cabin sides are a surface of their own, `PlainCabin`: the same panels, coach lines, engine room doors and porthole, with no name and no roses, so none of them reads SPARROW. Whether they carry fleet lettering or names is still to be decided.
-- `Liveries` gives each her paint through a property block on her own cabin sides, back doors, deck board and cans: the company's boats in *Sparrow*'s red and green, the Number Ones in red and blue or green and grained oak, and all of them cleaner than she is.
+- `TrappedBoatParts` makes the meshes of each form once, and every boat of that form shares them and the finishes *Sparrow* has, so thirteen boats cost three boats' memory and the looks that allow it are drawn together.
+- The cabin sides are a surface of their own, `PlainCabin`: the same panels, coach lines, engine room doors and porthole, with no name and no roses, so none of them reads SPARROW.
+- `Liveries` gives each her paint through a property block on her own cabin sides, back doors, deck board and cans: the company's boats in *Sparrow*'s red and green, the coal merchant's in green and red, the Number Ones in red and blue or green and grained oak, and all of them cleaner than she is. `ShutDoorsLook` moves the door panels to where shut doors hang.
 - A boat with her range lit has a `Plume` at her chimney, with `SmokeLook.StoveOfAMooredBoat`: the smoke look leaves a moving boat's smoke behind her, and `_Carried` turns that off for a boat that is not the one moving.
-- `TrappedLines` draws her bow and stern lines with the same rope and the same drape as *Sparrow*'s, over her own deck and the coping, and `Ranging` moves her as `Riding` moves *Sparrow*: a slow roll and heave out of step with her neighbours, the surge along her lines, a rock as she surges, and her lines laid again whenever she has moved.
+- `TrappedLines` draws her bow and stern lines with the same rope and the same drape as *Sparrow*'s, over her own deck and the coping, `BreastRopes` draws a butty's two, and `Ranging` moves her as `Riding` moves *Sparrow*: a slow roll and heave out of step with her neighbours, the surge along her lines, a rock as she surges, and her lines laid again whenever she has moved.
 - Each has a box round her hull, so the camera and the rifle's sight line stop at her as they do at a wall.
+
+### What is lettered on them
+
+Every cabin side carries its owner on a small top line and the boat's name large beneath, cream with a black shade, in the same signwriter's capitals as the inn boards. The words are one line a boat in `docs/art/signs/boats.json`; `python3 -m tools.signs --preview` letters them into `Assets/StreamingAssets/map/boat-lettering.json` and draws them all on `docs/art/boat-lettering.png`, and a test holds every berth's name to a line in that file.
+
+- **Fellows Morton & Clayton Ltd**, the company carrier of the story bible: motors *Peacock* (built at Saltley in 1915, fleet number 102), *Bream*, *Dory*, *Shad* and *Lamprey* (the company's fish class), and the butty *Kildare* breasted outside *Dory* above Fazeley Junction.
+- **Samuel Barlow Coal Co. Ltd**, the Tamworth coal carrier whose dock was at Glascote: the motor *Beatty*, launched at Northwich in November 1937 and new in service in 1938, below Glascote locks.
+- **Number Ones**: *Providence*, *Mayflower* and *Rose* are horse boats and *Elizabeth* and *Four Sisters* old motors, each lettered with her owner's name and home town on the Coventry. The owners and these five names are made up.
+- **The odd one out** lies shut up below Huddlesford Junction: fresh green paint over both lines, and the old lettering, a company boat called *Linnet*, still to be read through it. *Linnet* is made up too.
+
+Known to be unsure, and one line each to change: *Shad*, the fish class's building in the middle 1930s and *Kildare*'s in 1913 are from memory and were not checked against a source; the fleet numbers are left off because only *Peacock*'s could be checked; how the company set its lines out on the panel is not copied from a photograph; the coal merchant's green and red is a guess; and the lettering is clean paint laid over the cabin side, so it does not take the soot the panel takes. Sources: the Inland Waterways Association's historic boat spotting guide, the encyclopaedia entry for *Peacock*, the National Historic Ships register entry for *Beatty*, and the Canal & River Trust's catalogue of the Peter Nurser photographs of Barlow boats.
+
+## The bridges
+
+Every bridge over the pound is one of the real ones, and the register of them is `docs/map/traced/bridges.json`: 23 bridges from Bowmans Bridge No 82 below Huddlesford to Kettlebrook Bridge No 74 in Tamworth, by the name on the plate and, on the Coventry Canal's two ends, the number. The middle length, from Whittington Brook to Fazeley, was cut by the Birmingham and Fazeley company about 1787 and its bridges have names and no numbers. `tools/map/crossings.py` places each on the canal's own line: a road bridge where its traced road crosses the traced canal, an accommodation bridge by its surveyed position or its distance in furlongs from a neighbour. It stops if a traced road crosses the canal and no bridge claims it; the Glascote road at the lock tail is the one crossing excused, because the lock's own bridge is the lock's.
+
+They are all built to the one pattern these two companies used, in `Assets/Game/Bridges`: a single segmental arch of red brick standing square to the canal, spanning 6 metres over a 4.4 metre channel and a 1.6 metre towpath, springing 1.85 metres above the water and rising 1.45, so that *Sparrow*'s chimney clears wherever she lies in the hole. The arch ring is a brick and a half deep, the road is 25 centimetres of fill above it, and the parapets stand a metre above the road under a stone coping, with a string course at road level, wing walls that splay out over 5 metres and a square brick pier with a stone cap at each end. Iron guards stand at the two towpath corners where the towing lines wore the brick. `BridgeForm` holds every one of those figures.
+
+- **The hole.** `ChannelNeck` narrows the channel: straight through the barrel and 2 metres beyond, then opening to the full width over 14 metres, with stone coping on both sides. `Pound.HalfWidthAt` is what the boat, the bank's suction, a landing and a walker all ask, so the water is as narrow to steer in as it looks. `BridgeNeck` lays the ground through the hole in place of the canal's ordinary section, swinging the towpath in under the arch.
+- **The road.** A road rarely meets the canal square, so `Approach` bends it: straight over the bridge between the piers, then one smooth curve down to the road's own line 50 metres off (38 for a farm track, which ends in its field). `DeckProfile` is the hump: a rounded crest, a straight grade of about 1 in 10 for a road and 1 in 7 for a farm track, and a sag onto the road. `Road.OnTheGround` leaves that length of the flat road out, with its hedges, kerbs and centre line.
+- **The brick.** Walls take the plain Flemish bond of the houses. The arch has a look of its own, `Arch.shader` through `ArchLook`: the ring's bricks are laid on end round the curve, the soffit's run the length of the barrel, with soot along the crown, green damp up from the springing and lime run out of the joints. The two Tamhorn bridges take the houses' limewash.
+
+A walker is stopped by the walls and passes under the arch on the towpath; the embankments and the decks are not yet ground to walk on. The ramps come down to today's flat ground, so they will want meeting to the real heights when the terrain is raised.
 
 ## The mirror in the cut
 

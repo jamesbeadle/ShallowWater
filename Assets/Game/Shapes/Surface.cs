@@ -114,6 +114,11 @@ namespace ShallowWater.Game.Shapes
         AlderLeaves,
         WillowBark,
         WillowLeaves,
-        Rush
+        Rush,
+        ArchRing,
+        ArchSoffit,
+        CorrugatedIron,
+        BarnShadow,
+        CulvertShadow
     }
 }

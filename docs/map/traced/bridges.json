@@ -1,0 +1,28 @@
+{"bridges":[
+{"name":"Bowmans Bridge","number":82,"road":"Huddlesford to Whittington lane"},
+{"name":"Cheadles Bridge","number":81,"road":"Farm track over the canal below Huddlesford"},
+{"name":"Burton Road Bridge","number":80,"road":"Whittington to Fisherwick road"},
+{"name":"Whittington Bridge","number":79,"longitude":-1.7604012,"latitude":52.6777667},
+{"name":"Whittington Bridge","number":78,"road":"Lane to the canal bend at Whittington"},
+{"name":"Whittington Bridge","road":"Whittington to Hademore road"},
+{"name":"Hademore House Bridge","from":"Whittington Bridge","furlongs":3.75},
+{"name":"Hademore Farm Bridge","from":"Whittington Bridge","furlongs":5.75},
+{"name":"Tamhorn Farm Bridge","longitude":-1.73674,"latitude":52.66513,"limewashed":true},
+{"name":"Tamhorn House Bridge","longitude":-1.73497,"latitude":52.6619,"limewashed":true},
+{"name":"Tamhorn Park Bridge","from":"Tamhorn House Bridge","furlongs":4},
+{"name":"Hopwas Wood Bridge","longitude":-1.735908,"latitude":52.648945},
+{"name":"Hopwas School Bridge","from":"Lichfield Road Bridge","furlongs":-0.75},
+{"name":"Lichfield Road Bridge","road":"Lichfield to Tamworth road"},
+{"name":"Dixon's Bridge","longitude":-1.7371049,"latitude":52.6419071},
+{"name":"Balls Bridge","road":"Hopwas lane over the canal"},
+{"name":"Dunstall Bridge","road":"Hopwas to Dunstall road"},
+{"name":"Dunstall Farm Bridge","from":"Dunstall Bridge","furlongs":1.75},
+{"name":"Sutton Road Bridge","road":"Tamworth to Bonehill and Bassett's Pole road"},
+{"name":"Bonehill Road Bridge","from":"Sutton Road Bridge","furlongs":3.25},
+{"name":"Tamworth Road Bridge","number":76,"road":"Tamworth to Fazeley road"},
+{"name":"Kettlebrook Barn Bridge","number":75,"from":"Tamworth Road Bridge No 76","furlongs":5.75},
+{"name":"Kettlebrook Bridge","number":74,"road":"Tamworth to Kettlebrook road"}
+],
+"unbridged":[
+{"road":"Glascote road","why":"it crosses at the head of Glascote bottom lock, and is built with the lock"}
+]}

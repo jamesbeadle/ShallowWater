@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using ShallowWater.Game.Ground;
+using ShallowWater.Game.Rivers;
 using ShallowWater.Game.Shapes;
 
 namespace ShallowWater.Game.Railways
@@ -58,6 +59,13 @@ namespace ShallowWater.Game.Railways
         {
             var place = Place(point.Along, point.Across);
             return new WorldPoint(place.East, point.HeightMetres, place.North);
+        }
+
+        public Covering CoveringFrom(int firstPoint, int pointCount)
+        {
+            var places = Line.Points.Skip(firstPoint).Take(pointCount);
+            var deepest = levels.Skip(firstPoint).Take(pointCount).Max(level => Math.Abs(level));
+            return new Covering(new GroundLine(places), TrackBed.CessEdgeMetres + deepest * TrackBed.BatterRunPerMetre);
         }
 
         public Span Between(GroundPoint oneEnd, GroundPoint otherEnd)

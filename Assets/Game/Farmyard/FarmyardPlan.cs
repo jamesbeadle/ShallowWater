@@ -1,15 +1,16 @@
 using System.Collections.Generic;
 using System.Linq;
+using ShallowWater.Game.Barns;
 using ShallowWater.Game.Ground;
 
 namespace ShallowWater.Game.Farmyard
 {
     public static class FarmyardPlan
     {
-        public const double RickRadiusMetres = 3.2;
-        public const double RickApexMetres = 4.6;
-        public const double MuckHeapRadiusMetres = 2.6;
-        public const double MuckHeapHeightMetres = 1.1;
+        public const double RickRadiusMetres = Hayrick.RadiusMetres;
+        public const double RickApexMetres = Hayrick.ApexMetres;
+        public const double MuckHeapRadiusMetres = Midden.RadiusMetres;
+        public const double MuckHeapHeightMetres = Midden.HeightMetres;
         private const double RatRunFromTheRickMetres = 0.5;
         private const int RatRunsRoundARick = 6;
         private const int MoundSides = 12;

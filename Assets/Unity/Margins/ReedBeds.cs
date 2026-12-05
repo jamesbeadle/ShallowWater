@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using ShallowWater.Game.Margins;
+using ShallowWater.Game.Shapes;
 using ShallowWater.Unity.Looks;
 using UnityEngine;
 
@@ -12,17 +14,22 @@ namespace ShallowWater.Unity.Margins
 
         public static IEnumerable<GameObject> Grown(IEnumerable<MarginTuft> tufts)
         {
-            var beds = tufts.GroupBy(TileOf).SelectMany(tile => tile.GroupBy(tuft => tuft.Plant));
-            return beds.Select(bed => Bed(bed.Key, bed));
+            return Grown(tufts, Finishes.For);
         }
 
-        private static GameObject Bed(MarginPlant plant, IEnumerable<MarginTuft> tufts)
+        public static IEnumerable<GameObject> Grown(IEnumerable<MarginTuft> tufts, Func<Surface, Material> finish)
+        {
+            var beds = tufts.GroupBy(TileOf).SelectMany(tile => tile.GroupBy(tuft => tuft.Plant));
+            return beds.Select(bed => Bed(bed.Key, bed, finish(MarginSurfaces.Of(bed.Key))));
+        }
+
+        private static GameObject Bed(MarginPlant plant, IEnumerable<MarginTuft> tufts, Material finish)
         {
             var bed = new GameObject(plant.ToString());
             var filter = bed.AddComponent<MeshFilter>();
             filter.sharedMesh = TuftCards.MeshOf(tufts);
             var renderer = bed.AddComponent<MeshRenderer>();
-            renderer.sharedMaterial = Finishes.For(MarginSurfaces.Of(plant));
+            renderer.sharedMaterial = finish;
             return bed;
         }
 

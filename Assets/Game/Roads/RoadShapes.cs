@@ -17,7 +17,7 @@ namespace ShallowWater.Game.Roads
 
         private static void Lay(SurfaceShapes surfaces, Road road, RoadSurroundings surroundings)
         {
-            surfaces.AddRibbon(road.Between(road.Whole), RoadSection.Carriageway(road));
+            foreach (var span in road.OnTheGround) surfaces.AddRibbon(road.Between(span), RoadSection.Carriageway(road));
             if (road.HasCentreLine) CentreLines.Paint(surfaces, road);
             foreach (var side in Sides) Border(surfaces, road, side, surroundings);
         }

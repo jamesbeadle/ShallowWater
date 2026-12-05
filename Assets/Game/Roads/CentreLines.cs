@@ -15,6 +15,8 @@ namespace ShallowWater.Game.Roads
             var dash = Band.Flat(Surface.RoadLine, WidthMetres, road.HeightMetres + AboveTheRoadMetres);
             for (var from = GapMetres; from + DashMetres <= road.LengthMetres; from += DashMetres + GapMetres)
             {
+                var isOnABridge = road.IsCarriedAt(from) || road.IsCarriedAt(from + DashMetres);
+                if (isOnABridge) continue;
                 surfaces.AddRibbon(road.Between(new Span(from, from + DashMetres)), dash);
             }
         }
