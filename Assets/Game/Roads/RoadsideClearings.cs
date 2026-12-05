@@ -14,6 +14,7 @@ namespace ShallowWater.Game.Roads
         private const double BesideTheWaterMetres = 4.5;
         private const double BesideTheRiverMetres = 3;
         private const double BesideTheRailwayMetres = 3;
+        private const double BesideADriveMetres = 3;
         private const double Half = 0.5;
 
         private readonly List<ClearedChunk> chunks = new List<ClearedChunk>();
@@ -41,6 +42,11 @@ namespace ShallowWater.Game.Roads
         public void ClearAroundRoad(Road road)
         {
             ClearAround(road.Line, road.HalfWidthMetres + JunctionMouthMetres, road.Index);
+        }
+
+        public void ClearAroundADrive(GroundLine drive)
+        {
+            ClearAround(drive, BesideADriveMetres, NotARoad);
         }
 
         public bool IsCleared(GroundPoint place, Road road)

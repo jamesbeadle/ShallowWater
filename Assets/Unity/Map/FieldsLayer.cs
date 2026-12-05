@@ -29,6 +29,7 @@ namespace ShallowWater.Unity.Map
             foreach (var river in MapLines.ReadIfPresent(MapLayers.River)) keptClear.AroundTheRiver(river);
             foreach (var railway in MapLines.ReadIfPresent(MapLayers.Railway)) keptClear.AroundTheRailway(railway);
             foreach (var road in RoadsLayer.OnTheMap()) keptClear.AroundRoad(road);
+            FarmsLayer.KeepTheHedgesOff(keptClear, pound);
             return keptClear;
         }
     }

@@ -59,6 +59,7 @@ namespace ShallowWater.Unity.World
             VillagesLayer.Turf();
             BuildingsLayer.Raise();
             InnsLayer.Raise();
+            FarmsLayer.Raise();
             CanalLayer.Dig(pound);
             HuddlesfordPlanks.Drop(pound);
             GlascoteLock.CloseItsBottomGates(pound);

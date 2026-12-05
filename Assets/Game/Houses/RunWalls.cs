@@ -39,7 +39,7 @@ namespace ShallowWater.Game.Houses
             surfaces.Add(walls, Gable(end, run.RidgeMetres));
         }
 
-        private static Shape Gable(WallFace end, double ridgeMetres)
+        public static Shape Gable(WallFace end, double ridgeMetres)
         {
             var rise = end.Rise;
             var eaves = rise.HeightMetres;
