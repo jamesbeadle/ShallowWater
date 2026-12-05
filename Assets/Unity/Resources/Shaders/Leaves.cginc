@@ -8,6 +8,9 @@
 #define NEEDLE_WIDTH 0.028
 #define OAK_LOBES 4.5
 #define HAZEL_TEETH 14.0
+#define ALDER_TEETH 16.0
+#define ALDER_NOTCH 0.1
+#define WILLOW_BREADTH 0.3
 #define SHARPEST_LEAVES 0.2
 #define BLURRIEST_LEAVES 0.55
 #define GROWN_EDGE_RAGGEDNESS 0.3
@@ -70,13 +73,29 @@ float HazelLeaf(float2 leaf)
     return body * (1.0 - 0.06 * abs(sin(along * 3.14159 * HAZEL_TEETH))) - abs(leaf.y);
 }
 
+float AlderLeaf(float2 leaf)
+{
+    float along = leaf.x + 0.5;
+    float notched = along + ALDER_NOTCH * saturate(1.0 - abs(leaf.y) * 8.0) * saturate((along - 0.5) * 4.0);
+    float body = sqrt(saturate(notched * (1.0 - notched))) * 0.8;
+    return body * (1.0 - 0.05 * abs(sin(notched * 3.14159 * ALDER_TEETH))) - abs(leaf.y);
+}
+
+float WillowLeaf(float2 leaf)
+{
+    float along = leaf.x + 0.5;
+    return pow(saturate(along), 0.6) * saturate(1.0 - along) * WILLOW_BREADTH - abs(leaf.y);
+}
+
 float LeafInside(float2 leaf, float shape)
 {
     if (shape < 0.5) return OakLeaf(leaf);
     if (shape < 1.5) return Leaflet(leaf, 0.3);
     if (shape < 2.5) return BirchLeaf(leaf);
     if (shape < 3.5) return NeedleTuft(leaf);
-    return HazelLeaf(leaf);
+    if (shape < 4.5) return HazelLeaf(leaf);
+    if (shape < 5.5) return AlderLeaf(leaf);
+    return WillowLeaf(leaf);
 }
 
 void SubClumpsOf(float seed, out float3 discs[SUB_CLUMPS])

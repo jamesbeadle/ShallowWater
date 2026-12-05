@@ -104,6 +104,13 @@ namespace ShallowWater.Game.Shapes
         SignGreen,
         SignBlue,
         PlainCabin,
-        WhiteLead
+        WhiteLead,
+        Reeds,
+        Reedmace,
+        Sedge,
+        AlderBark,
+        AlderLeaves,
+        WillowBark,
+        WillowLeaves
     }
 }
