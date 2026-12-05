@@ -145,7 +145,7 @@ The game's side is plain C# in `Assets/Game/Trapped`:
 In the Unity layer, `Assets/Unity/Trapped`:
 
 - `TrappedBoats.Moor` is called once from `PoundBootstrap`. `TrappedBoatYard` builds each boat under one object, *Boats trapped by the strike*, each named for where she lies.
-- `TrappedBoatParts` makes the meshes of each form once, and every boat of that form shares them and the finishes *Sparrow* has, so thirteen boats cost four boats' memory and the looks that allow it are drawn together.
+- `TrappedBoatParts` makes the meshes of each form once, and every boat of that form shares them and the finishes *Sparrow* has, so thirteen boats cost three boats' memory and the looks that allow it are drawn together.
 - The cabin sides are a surface of their own, `PlainCabin`: the same panels, coach lines, engine room doors and porthole, with no name and no roses, so none of them reads SPARROW.
 - `Liveries` gives each her paint through a property block on her own cabin sides, back doors, deck board and cans: the company's boats in *Sparrow*'s red and green, the coal merchant's in green and red, the Number Ones in red and blue or green and grained oak, and all of them cleaner than she is. `ShutDoorsLook` moves the door panels to where shut doors hang.
 - A boat with her range lit has a `Plume` at her chimney, with `SmokeLook.StoveOfAMooredBoat`: the smoke look leaves a moving boat's smoke behind her, and `_Carried` turns that off for a boat that is not the one moving.
@@ -156,12 +156,12 @@ In the Unity layer, `Assets/Unity/Trapped`:
 
 Every cabin side carries its owner on a small top line and the boat's name large beneath, cream with a black shade, in the same signwriter's capitals as the inn boards. The words are one line a boat in `docs/art/signs/boats.json`; `python3 -m tools.signs --preview` letters them into `Assets/StreamingAssets/map/boat-lettering.json` and draws them all on `docs/art/boat-lettering.png`, and a test holds every berth's name to a line in that file.
 
-- **Fellows Morton & Clayton Ltd**, the company carrier of the story bible: motors *Peacock* (built at Saltley in 1915, fleet number 102), *Bream*, *Dory*, *Shad* and *Lamprey* (the fish class of the middle 1930s), and the butty *Kildare* (1913) breasted outside *Dory* above Fazeley Junction.
+- **Fellows Morton & Clayton Ltd**, the company carrier of the story bible: motors *Peacock* (built at Saltley in 1915, fleet number 102), *Bream*, *Dory*, *Shad* and *Lamprey* (the company's fish class), and the butty *Kildare* breasted outside *Dory* above Fazeley Junction.
 - **Samuel Barlow Coal Co. Ltd**, the Tamworth coal carrier whose dock was at Glascote: the motor *Beatty*, launched at Northwich in November 1937 and new in service in 1938, below Glascote locks.
 - **Number Ones**: *Providence*, *Mayflower* and *Rose* are horse boats and *Elizabeth* and *Four Sisters* old motors, each lettered with her owner's name and home town on the Coventry. The owners and these five names are made up.
 - **The odd one out** lies shut up below Huddlesford Junction: fresh green paint over both lines, and the old lettering, a company boat called *Linnet*, still to be read through it. *Linnet* is made up too.
 
-Known to be unsure, and one line each to change: the fleet numbers are left off because only *Peacock*'s could be checked; how the company set its lines out on the panel is not copied from a photograph; the coal merchant's green and red is a guess; and the lettering is clean paint laid over the cabin side, so it does not take the soot the panel takes. Sources: the Inland Waterways Association's historic boat spotting guide, the National Historic Ships register entry for *Beatty*, and the Canal & River Trust's catalogue of the Peter Nurser photographs of Barlow boats.
+Known to be unsure, and one line each to change: *Shad*, the fish class's building in the middle 1930s and *Kildare*'s in 1913 are from memory and were not checked against a source; the fleet numbers are left off because only *Peacock*'s could be checked; how the company set its lines out on the panel is not copied from a photograph; the coal merchant's green and red is a guess; and the lettering is clean paint laid over the cabin side, so it does not take the soot the panel takes. Sources: the Inland Waterways Association's historic boat spotting guide, the encyclopaedia entry for *Peacock*, the National Historic Ships register entry for *Beatty*, and the Canal & River Trust's catalogue of the Peter Nurser photographs of Barlow boats.
 
 ## The mirror in the cut
 
