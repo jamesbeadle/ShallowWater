@@ -12,5 +12,11 @@ namespace ShallowWater.Game.Woods
         public int Seed { get; }
         public TreeSpecies Species => Habit.Species;
         public double TrunkRadiusMetres => Habit.TrunkRadiusMetres;
+        public bool IsPollarded => Habit.IsPollarded;
+
+        public bool IsSeenFarOffAs(TreeForm other)
+        {
+            return Species == other.Species && IsPollarded == other.IsPollarded;
+        }
     }
 }

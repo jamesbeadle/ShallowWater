@@ -12,6 +12,8 @@ namespace ShallowWater.Unity.Looks
         public static readonly BarkPattern BirchPaper = new BarkPattern(Papery, 9, 0.3f, 0.004f, 0.08f);
         public static readonly BarkPattern PinePlates = new BarkPattern(Plated, 9, 0.5f, 0.03f, 0.15f);
         public static readonly BarkPattern HazelSmooth = new BarkPattern(Papery, 7, 0.4f, 0.002f, 0.2f);
+        public static readonly BarkPattern AlderFissures = new BarkPattern(Furrowed, 24, 0.5f, 0.012f, 0.3f);
+        public static readonly BarkPattern WillowRidges = new BarkPattern(Netted, 12, 0.6f, 0.03f, 0.4f);
         public const float BirchFootMetres = 2.2f;
         public const float PineUpperFromMetres = 11f;
     }
