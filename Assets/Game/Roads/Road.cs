@@ -37,6 +37,7 @@ namespace ShallowWater.Game.Roads
         public double WidthMetres => roadClass.WidthMetres;
         public double HalfWidthMetres => roadClass.HalfWidthMetres;
         public double VergeWidthMetres => roadClass.VergeWidthMetres;
+        public bool HasVerges => roadClass.HasVerges;
         public bool HasCentreLine => roadClass.HasCentreLine;
         public bool HasTelegraphPoles => roadClass.HasTelegraphPoles;
 

@@ -7,7 +7,7 @@ Shader "Shallow Water/Foliage"
         _Turned ("Leaves turned", Color) = (0.4, 0.25, 0.1, 1)
         _Autumn ("How far autumn has come", Range(0, 1)) = 0.35
         _AutumnSpread ("How much trees differ", Range(0, 1)) = 0.5
-        _LeafShape ("Leaf: 0 oak, 1 ash, 2 birch, 3 needles, 4 hazel", Float) = 0
+        _LeafShape ("Leaf: 0 oak, 1 ash, 2 birch, 3 needles, 4 hazel, 5 alder, 6 willow", Float) = 0
         _LeafMetres ("Length of a leaf", Float) = 0.16
         _Translucency ("Light through the leaves", Float) = 0.6
         _Sway ("Sway in the wind", Float) = 0.12

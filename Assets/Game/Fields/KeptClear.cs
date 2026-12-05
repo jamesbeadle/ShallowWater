@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using ShallowWater.Game.Ground;
 using ShallowWater.Game.Pound;
+using ShallowWater.Game.Rivers;
 using ShallowWater.Game.Roads;
 using ShallowWater.Game.Walking;
 
@@ -30,9 +31,9 @@ namespace ShallowWater.Game.Fields
             Around(canal, PoundLimits.ChannelHalfWidthMetres + BesideTheWaterMetres);
         }
 
-        public void AroundTheRiver(GroundLine river)
+        public void AroundTheRiver(Watercourse river)
         {
-            Around(river, LineBands.RiverWidthMetres * Half + BesideTheRiverMetres);
+            Around(river.Line, river.ReachMetres + BesideTheRiverMetres);
         }
 
         public void AroundTheRailway(GroundLine railway)

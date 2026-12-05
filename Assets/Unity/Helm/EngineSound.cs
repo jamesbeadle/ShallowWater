@@ -19,12 +19,15 @@ namespace ShallowWater.Unity.Helm
         private AudioSource beats;
         private AudioSource water;
         private AudioClip beat;
+        private AudioClip cough;
         private float untilTheNextBeat;
+        private bool wasStopped;
 
         private void Start()
         {
             helm = GetComponent<BoatController>();
             beat = Clips.Of("Bolinder beat", BolinderBeat.Samples(SamplesPerSecond));
+            cough = Clips.Of("Bolinder cough", BolinderBeat.Cough(SamplesPerSecond));
             beats = Source();
             water = Source();
             water.clip = Clips.Of("Water at the bow", WaterHush.Samples(SamplesPerSecond));
@@ -34,12 +37,24 @@ namespace ShallowWater.Unity.Helm
 
         private void Update()
         {
-            var work = Mathf.Abs(helm.EngineTurns);
             water.volume = WaterVolume * Mathf.Abs(helm.SpeedShare);
+            var engine = helm.EngineState;
+            var isRestarting = wasStopped && !engine.IsStopped;
+            wasStopped = engine.IsStopped;
+            if (engine.IsStopped) return;
+            var work = Mathf.Abs((float)engine.Turns);
+            var secondsBetweenBeats = 1 / Mathf.Lerp(TickoverBeatsPerSecond, FullBeatsPerSecond, work);
+            if (isRestarting) Cough(secondsBetweenBeats);
             untilTheNextBeat -= Time.deltaTime;
             if (untilTheNextBeat > 0) return;
             beats.PlayOneShot(beat, Mathf.Lerp(QuietestBeat, 1, work));
-            untilTheNextBeat += 1 / Mathf.Lerp(TickoverBeatsPerSecond, FullBeatsPerSecond, work);
+            untilTheNextBeat += secondsBetweenBeats;
+        }
+
+        private void Cough(float secondsUntilTheFirstBeat)
+        {
+            beats.PlayOneShot(cough);
+            untilTheNextBeat = secondsUntilTheFirstBeat;
         }
 
         private AudioSource Source()

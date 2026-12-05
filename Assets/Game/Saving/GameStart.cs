@@ -1,6 +1,8 @@
 using ShallowWater.Game.Boat;
 using ShallowWater.Game.Day;
+using ShallowWater.Game.Missions;
 using ShallowWater.Game.Pound;
+using ShallowWater.Game.Wildlife;
 using CanalPound = ShallowWater.Game.Pound.Pound;
 
 namespace ShallowWater.Game.Saving
@@ -30,6 +32,12 @@ namespace ShallowWater.Game.Saving
         {
             if (IsFresh) return MooredAtHopwas(pound);
             return new BoatMotion(saved.BoatPosition, saved.BoatBearing);
+        }
+
+        public FarmJob FarmJobOn(Flock farmFlock)
+        {
+            if (IsFresh) return new FarmJob(farmFlock);
+            return FarmJob.Resumed(farmFlock, saved.FarmJobProgress);
         }
 
         private static BoatMotion MooredAtHopwas(CanalPound pound)

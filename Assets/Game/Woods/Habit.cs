@@ -7,6 +7,7 @@ namespace ShallowWater.Game.Woods
 
         public TreeSpecies Species { get; set; }
         public bool IsYoung { get; set; }
+        public bool IsPollarded { get; set; }
         public double HeightMetres { get; set; }
         public double TrunkRadiusMetres { get; set; }
         public double TrunkShare { get; set; }

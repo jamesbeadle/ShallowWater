@@ -16,6 +16,9 @@ from .pound_line import Line, crossingsByRoad
 
 BRIDGES = "bridges"
 UNBRIDGED = "unbridged"
+POUND = "pound"
+ROADS = "roads"
+LINES = "lines"
 NO_ROAD = -1
 NO_NUMBER = 0
 TRACED_METRES_IN_A_FURLONG = 195.0
@@ -59,8 +62,9 @@ def bridgeRecord(entry: dict, along: float, pound: Line, roadNames: list[str]) -
     }
 
 
-def bridgeRecords(tracing: dict, poundCurve: list[Point], roads: list[tuple[str, list[Point]]]) -> list[dict]:
-    pound = Line(poundCurve)
+def bridgeRecords(tracing: dict, tracings: dict[str, dict], curveOf) -> list[dict]:
+    pound = Line(curveOf(tracings[POUND][LINES][0]))
+    roads = [(line["name"], curveOf(line)) for line in tracings[ROADS][LINES]]
     crossed = crossingsByRoad(pound, roads)
     left = unclaimed(tracing, crossed)
     if left:

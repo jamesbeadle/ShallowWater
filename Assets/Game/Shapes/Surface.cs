@@ -10,6 +10,8 @@ namespace ShallowWater.Game.Shapes
         Grass,
         Bank,
         River,
+        Brook,
+        RiverShoal,
         Railway,
         MainRoad,
         Road,
@@ -105,6 +107,14 @@ namespace ShallowWater.Game.Shapes
         SignBlue,
         PlainCabin,
         WhiteLead,
+        Reeds,
+        Reedmace,
+        Sedge,
+        AlderBark,
+        AlderLeaves,
+        WillowBark,
+        WillowLeaves,
+        Rush,
         ArchRing,
         ArchSoffit
     }
