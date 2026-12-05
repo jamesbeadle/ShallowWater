@@ -37,9 +37,9 @@ def blockRows(tracing: dict, obstacles: list[Obstacle]) -> list[list[Point]]:
 
 
 def standingRows(tracing: dict, streets: tuple[list, list], taken: list[list[Point]], obstacles: list[Obstacle]) -> list[list[Point]]:
-    villages, roads = streets
+    villages, fronted = streets
     standing = []
-    for row in blockRows(tracing, obstacles) + streetRows(villages, roads):
+    for row in blockRows(tracing, obstacles) + streetRows(villages, fronted):
         for part in placedRows(row, obstacles):
             isClear = not any(overlaps(part, other) for other in standing + taken)
             standing += [part] if isClear else []

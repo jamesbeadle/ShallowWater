@@ -19,6 +19,9 @@ namespace ShallowWater.Game.Roads
         private const double LaneWidthMetres = 3.6;
         private const double LaneVergeMetres = 0.8;
         private const double LaneHeightMetres = -0.19;
+        private const double CourtWidthMetres = 3;
+        private const double CourtVergeMetres = 0;
+        private const double CourtHeightMetres = -0.2;
 
         public static readonly RoadClass Main =
             new RoadClass(Surface.MainRoad, MainRoadWidthMetres, MainRoadVergeMetres, MainRoadHeightMetres, Furniture.CentreLineAndTelegraphPoles);
@@ -28,6 +31,8 @@ namespace ShallowWater.Game.Roads
             new RoadClass(Surface.Road, MinorRoadWidthMetres, MinorRoadVergeMetres, MinorRoadHeightMetres, Furniture.None);
         public static readonly RoadClass Lane =
             new RoadClass(Surface.Lane, LaneWidthMetres, LaneVergeMetres, LaneHeightMetres, Furniture.None);
+        public static readonly RoadClass Court =
+            new RoadClass(Surface.Pavement, CourtWidthMetres, CourtVergeMetres, CourtHeightMetres, Furniture.None);
 
         private static readonly Dictionary<string, RoadClass> ByKind = new Dictionary<string, RoadClass>
         {
@@ -35,6 +40,7 @@ namespace ShallowWater.Game.Roads
             { LineKinds.SecondaryRoad, Secondary },
             { LineKinds.TertiaryRoad, Minor },
             { LineKinds.UnclassifiedRoad, Lane },
+            { LineKinds.Court, Court },
         };
 
         public static RoadClass For(string kind)
