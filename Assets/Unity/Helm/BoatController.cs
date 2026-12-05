@@ -2,6 +2,7 @@ using ShallowWater.Game.Boat;
 using ShallowWater.Game.Ground;
 using ShallowWater.Game.Mooring;
 using ShallowWater.Game.Pound;
+using ShallowWater.Game.Trapped;
 using UnityEngine;
 
 namespace ShallowWater.Unity.Helm
@@ -16,6 +17,7 @@ namespace ShallowWater.Unity.Helm
         private Mooring mooring = new Mooring();
 
         public BoatMotion Motion { get; private set; }
+        public TrappedFleet Fleet { get; private set; } = TrappedFleet.None;
         public bool IsManned { get; private set; } = true;
         public ThrottleNotch Notch => throttle.Notch;
         public float RudderShare => Motion == null ? 0 : (float)Motion.Rudder;
@@ -47,6 +49,11 @@ namespace ShallowWater.Unity.Helm
             mooring = lines;
         }
 
+        public void Among(TrappedFleet trapped)
+        {
+            Fleet = trapped;
+        }
+
         private void Update()
         {
             if (Motion == null) return;
@@ -73,6 +80,7 @@ namespace ShallowWater.Unity.Helm
             var pull = MooringPull.On(mooring, Motion);
             Motion.Advance(seconds, throttle.Notch, rudder, suction + pull);
             Banks.Keep(Motion, pound);
+            HullContact.Keep(Motion, Fleet.Boats);
         }
 
         private void WorkTheLever()
