@@ -65,6 +65,26 @@ The fields are the farmland of October 1938 within 1.5 kilometres of the pound, 
 
 The ground sheet with the old patchwork drops a few centimetres below the fields and shows only beyond the farmland; M swaps the fields and the patchwork for the period map together.
 
+## The works on the water
+
+Three things close the pound, and each is built of what it was built of in 1938. They are plain C# like everything else, in `Assets/Game/Locks` and `Assets/Game/Obstructions`, measured from a `CutFrame` (`Assets/Game/Pound`): a place on a canal's centre line with the way ahead and the way across, so a wall or a gate is set out in metres ahead and metres from the centre line. `Baulk` (`Assets/Game/Shapes`) saws every squared timber, tapered or not, and the raking brick of the wing walls.
+
+**Glascote bottom lock** (`LockShapes`) is a narrow lock at its true size: a chamber 2.2 metres wide and 22.4 between the gates, rising 2.08 metres, so the lockside stands 2.43 metres above the pound's water. Sparrow's limit is still `Pound.LockGatesAlong`, which is the lock's tail: the bottom gates hang 1.2 metres inside it, where their balance beams swing over the lockside and not over the water.
+
+- `LockWalls` raises the brick chamber walls and the tail and head faces, with stone quoins at the tail corners, a nosed stone coping along the chamber and across both ends, setts on the lockside (`Lockside` says how far each side reaches and how much of it is paved) and grass beyond them on the offside.
+- `LockBatter` grasses the slope down each side, `WingWall` rakes a brick wing wall with its coping down the slope at the offside tail and at both sides of the head, and `TowpathRamp` carries the towpath up beside the tail: sixteen metres of setts behind a stone edge on a brick wall that rises with it, following the pound's own curve.
+- `BottomGates` hangs the pair of mitred gates and `TopGate` the single gate. `GateLeaf` is one leaf from its heel post to its head; `GateFrame` builds the heel and head posts, the upright sheeting board by board on the upstream face and the bars across the downstream face, closer together towards the bottom; `BalanceBeam` lays the tapered beam over the heel post with its iron strap and its end in white lead; `Footboard` hangs the plank a boatman crosses by on its two iron brackets.
+- `PaddleGear` is the rack, the stand with its pinion, the square spindle a windlass fits and the rod down to the paddle. Each bottom gate carries one, and a ground paddle stands on a post either side of the top gate.
+- `LockChamber` builds the cill under the top gate and the upper pound held behind it, with the company's stop-planks dropped across the head; `StrappingPosts` stands the rope-worn timber posts on the towpath side.
+
+The chamber stands empty, at the pound's level, as an unattended lock does once its gates have leaked. The gates stay shut. `LockShapes.Footings` gives the walker the lock and its ramp as ground he cannot cross, because the walker's ground has no heights yet to climb them by.
+
+**The Huddlesford stop-planks** (`StopNarrows`) lie in a narrows: two brick abutments under a stone coping that close the cut to 2.5 metres, with five oak planks (`StopPlank`) dropped between them, each with two iron staples to lift it by, and two spare planks left on bearers on the towpath side. The face of the narrows is `Pound.PlanksAlong`.
+
+**The Fazeley chain** (`ChainAcross`) hangs 25 metres into the Birmingham and Fazeley between two cast-iron posts (`ChainPost`, each with an eye for the chain), sagging to 0.3 metres above the water along `ChainSag`. Every link is a link (`ChainLink`): an oval of iron bar, each turned a quarter to the one before, and the first is padlocked to the towpath-side post (`Padlock`).
+
+In the Unity layer `GlascoteLock`, `HuddlesfordPlanks` and `FazeleyChain` only draw those shapes through `ShapeMeshes.BuildEach` and make them solid. Brick, stone, setts, timber and iron take the looks they have everywhere else; `Surface.WhiteLead` is the one new surface, the worn white paint of the beam ends.
+
 ## Relief
 
 Every look also shapes the light, not just the colour: mortar sits back from the brick, slates step down at their laps, rivets stand proud of the hull, leaf clumps bulge and furrows run across the plough. `Relief.cginc` turns a height in metres into a bent normal from the screen-space change in that height, so no normal maps are needed, and every mesh carries tangents (`ShapeMeshes`) so the bent normal can be handed to Unity's lighting. Fine relief fades with distance like the patterns do, so nothing sparkles far off.
