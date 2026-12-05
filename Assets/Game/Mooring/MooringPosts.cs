@@ -31,7 +31,11 @@ namespace ShallowWater.Game.Mooring
             var nearest = withinReach.OrderBy(bollard => bollard.DistanceTo(feet)).ToList();
             var hasABollardWithinReach = nearest.Any();
             if (!hasABollardWithinReach) return Pinned(feet, bearing);
-            var bollard = nearest.First();
+            return OnABollard(nearest.First());
+        }
+
+        public static MooringPost OnABollard(GroundPoint bollard)
+        {
             return new MooringPost(bollard, BollardTieMetres, Bollards.RadiusMetres, IsABollard);
         }
 

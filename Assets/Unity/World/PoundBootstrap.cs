@@ -6,6 +6,7 @@ using ShallowWater.Unity.Picture;
 using ShallowWater.Unity.Player;
 using ShallowWater.Unity.Saving;
 using ShallowWater.Unity.Sky;
+using ShallowWater.Unity.Trapped;
 using UnityEngine;
 using UnityEngine.UIElements;
 using CanalPound = ShallowWater.Game.Pound.Pound;
@@ -22,6 +23,7 @@ namespace ShallowWater.Unity.World
             var scenery = Scenery.Built(pound);
             var land = LandSurvey.Of(pound, scenery);
             var boat = SparrowModel.Launched(start.BoatOn(pound), pound);
+            TrappedBoats.Moor(pound, boat);
             var camera = OrbitingCamera();
             boat.AddComponent<ShoreLeave>().Crew(pound, land, camera);
             boat.AddComponent<PocketBook>().Opens(screen, dayAndNight, pound);
