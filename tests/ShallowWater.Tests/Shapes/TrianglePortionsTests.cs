@@ -13,7 +13,7 @@ namespace ShallowWater.Tests
         public void NoPortionIsTooLarge()
         {
             var portions = TrianglePortions.NoLargerThan(FiveTrianglesSharingPoints, MostTriangles);
-            var sizes = portions.Select(portion => portion.Triangles.Count);
+            var sizes = portions.Select(CornerCount);
             Assert.That(sizes, Is.EqualTo(new[] { 6, 6, 3 }));
         }
 
@@ -31,6 +31,12 @@ namespace ShallowWater.Tests
             var portions = TrianglePortions.NoLargerThan(FiveTrianglesSharingPoints, MostTriangles);
             var first = portions.First();
             Assert.That(first.Points, Is.EqualTo(new[] { 0, 1, 2, 3 }));
+        }
+
+        private static int CornerCount(TrianglePortion portion)
+        {
+            var corners = portion.Triangles;
+            return corners.Count;
         }
     }
 }
