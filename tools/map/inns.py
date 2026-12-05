@@ -1,7 +1,7 @@
 """The old inns of the demo area as they stood in 1938, each placed by hand off the period map where the sheet and the
 licensing records put it: the Plough at Huddlesford, the Swan, the Dog and the Bell at Whittington, the Red Lion and
-the Chequers at Hopwas bridge, the Three Tuns and the Plough and Harrow at Fazeley, the Park Inn at Kettlebrook and
-the Anchor at Glascote. Each stands on a plot wider than a house, fronting its nearest road or water at the set back,
+the Chequers at Hopwas bridge, the Three Tuns, the Plough and Harrow and the Three Horseshoes at Fazeley, the Park Inn
+and the Lamb at Kettlebrook and the Anchor and the Dolphin at Glascote. Each stands on a plot wider than a house, fronting its nearest road or water at the set back,
 and the rows of houses give way to it. Behind it goes a yard with a stable range across the far side, wherever the
 ground behind is clear of the roads, the water and the other inns.
 """
