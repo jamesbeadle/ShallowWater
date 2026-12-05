@@ -1,19 +1,28 @@
 """The houses along the streets of the villages and towns. The one-inch sheet drops most small buildings and draws none
 at all in Tamworth, Kettlebrook and Wilnecote, so the streets it does draw stand open. Every road through a village
 outline is lined on both sides with rows of houses, fronting the road at its set back: a town's frontage built up
-almost end to end with entries between, a village's broken by gardens, yards and paddocks.
+almost end to end with entries between, a village's broken by gardens, yards and paddocks. Where a side street or a court
+leaves the road, the rows on that side stop at its mouth.
 """
 from __future__ import annotations
 
 import random
 from typing import NamedTuple
 
-from .plane import Point, difference, opposite, rightAngleClockwise, size, stepped, unit
+from .lengthways import distancesAlong, pointAt
+from .mouths import Mouth, clearOfTheMouths
+from .plane import Point, difference, opposite, rightAngleClockwise, stepped, unit
 from .rows import ROW_DEPTH_METRES, row
 
 FRONT_FROM_THE_ROAD_MIDDLE_METRES = 10.0
 HALF = 0.5
 SIDES = (1.0, -1.0)
+
+
+class Street(NamedTuple):
+    name: str
+    curve: list[Point]
+    mouths: list[Mouth]
 
 
 class Character(NamedTuple):
@@ -45,24 +54,6 @@ def isInside(point: Point, outline: list[Point]) -> bool:
     return crossings % 2 == 1
 
 
-def distancesAlong(curve: list[Point]) -> list[float]:
-    distances = [0.0]
-    for start, end in zip(curve, curve[1:]):
-        distances.append(distances[-1] + size(difference(end, start)))
-    return distances
-
-
-def pointAt(curve: list[Point], distances: list[float], wanted: float) -> Point:
-    for index in range(1, len(curve)):
-        isWithinThisStep = distances[index] >= wanted
-        if not isWithinThisStep:
-            continue
-        stepLength = distances[index] - distances[index - 1]
-        fraction = (wanted - distances[index - 1]) / stepLength if stepLength else 0.0
-        return stepped(curve[index - 1], difference(curve[index], curve[index - 1]), fraction)
-    return curve[-1]
-
-
 def rowBeside(curve: list[Point], distances: list[float], start: float, length: float, side: float) -> list[Point]:
     first = pointAt(curve, distances, start)
     last = pointAt(curve, distances, start + length)
@@ -73,26 +64,27 @@ def rowBeside(curve: list[Point], distances: list[float], start: float, length: 
     return row(middle, along, backwards, length)
 
 
-def rowsAlongOneSide(curve: list[Point], outline: list[Point], character: Character, side: float, chance: random.Random) -> list[list[Point]]:
+def rowsAlongOneSide(street: Street, outline: list[Point], character: Character, side: float, chance: random.Random) -> list[list[Point]]:
+    curve = street.curve
     distances = distancesAlong(curve)
     rows = []
     start = chance.uniform(0.0, character.widestGapMetres)
     while start + character.shortestRowMetres < distances[-1]:
         length = min(chance.uniform(character.shortestRowMetres, character.longestRowMetres), distances[-1] - start)
         isBuilt = chance.random() < character.shareBuilt
-        candidate = rowBeside(curve, distances, start, length, side)
-        isInTheVillage = all(isInside(corner, outline) for corner in candidate)
-        rows += [candidate] if isBuilt and isInTheVillage else []
+        spans = clearOfTheMouths(start, length, street.mouths, side) if isBuilt else []
+        candidates = [rowBeside(curve, distances, first, kept, side) for first, kept in spans]
+        rows += [candidate for candidate in candidates if all(isInside(corner, outline) for corner in candidate)]
         start += length + chance.uniform(character.narrowestGapMetres, character.widestGapMetres)
     return rows
 
 
-def streetRows(villages: list[tuple[str, list[Point]]], roads: list[tuple[str, list[Point]]]) -> list[list[Point]]:
+def streetRows(villages: list[tuple[str, list[Point]]], streets: list[Street]) -> list[list[Point]]:
     rows = []
     for place, outline in villages:
         character = characterOf(place)
-        for road, curve in roads:
+        for street in streets:
             for side in SIDES:
-                chance = random.Random(f"{place}/{road}/{side}")
-                rows += rowsAlongOneSide(curve, outline, character, side, chance)
+                chance = random.Random(f"{place}/{street.name}/{side}")
+                rows += rowsAlongOneSide(street, outline, character, side, chance)
     return rows

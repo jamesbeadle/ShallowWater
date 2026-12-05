@@ -5,11 +5,7 @@ namespace ShallowWater.Game.Margins
 {
     public interface IWaterside
     {
-        IReadOnlyList<MarginHabit> Habits { get; }
-
         IEnumerable<double> WildAlongs(double stepMetres, double clearOfCrossingsMetres);
-
-        MarginGrowth GrowthAt(double along);
 
         WorldPoint PointAt(double along, double fromTheWaterMetres);
 

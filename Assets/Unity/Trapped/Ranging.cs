@@ -1,3 +1,4 @@
+using System;
 using ShallowWater.Game.Ground;
 using ShallowWater.Game.Trapped;
 using ShallowWater.Unity.Helm;
@@ -21,21 +22,21 @@ namespace ShallowWater.Unity.Trapped
 
         private MooredBoat boat;
         private BoatController passing;
-        private TrappedLines lines;
+        private Action relayTheLines;
         private Transform model;
         private float apartSeconds;
         private float linesLaidAtMetres;
 
-        public void Tend(MooredBoat mooredBoat, BoatController passingHelm, TrappedLines mooringLines)
+        public void Tend(MooredBoat mooredBoat, BoatController passingHelm, Action relayHerLines)
         {
             boat = mooredBoat;
             passing = passingHelm;
-            lines = mooringLines;
+            relayTheLines = relayHerLines;
             model = transform.GetChild(TheModel);
             Place();
             var berth = transform.position;
             apartSeconds = berth.x * SecondsApartPerMetre;
-            lines.Lay(boat);
+            relayTheLines();
         }
 
         private void Update()
@@ -47,7 +48,7 @@ namespace ShallowWater.Unity.Trapped
             var hasRanged = Mathf.Abs(ranged - linesLaidAtMetres) > RelayTheLinesAfterMetres;
             if (!hasRanged) return;
             Place();
-            lines.Lay(boat);
+            relayTheLines();
             linesLaidAtMetres = ranged;
         }
 

@@ -20,11 +20,6 @@ namespace ShallowWater.Unity.Looks
         private const float CratchFade = 0.5f;
         private const float CanFade = 0.4f;
         private static readonly Vector4 NoPanel = new Vector4(Unused, Unused, Unused, Unused);
-        private static readonly int FirstPanel = Shader.PropertyToID("_FirstPanel");
-        private static readonly int SecondPanel = Shader.PropertyToID("_SecondPanel");
-        private static readonly int PanelHeights = Shader.PropertyToID("_PanelHeights");
-        private static readonly int Decoration = Shader.PropertyToID("_Decoration");
-        private static readonly int Fade = Shader.PropertyToID("_Fade");
 
         public static Material CabinSides()
         {
@@ -67,9 +62,9 @@ namespace ShallowWater.Unity.Looks
 
         private static Material Panelled(Material paint, Vector4 firstPanel, Vector4 secondPanel, Vector4 heights)
         {
-            paint.SetVector(FirstPanel, firstPanel);
-            paint.SetVector(SecondPanel, secondPanel);
-            paint.SetVector(PanelHeights, heights);
+            paint.SetVector(PaintworkProperties.FirstPanel, firstPanel);
+            paint.SetVector(PaintworkProperties.SecondPanel, secondPanel);
+            paint.SetVector(PaintworkProperties.PanelHeights, heights);
             return paint;
         }
 
@@ -77,9 +72,9 @@ namespace ShallowWater.Unity.Looks
         {
             var paint = LookShaders.Made(LookShaders.Paintwork);
             PaintworkColours.Mix(paint);
-            paint.SetFloat(Decoration, decoration);
+            paint.SetFloat(PaintworkProperties.Decoration, decoration);
             paint.SetFloat(LookProperties.Soot, soot);
-            paint.SetFloat(Fade, fade);
+            paint.SetFloat(PaintworkProperties.Fade, fade);
             return paint;
         }
 

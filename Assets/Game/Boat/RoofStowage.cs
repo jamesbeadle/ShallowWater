@@ -30,10 +30,10 @@ namespace ShallowWater.Game.Boat
             new ProfilePoint(0.095, 0.4), new ProfilePoint(0, 0.405)
         };
 
-        public static void Build(SurfaceShapes surfaces)
+        public static void Build(SurfaceShapes surfaces, BoatForm form)
         {
             foreach (var along in CansAlong) Can(surfaces, new WorldPoint(CanAcross, SparrowForm.RoofHeightAt(CanAcross) - SeatedMetres, along));
-            RopeAndMop.Build(surfaces);
+            if (form.HasEngine) RopeAndMop.Build(surfaces);
         }
 
         private static void Can(SurfaceShapes surfaces, WorldPoint foot)

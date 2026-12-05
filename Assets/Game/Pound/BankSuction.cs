@@ -25,8 +25,9 @@ namespace ShallowWater.Game.Pound
         {
             var place = boat.PointOf(point);
             var water = pound.WaterPositionAt(place);
-            var leftBank = Gap(pound.HalfWidth + water.Across);
-            var rightBank = Gap(pound.HalfWidth - water.Across);
+            var halfWidth = pound.HalfWidthAt(water.Along);
+            var leftBank = Gap(halfWidth + water.Across);
+            var rightBank = Gap(halfWidth - water.Across);
             var pull = strength * (OneMetre / rightBank - OneMetre / leftBank);
             var rightwards = GroundPoint.Facing(pound.BearingAt(water.Along)).RightAngleClockwise;
             var toStarboard = rightwards.Dot(boat.Starboard);

@@ -17,15 +17,17 @@ namespace ShallowWater.Game.Pound
         {
             var isSlowEnough = Math.Abs(boat.SpeedMetresPerSecond) < SlowEnoughMetresPerSecond;
             if (!isSlowEnough) return false;
+            var helm = pound.WaterPositionAt(boat.PointOf(HullOutline.Helm));
+            if (pound.IsUnderABridge(helm.Along)) return false;
             var side = SideOf(boat, pound);
             var nearestTheBank = HullOutline.Points.Max(point => pound.WaterPositionAt(boat.PointOf(point)).Across * side);
-            return pound.HalfWidth - nearestTheBank < ReachMetres;
+            return pound.HalfWidthAt(helm.Along) - nearestTheBank < ReachMetres;
         }
 
         public static GroundPoint AshoreFrom(BoatMotion boat, Pound pound)
         {
             var helm = pound.WaterPositionAt(boat.PointOf(HullOutline.Helm));
-            var across = SideOf(boat, pound) * (pound.HalfWidth + AshoreFromTheEdgeMetres);
+            var across = SideOf(boat, pound) * (pound.HalfWidthAt(helm.Along) + AshoreFromTheEdgeMetres);
             return pound.GroundPointAt(new WaterPosition(helm.Along, across));
         }
 

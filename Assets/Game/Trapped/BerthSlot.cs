@@ -28,7 +28,8 @@ namespace ShallowWater.Game.Trapped
 
         public static BerthSlot For(Berth berth, CanalPound pound, IReadOnlyList<Stretch> moorings)
         {
-            var wanted = pound.AlongOf(berth.Landmark) + berth.MetresSouth;
+            var place = berth.Place;
+            var wanted = pound.AlongOf(place.Landmark) + place.MetresSouth;
             var mooring = moorings.First(stretch => stretch.IsAround(wanted));
             var between = BetweenTheBollardsOf(mooring.Span);
             var nearest = between.OrderBy(along => System.Math.Abs(along - wanted)).First();

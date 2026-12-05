@@ -17,10 +17,10 @@ namespace ShallowWater.Unity.Margins
         {
             var crossers = CrossingLayers.SelectMany(MapLines.ReadIfPresent).ToList();
             var banks = RiverBanks.Of(rivers, crossers);
-            var tufts = banks.SelectMany(bank => MarginPlanting.Along(bank));
+            var tufts = banks.SelectMany(bank => MarginPlanting.Along(bank, bank.Habits, bank.GrowthAt));
             Gatherings.Of(LayerName, ReedBeds.Grown(tufts, RiverFinishes.For));
             var woods = MapAreas.ReadIfPresent(MapLayers.Woods);
-            return banks.SelectMany(bank => WatersideTrees.Along(bank, woods)).ToList();
+            return banks.SelectMany(bank => WatersideTrees.Along(bank, woods, bank.GrowthAt)).ToList();
         }
     }
 }

@@ -10,5 +10,6 @@ namespace ShallowWater.Game.Ground
         public const string SecondaryRoad = "secondary";
         public const string TertiaryRoad = "tertiary";
         public const string UnclassifiedRoad = "unclassified";
+        public const string Court = "court";
     }
 }

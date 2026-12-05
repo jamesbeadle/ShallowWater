@@ -1,4 +1,4 @@
-{"note":"Signwriter's block capitals, drawn in strokes one cap height tall: each letter's width and the lines its strokes follow, x then y. The first stroke of O and Q closes on itself.","letters":{"A":{"width":0.8,"closesItsFirstStroke":false,"strokes":[{"points":[0,0,0.4,1,0.8,0]},{"points":[0.15,0.34,0.65,0.34]}]},
+{"note":"Signwriter's block capitals, drawn in strokes one cap height tall: each letter's width and the lines its strokes follow, x then y. The first stroke of O and Q closes on itself. The ampersand and the full stop are for the fleets' names on the boats.","letters":{"A":{"width":0.8,"closesItsFirstStroke":false,"strokes":[{"points":[0,0,0.4,1,0.8,0]},{"points":[0.15,0.34,0.65,0.34]}]},
 "B":{"width":0.66,"closesItsFirstStroke":false,"strokes":[{"points":[0,0,0,1]},{"points":[0,1,0.36,1,0.54,0.9328,0.6,0.76,0.54,0.5872,0.36,0.52,0,0.52]},{"points":[0,0.52,0.396,0.52,0.5940000000000001,0.44720000000000004,0.66,0.26,0.5940000000000001,0.0728,0.396,0,0,0]}]},
 "C":{"width":0.74,"closesItsFirstStroke":false,"strokes":[{"points":[0.668,0.872,0.557,0.96,0.43,0.999,0.299,0.984,0.18,0.917,0.084,0.806,0.021,0.662,0.0,0.5,0.021,0.338,0.084,0.194,0.18,0.083,0.299,0.016,0.43,0.001,0.557,0.04,0.668,0.128]}]},
 "D":{"width":0.74,"closesItsFirstStroke":false,"strokes":[{"points":[0,0,0,1]},{"points":[0,1,0.36,1,0.6,0.88,0.74,0.66,0.74,0.34,0.6,0.12,0.36,0,0,0]}]},
@@ -23,4 +23,6 @@
 "W":{"width":1.08,"closesItsFirstStroke":false,"strokes":[{"points":[0,1,0.25,0,0.54,0.78,0.83,0,1.08,1]}]},
 "X":{"width":0.7,"closesItsFirstStroke":false,"strokes":[{"points":[0,0,0.7,1]},{"points":[0,1,0.7,0]}]},
 "Y":{"width":0.74,"closesItsFirstStroke":false,"strokes":[{"points":[0,1,0.37,0.46,0.74,1]},{"points":[0.37,0.46,0.37,0]}]},
-"Z":{"width":0.68,"closesItsFirstStroke":false,"strokes":[{"points":[0,1,0.68,1,0,0,0.68,0]}]}}}
+"Z":{"width":0.68,"closesItsFirstStroke":false,"strokes":[{"points":[0,1,0.68,1,0,0,0.68,0]}]},
+"&":{"width":0.76,"closesItsFirstStroke":false,"strokes":[{"points":[0.76,0,0.2,0.7,0.16,0.84,0.22,0.95,0.34,1,0.46,0.95,0.5,0.84,0.44,0.7,0.1,0.38,0.02,0.22,0.06,0.08,0.2,0,0.38,0.02,0.56,0.16,0.72,0.44]}]},
+".":{"width":0.12,"closesItsFirstStroke":false,"strokes":[{"points":[0.06,0,0.06,0.12]}]}}}

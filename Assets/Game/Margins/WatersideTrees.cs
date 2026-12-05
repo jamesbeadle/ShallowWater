@@ -17,20 +17,25 @@ namespace ShallowWater.Game.Margins
         private const double LeanSpreadRadians = 0.5;
         private const double Half = 0.5;
 
-        public static IReadOnlyList<Tree> Along(IWaterside waterside, IReadOnlyList<Area> woods)
+        public static IReadOnlyList<Tree> Along(Bank offside, IReadOnlyList<Area> woods)
+        {
+            return Along(offside, woods, MarginGrowth.At);
+        }
+
+        public static IReadOnlyList<Tree> Along(IWaterside offside, IReadOnlyList<Area> woods, Func<double, MarginGrowth> growthAt)
         {
             var random = new Random(Seed);
             var trees = new List<Tree>();
             var nextAt = double.MinValue;
-            foreach (var along in waterside.WildAlongs(StepMetres, ClearOfCrossingsMetres).Where(along => along >= nextAt))
+            foreach (var along in offside.WildAlongs(StepMetres, ClearOfCrossingsMetres).Where(along => along >= nextAt))
             {
-                var stand = StandAt(waterside.GrowthAt(along), random);
+                var stand = StandAt(growthAt(along), random);
                 if (stand == null) continue;
                 nextAt = along + stand.SpacingMetres * (1 + random.NextDouble());
-                var foot = waterside.TreeFootAt(along, stand.FromTheWaterMetres * (1 + random.NextDouble() * stand.Stagger));
+                var foot = offside.TreeFootAt(along, stand.FromTheWaterMetres * (1 + random.NextDouble() * stand.Stagger));
                 var isInAWood = woods.Any(wood => wood.IsAround(foot.Place));
                 if (isInAWood) continue;
-                trees.Add(Planted(stand, foot.Place, waterside.BearingToTheWater(along), random).StandingAt(foot.Height));
+                trees.Add(Planted(stand, foot.Place, offside.BearingToTheWater(along), random).StandingAt(foot.Height));
             }
             return trees;
         }

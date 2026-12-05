@@ -12,6 +12,7 @@ namespace ShallowWater.Unity.Looks
             { Surface.Reeds, ReedLook.Reeds },
             { Surface.Reedmace, ReedLook.Reedmace },
             { Surface.Sedge, ReedLook.Sedge },
+            { Surface.Rush, ReedLook.Rush },
             { Surface.AlderBark, BarkLook.Alder },
             { Surface.AlderLeaves, FoliageLook.Alder },
             { Surface.WillowBark, BarkLook.Willow },

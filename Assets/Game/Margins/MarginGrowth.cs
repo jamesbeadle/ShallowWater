@@ -27,7 +27,13 @@ namespace ShallowWater.Game.Margins
         private static readonly double[] TreesLine = { 0.54, 0.66 };
         private static readonly double[] PollardsStand = { 0.6, 0.66 };
 
-        private MarginGrowth(double along)
+        private MarginGrowth(double sedge, double rush) : this()
+        {
+            Sedge = sedge;
+            Rush = rush;
+        }
+
+        private MarginGrowth(double along) : this()
         {
             var bed = Noise(along, ReedBedMetres, ReedBedSalt) * (1 - ReedBreakShare);
             var broken = bed + Noise(along, ReedBreakMetres, ReedBreakSalt) * ReedBreakShare;
@@ -44,6 +50,7 @@ namespace ShallowWater.Game.Margins
             Reeds = grown.Reeds;
             Reedmace = grown.Reedmace;
             Sedge = grown.Sedge;
+            Rush = grown.Rush;
             Trees = grown.Trees * treeShare;
             Pollards = grown.Pollards * treeShare;
         }
@@ -51,12 +58,18 @@ namespace ShallowWater.Game.Margins
         public double Reeds { get; }
         public double Reedmace { get; }
         public double Sedge { get; }
+        public double Rush { get; }
         public double Trees { get; }
         public double Pollards { get; }
 
         public static MarginGrowth At(double along)
         {
             return new MarginGrowth(along);
+        }
+
+        public static MarginGrowth KeptLow(double sedge, double rush)
+        {
+            return new MarginGrowth(sedge, rush);
         }
 
         public MarginGrowth WithFewerTrees(double treeShare)
@@ -68,6 +81,7 @@ namespace ShallowWater.Game.Margins
         {
             if (plant == MarginPlant.Reed) return Reeds;
             if (plant == MarginPlant.Reedmace) return Reedmace;
+            if (plant == MarginPlant.Rush) return Rush;
             return Sedge;
         }
 

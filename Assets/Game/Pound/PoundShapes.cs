@@ -14,6 +14,7 @@ namespace ShallowWater.Game.Pound
 
         private static void Dig(SurfaceShapes surfaces, Pound pound, Stretch stretch)
         {
+            if (stretch.IsBridgeHole) return;
             var line = pound.LineAlong(stretch.Span);
             foreach (var band in CanalSection.For(stretch)) surfaces.AddRibbon(line, band);
             if (stretch.IsMooring) Bollards.StandAlong(surfaces, pound, stretch);

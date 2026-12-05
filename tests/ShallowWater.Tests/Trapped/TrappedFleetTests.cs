@@ -22,6 +22,7 @@ namespace ShallowWater.Tests
         private TrappedFleet fleet;
 
         private IEnumerable<BoatMotion> Hulls => fleet.Boats.Select(boat => boat.Hull);
+        private IEnumerable<MooredBoat> Ashore => fleet.Boats.Where(boat => boat.IsAshore);
         private List<GroundPoint> BollardsTaken => fleet.Boats.SelectMany(boat => boat.Bollards).ToList();
 
         [OneTimeSetUp]
@@ -34,7 +35,7 @@ namespace ShallowWater.Tests
         [Test]
         public void NoBoatOverlapsAnother()
         {
-            var places = Hulls.Select(hull => hull.Position).ToList();
+            var places = Ashore.Select(boat => boat.Hull).Select(hull => hull.Position).ToList();
             foreach (var place in places) Assert.That(places.Count(other => other.DistanceTo(place) < ClearMetres), Is.EqualTo(1));
         }
 
@@ -69,8 +70,7 @@ namespace ShallowWater.Tests
         {
             var free = fleet.BollardsLeftFree(pound);
             var standing = Bollards.AlongThe(pound);
-            var boats = fleet.Boats;
-            Assert.That(free.Count, Is.EqualTo(standing.Count - boats.Count * BollardsToABoat));
+            Assert.That(free.Count, Is.EqualTo(standing.Count - Ashore.Count() * BollardsToABoat));
             foreach (var taken in BollardsTaken) Assert.That(free.Any(bollard => bollard.DistanceTo(taken) < SameBollardMetres), Is.False);
         }
     }

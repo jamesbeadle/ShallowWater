@@ -81,7 +81,7 @@ namespace ShallowWater.Tests
         public void ReedsGrowBelowTheMeadow()
         {
             var banks = RiverBanks.Of(system, new GroundLine[0]);
-            var tufts = banks.SelectMany(bank => MarginPlanting.Along(bank)).ToList();
+            var tufts = banks.SelectMany(bank => MarginPlanting.Along(bank, bank.Habits, bank.GrowthAt)).ToList();
             Assert.That(tufts.Any(), Is.True);
             var feet = tufts.Select(tuft => tuft.Foot);
             Assert.That(feet.All(foot => foot.Height <= RiverHeights.MeadowMetres), Is.True);

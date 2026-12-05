@@ -33,7 +33,7 @@ namespace ShallowWater.Game.Rivers
             growthFrom = Math.Abs(start.East) + Math.Abs(start.North) + side * NoTwoBanksAlikeMetres;
         }
 
-        public IReadOnlyList<MarginHabit> Habits => water.IsABrook ? MarginHabits.OfABrook : MarginHabits.All;
+        public IReadOnlyList<MarginHabit> Habits => water.IsABrook ? MarginHabits.OfABrook : MarginHabits.LeftToGrow;
 
         public IEnumerable<double> WildAlongs(double stepMetres, double clearOfCrossingsMetres)
         {

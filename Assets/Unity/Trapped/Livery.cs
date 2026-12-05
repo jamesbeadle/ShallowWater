@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ShallowWater.Game.Boat;
 using ShallowWater.Game.Shapes;
 using ShallowWater.Unity.Looks;
 using UnityEngine;
@@ -20,22 +21,25 @@ namespace ShallowWater.Unity.Trapped
             this.sootShare = sootShare;
         }
 
-        public void Paint(IReadOnlyDictionary<Surface, MeshRenderer> parts)
+        public void Paint(IReadOnlyDictionary<Surface, MeshRenderer> parts, BoatForm form)
         {
             foreach (var surface in Paintwork)
             {
                 var isFitted = parts.TryGetValue(surface, out var part);
-                if (isFitted) Paint(part);
+                if (!isFitted) continue;
+                var paint = Mixed(part.sharedMaterial);
+                var areTheShutDoors = surface == Surface.BackDoors && form.IsShutUp;
+                if (areTheShutDoors) ShutDoorsLook.Hang(paint);
+                part.SetPropertyBlock(paint);
             }
         }
 
-        private void Paint(MeshRenderer part)
+        private MaterialPropertyBlock Mixed(Material finish)
         {
-            var finish = part.sharedMaterial;
             var paint = new MaterialPropertyBlock();
             PaintworkColours.Repaint(paint, frame, panel);
             paint.SetFloat(LookProperties.Soot, finish.GetFloat(LookProperties.Soot) * sootShare);
-            part.SetPropertyBlock(paint);
+            return paint;
         }
     }
 }
