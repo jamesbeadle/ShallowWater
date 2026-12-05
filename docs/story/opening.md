@@ -8,7 +8,7 @@ Morning on the cut beyond Hopwas, under the wood, the last house out of sight. M
 
 The player has the tiller. The pound is theirs to the chain at Fazeley and the planks at Huddlesford. A picket on the towpath at Hopwas bridge raises a hand. Granger raises one back.
 
-At the Tame Otter, Nell is scrubbing the step. She says the sergeant-major was in last night asking after him, and did not drink, which is not like him. Granger says nothing. She says the strike is going into its sixth week and the company has not sent a man to talk, which is not like them either. Granger says nothing to that too.
+At the Chequers, Nell is scrubbing the step. She says the sergeant-major was in last night asking after him, and did not drink, which is not like him. Granger says nothing. She says the strike is going into its sixth week and the company has not sent a man to talk, which is not like them either. Granger says nothing to that too.
 
 He walks up through the wood on the path that is not on the range map, to the firing point, where Garner is standing behind a squad of cadets who cannot hit the target at two hundred yards. Garner does not turn round. He says, into the wind, that a lad called Rudd went over the wall on Tuesday with his kit and a rifle that was not his, and that the colonel wants him back in the guardroom by Sunday and nothing in the county paper, and that the army will pay what the army pays.
 
