@@ -97,6 +97,14 @@ namespace ShallowWater.Game.Shapes
         GunStock,
         GunMetal,
         SignBoard,
+        SignBlack,
+        SignCream,
+        SignGold,
+        SignRed,
+        SignGreen,
+        SignBlue,
+        PlainCabin,
+        WhiteLead,
         ArchRing,
         ArchSoffit
     }

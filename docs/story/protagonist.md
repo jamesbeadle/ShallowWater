@@ -1,6 +1,6 @@
 # Granger
 
-**Arthur Granger.** Forty-five in 1938. Known on the cut as Granger, at the barracks as Sergeant, in the Tame Otter as the bloke off the boat. Nobody uses Arthur.
+**Arthur Granger.** Forty-five in 1938. Known on the cut as Granger, at the barracks as Sergeant, in the Chequers as the bloke off the boat. Nobody uses Arthur.
 
 ## What is true
 
@@ -38,7 +38,7 @@ The writers know something the player does not. In the last month of the war he 
 - Speaks little. Complete sentences when he does. No slang he did not bring back from the army.
 - Watches hands, exits, rooflines and the water level.
 - Polite to boat families, women, and anyone in a uniform lower than sergeant. Short with clerks. Silent with officers. Courteous to clients and never seen with one twice.
-- Drinks in whatever pub is by the water that night, one seat, back to the wall. At Hopwas it is the Tame Otter.
+- Drinks in whatever pub is by the water that night, one seat, back to the wall. At Hopwas it is the Chequers.
 - Cabin: oil, wet wool, gun solvent, a wireless he keeps tuned to the dance bands and turns off when the news comes on. Roses and castles under the soot on the cabin doors, painted by a woman he never met for a family that sold up.
 
 ## What the player can and cannot make him do

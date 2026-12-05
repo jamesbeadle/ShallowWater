@@ -10,6 +10,7 @@ Shader "Shallow Water/Smoke"
         _Grow ("Growth in metres per second", Float) = 0.28
         _Opacity ("Opacity", Range(0, 1)) = 0.35
         _Drift ("Drift in the wind, metres per second", Vector) = (0.35, 0, 0.15, 0)
+        _Carried ("How much the boat's own way leaves the smoke behind", Range(0, 1)) = 1
     }
     SubShader
     {
@@ -19,7 +20,7 @@ Shader "Shallow Water/Smoke"
         Pass
         {
             Tags { "LightMode" = "ForwardBase" }
-            Blend SrcAlpha OneMinusSrcAlpha
+            Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
             ZWrite Off
             Cull Off
 
@@ -44,6 +45,7 @@ Shader "Shallow Water/Smoke"
             float _Grow;
             float _Opacity;
             float4 _Drift;
+            float _Carried;
             float4 _BoatVelocity;
 
             struct v2f
@@ -61,7 +63,7 @@ Shader "Shallow Water/Smoke"
                 float age = share * _Life;
                 float3 emitter = mul(unity_ObjectToWorld, float4(0.0, 0.0, 0.0, 1.0)).xyz;
                 float3 wobble = float3(sin(age * 1.7 + index * 2.1), 0.0, cos(age * 1.3 + index * 1.3)) * WOBBLE_METRES * age;
-                float3 centre = emitter + float3(0.0, _Rise * age, 0.0) + (_Drift.xyz - _BoatVelocity.xyz) * age + wobble;
+                float3 centre = emitter + float3(0.0, _Rise * age, 0.0) + (_Drift.xyz - _BoatVelocity.xyz * _Carried) * age + wobble;
                 float size = _StartSize + _Grow * age;
                 float2 corner = v.texcoord.xy - 0.5;
                 float3 across = UNITY_MATRIX_V[0].xyz;
