@@ -6,16 +6,16 @@ namespace ShallowWater.Game.Trapped
 {
     public readonly struct MooredLines
     {
-        public MooredLines(LaidLine bow, LaidLine stern, double slackMetres)
+        public MooredLines(LaidLine bow, LaidLine stern, double waterSide)
         {
             Bow = bow;
             Stern = stern;
-            SlackMetres = slackMetres;
+            WaterSide = waterSide;
         }
 
         public LaidLine Bow { get; }
         public LaidLine Stern { get; }
-        public double SlackMetres { get; }
+        public double WaterSide { get; }
         public IEnumerable<GroundPoint> Bollards => new[] { Bow.Anchor, Stern.Anchor };
     }
 }

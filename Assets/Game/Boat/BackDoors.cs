@@ -24,11 +24,29 @@ namespace ShallowWater.Game.Boat
             new Offset(-0.022, 0, -0.046), new Offset(-0.03, 0, -0.038)
         };
         private const int RoundSides = 6;
+        private const double HaspHalfThicknessMetres = 0.008;
+        private const double HaspHalfWidthMetres = 0.05;
+        private const double HaspHeightMetres = 0.035;
+        private const double HaspBelowTheTopMetres = 0.06;
         private static readonly double[] Sides = { BoatSides.Port, BoatSides.Starboard };
 
-        public static void Build(SurfaceShapes surfaces)
+        public static void Build(SurfaceShapes surfaces, BoatForm form)
         {
+            if (form.IsShutUp) ShutAndLocked(surfaces);
+            if (form.IsShutUp) return;
             foreach (var side in Sides) PinnedBack(surfaces, side);
+        }
+
+        private static void ShutAndLocked(SurfaceShapes surfaces)
+        {
+            foreach (var side in Sides)
+            {
+                var hinge = side * SparrowForm.HatchHalfWidthMetres;
+                surfaces.Add(Surface.BackDoors, FacingPolygon.Towards(Upright(hinge, Back, BoatSides.Amidships, Back), BoatSides.Astern));
+                foreach (var height in HingesAboveTheFootMetres) Hinge(surfaces, hinge, Foot + height, Back - HingeRadiusMetres);
+            }
+            var hasp = Footprints.Oblong(new GroundPoint(BoatSides.Amidships, Back - HaspHalfThicknessMetres), BoatSides.Ahead, HaspHalfThicknessMetres, HaspHalfWidthMetres);
+            surfaces.AddSolid(Surface.BoatIron, hasp, Top - HaspBelowTheTopMetres - HaspHeightMetres, Top - HaspBelowTheTopMetres);
         }
 
         private static void PinnedBack(SurfaceShapes surfaces, double side)
@@ -41,7 +59,7 @@ namespace ShallowWater.Game.Boat
             var middle = new GroundPoint((hinge + free) * Half, (Back + Face) * Half);
             var footprint = Footprints.Oblong(middle, BoatSides.Ahead, ThicknessMetres * Half, SparrowForm.DoorWidthMetres * Half);
             surfaces.Add(Surface.Cabin, Extrusion.Roof(footprint, Top));
-            foreach (var height in HingesAboveTheFootMetres) Hinge(surfaces, hinge, Foot + height);
+            foreach (var height in HingesAboveTheFootMetres) Hinge(surfaces, hinge, Foot + height, Face);
             Hook(surfaces, free, side);
         }
 
@@ -54,9 +72,9 @@ namespace ShallowWater.Game.Boat
             };
         }
 
-        private static void Hinge(SurfaceShapes surfaces, double across, double foot)
+        private static void Hinge(SurfaceShapes surfaces, double across, double foot, double along)
         {
-            var knuckle = new[] { new WorldPoint(across, foot, Face), new WorldPoint(across, foot + HingeLengthMetres, Face) };
+            var knuckle = new[] { new WorldPoint(across, foot, along), new WorldPoint(across, foot + HingeLengthMetres, along) };
             surfaces.Add(Surface.BoatIron, Tube.Along(knuckle, HingeRadiusMetres, RoundSides));
         }
 

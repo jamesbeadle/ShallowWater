@@ -34,7 +34,7 @@ namespace ShallowWater.Tests
             return new GroundPoint(flat[place * EastAndNorth], flat[place * EastAndNorth + 1]);
         }
 
-        private static string MapFolderPath()
+        public static string MapFolderPath()
         {
             var context = TestContext.CurrentContext;
             var folder = new DirectoryInfo(context.TestDirectory);

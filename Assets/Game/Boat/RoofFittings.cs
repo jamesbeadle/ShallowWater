@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using ShallowWater.Game.Ground;
 using ShallowWater.Game.Shapes;
@@ -12,6 +13,9 @@ namespace ShallowWater.Game.Boat
         private const double SlideHalfWidthMetres = SparrowForm.HatchHalfWidthMetres + SlideOverTheHatchMetres;
         private const double SlideBackAlong = SparrowForm.HatchFrontAlong - SlideOverTheHatchMetres;
         private static readonly GroundPoint SlidePushedOpen = new GroundPoint(BoatSides.Amidships, SlideBackAlong + SlideHalfLengthMetres);
+        private const double SlideOverTheDoorsMetres = 0.03;
+        private const double SlideShutBackAlong = SparrowForm.CabinBackAlong - SlideOverTheDoorsMetres;
+        private static readonly GroundPoint SlidePulledShut = new GroundPoint(BoatSides.Amidships, SlideShutBackAlong + SlideHalfLengthMetres);
         private const double SlideTopMetres = 1.9;
         private const double RunnerHalfWidthMetres = 0.015;
         private const double RunnerAboveTheRoofMetres = 0.035;
@@ -28,19 +32,25 @@ namespace ShallowWater.Game.Boat
         public const double RailInnerEdgeMetres = RailAcrossMetres - RailRadiusMetres;
         private const int RailSides = 6;
         private const double RailFromAlong = -8.6;
-        private const double RailToAlong = -4.5;
-        private const int RailPosts = 5;
+        private const double RailShortOfTheFrontMetres = 0.3;
+        private const double RailPostsApartMetres = 1.025;
         private static readonly double[] Sides = { BoatSides.Port, BoatSides.Starboard };
 
-        public static void Build(SurfaceShapes surfaces)
+        public static void Build(SurfaceShapes surfaces, BoatForm form)
         {
-            Box(surfaces, SlidePushedOpen, SlideHalfLengthMetres, SlideHalfWidthMetres, SlideTopMetres);
+            var slide = form.IsShutUp ? SlidePulledShut : SlidePushedOpen;
+            Box(surfaces, slide, SlideHalfLengthMetres, SlideHalfWidthMetres, SlideTopMetres);
             foreach (var side in Sides) Runner(surfaces, side * (SlideHalfWidthMetres + RunnerHalfWidthMetres));
+            foreach (var side in Sides) Handrail(surfaces, side * RailAcrossMetres, form.CabinFrontAlong - RailShortOfTheFrontMetres);
+            if (form.HasEngine) PigeonBox(surfaces);
+        }
+
+        private static void PigeonBox(SurfaceShapes surfaces)
+        {
             Box(surfaces, PigeonBoxPlace, PigeonBoxHalfLengthMetres, PigeonBoxHalfWidthMetres, PigeonBoxTopMetres);
             var lidHalfLength = PigeonBoxHalfLengthMetres + LidOverhangMetres;
             var lid = Footprints.Oblong(PigeonBoxPlace, BoatSides.Ahead, lidHalfLength, PigeonBoxHalfWidthMetres + LidOverhangMetres);
             surfaces.AddSolid(Surface.CabinRoof, lid, PigeonBoxTopMetres, PigeonBoxTopMetres + LidThicknessMetres);
-            foreach (var side in Sides) Handrail(surfaces, side * RailAcrossMetres);
         }
 
         private static void Box(SurfaceShapes surfaces, GroundPoint centre, double halfLength, double halfWidth, double top)
@@ -58,13 +68,14 @@ namespace ShallowWater.Game.Boat
             Box(surfaces, middle, halfLength, RunnerHalfWidthMetres, top);
         }
 
-        private static void Handrail(SurfaceShapes surfaces, double across)
+        private static void Handrail(SurfaceShapes surfaces, double across, double toAlong)
         {
             var height = SparrowForm.RoofHeightAt(across) + RailAboveTheRoofMetres;
-            var rail = new[] { new WorldPoint(across, height, RailFromAlong), new WorldPoint(across, height, RailToAlong) };
+            var rail = new[] { new WorldPoint(across, height, RailFromAlong), new WorldPoint(across, height, toAlong) };
             surfaces.Add(Surface.BoatIron, Tube.Along(rail, RailRadiusMetres, RailSides));
-            var posts = Hull.Stations(RailFromAlong, RailToAlong, (RailToAlong - RailFromAlong) / (RailPosts - 1));
-            foreach (var along in posts.Take(RailPosts)) Post(surfaces, across, along, height);
+            var spans = (int)Math.Round((toAlong - RailFromAlong) / RailPostsApartMetres);
+            var posts = Enumerable.Range(0, spans + 1).Select(post => RailFromAlong + (toAlong - RailFromAlong) * post / spans);
+            foreach (var along in posts) Post(surfaces, across, along, height);
         }
 
         private static void Post(SurfaceShapes surfaces, double across, double along, double height)

@@ -121,26 +121,47 @@ Her wake follows where she has been, not where she is pointing. `WakeTrail` keep
 
 ## The boats the strike has trapped
 
-Twelve boats lie on the pound's moorings, tied up since the planks went in: two below Huddlesford Junction, one by Whittington, one above Hopwas bridge and two below it, four above Fazeley Junction and two waiting below Glascote locks. The mooring under Hopwas Hays Wood is left empty, because that one is Granger's. Until each boat has a form of its own they all take *Sparrow*'s, so every one is a motor.
+Thirteen boats lie on the pound's moorings, tied up since the planks went in: two below Huddlesford Junction, one by Whittington, one above Hopwas bridge and two below it, a pair and three more above Fazeley Junction and two waiting below Glascote locks. The mooring under Hopwas Hays Wood is left empty, because that one is Granger's.
+
+Each has a form of her own, a `BoatForm` in `Assets/Game/Boat`, and *Sparrow*'s is one of them (`BoatForm.OfSparrow`):
+
+- A **motor** is *Sparrow*'s shape: the counter stern, the cabin with its engine room, the exhaust and the pigeon box, the steel rudder under a swan's neck.
+- A **butty** has no engine. Her cabin stops where a motor's engine room begins and her hold and cloths run back to it, she has no exhaust, pigeon box, coiled line or mop on the roof, her stern closes to an upright stern post (`HullLines.OfAButty`), and she steers with a wooden rudder, the ellum (`Ellum`), whose tiller is turned up out of the hatches' way while she lies tied up. A Number One's horse boat is the same form.
+- A boat whose range is cold is **shut up**: both back doors closed across the doorway with a hasp over the join, plain panels outside where the open doors show their painted insides, and the slide pulled back over the hatch.
+- All of them are built to the gauge of the cut, `BoatSize`, which is the locks' and not any one boat's.
+
+`BoatShapes.MooredAtTheOrigin(form)` builds one; `HullSection` is the hull's section at a station for whichever lines she has.
 
 The game's side is plain C# in `Assets/Game/Trapped`:
 
-- `TrappedBerths` is the list: each berth a distance south of a landmark, which way she heads, whose she is (`BoatOwner`: the company's, or a Number One's) and whether her range is lit. Moving, adding or taking away a boat is one line there.
+- `TrappedBerths` is the list: each berth a distance south of a landmark, which way she heads, and the `Craft` that lies there, which is her name, whether she is a motor or a butty, whose she is (`BoatOwner`: the company's, a coal merchant's, or a Number One's) and whether her range is lit. `WithAbreast` puts a butty outside her. Moving, adding or taking away a boat is one line there.
 - `BerthSlot` moves each berth to the nearest place where she lies midway between two bollards, so her bow line leads to the bollard ahead of her stem and her stern line to the one astern of her counter, and no two boats share a bollard.
-- `Lying` lays her along the bank's own line there, not the centreline's, and brings her side to 0.3 metres off the edge, so she sits right on a bend.
-- `MooringUp` makes her lines off with a little slack, between 0.12 and 0.32 metres, a different amount for each boat; `TrappedFleet` is the fleet, and knows which bollards it has left free for the player.
-- `LineSurge` is what a passing boat does to her: a pull that draws her back towards the boat coming and then on after it, rising with the square of its speed and falling with the water between the two hulls. `SurgeOnTheLines` is how she answers: she swings on her lines over about five seconds, and when she reaches the end of her slack she comes up on the line with a jerk. Passed out of gear she barely stirs, at dead slow she ranges a couple of inches, and at full ahead down the middle of the cut every boat on the mooring snatches at her lines.
+- `Lying` lays her along the bank's own line there, not the centreline's, and brings her side to 0.3 metres off the edge, so she sits right on a bend. `Lying.Abreast` lays a butty outside her, a hand's breadth of water between the hulls.
+- `MooringUp` makes her lines off with a little slack, between 0.12 and 0.32 metres, a different amount for each berth; `TrappedFleet` is the fleet, and knows which bollards it has left free for the player. A breasted butty takes no bollard: `BreastLines` are the two short ropes, stud to stud at the fore end and dolly to dolly at the stern, that hold her to her motor.
+- `LineSurge` is what a passing boat does to her: a pull that draws her back towards the boat coming and then on after it, rising with the square of its speed and falling with the water between the two hulls. `SurgeOnTheLines` is how she answers: she swings on her lines over about five seconds, and when she reaches the end of her slack she comes up on the line with a jerk. Passed out of gear she barely stirs, at dead slow she ranges a couple of inches, and at full ahead down the middle of the cut every boat on the mooring snatches at her lines. `BerthSurge` is the surge of one berth: a breasted pair shares it, feels the passing boat from the butty's hull, which is the nearer, and ranges as one.
 - `HullContact` keeps *Sparrow* off them. It runs after `Banks.Keep`, pushes her out through the moored hull's water side or its nearer end, never through the bank, tests her corners against their hulls and their corners against hers, and a running hit sets the moored boat ranging.
+- `CabinLettering` lays a boat's lettering on both cabin sides, leaning in with the side, reading from the stern on the starboard side and from the fore end on the port.
 
 In the Unity layer, `Assets/Unity/Trapped`:
 
 - `TrappedBoats.Moor` is called once from `PoundBootstrap`. `TrappedBoatYard` builds each boat under one object, *Boats trapped by the strike*, each named for where she lies.
-- `TrappedBoatParts` makes the meshes once, and every boat shares them and the finishes *Sparrow* has, so twelve boats cost one boat's memory and the looks that allow it are drawn together.
-- The cabin sides are a surface of their own, `PlainCabin`: the same panels, coach lines, engine room doors and porthole, with no name and no roses, so none of them reads SPARROW. Whether they carry fleet lettering or names is still to be decided.
-- `Liveries` gives each her paint through a property block on her own cabin sides, back doors, deck board and cans: the company's boats in *Sparrow*'s red and green, the Number Ones in red and blue or green and grained oak, and all of them cleaner than she is.
+- `TrappedBoatParts` makes the meshes of each form once, and every boat of that form shares them and the finishes *Sparrow* has, so thirteen boats cost three boats' memory and the looks that allow it are drawn together.
+- The cabin sides are a surface of their own, `PlainCabin`: the same panels, coach lines, engine room doors and porthole, with no name and no roses, so none of them reads SPARROW.
+- `Liveries` gives each her paint through a property block on her own cabin sides, back doors, deck board and cans: the company's boats in *Sparrow*'s red and green, the coal merchant's in green and red, the Number Ones in red and blue or green and grained oak, and all of them cleaner than she is. `ShutDoorsLook` moves the door panels to where shut doors hang.
 - A boat with her range lit has a `Plume` at her chimney, with `SmokeLook.StoveOfAMooredBoat`: the smoke look leaves a moving boat's smoke behind her, and `_Carried` turns that off for a boat that is not the one moving.
-- `TrappedLines` draws her bow and stern lines with the same rope and the same drape as *Sparrow*'s, over her own deck and the coping, and `Ranging` moves her as `Riding` moves *Sparrow*: a slow roll and heave out of step with her neighbours, the surge along her lines, a rock as she surges, and her lines laid again whenever she has moved.
+- `TrappedLines` draws her bow and stern lines with the same rope and the same drape as *Sparrow*'s, over her own deck and the coping, `BreastRopes` draws a butty's two, and `Ranging` moves her as `Riding` moves *Sparrow*: a slow roll and heave out of step with her neighbours, the surge along her lines, a rock as she surges, and her lines laid again whenever she has moved.
 - Each has a box round her hull, so the camera and the rifle's sight line stop at her as they do at a wall.
+
+### What is lettered on them
+
+Every cabin side carries its owner on a small top line and the boat's name large beneath, cream with a black shade, in the same signwriter's capitals as the inn boards. The words are one line a boat in `docs/art/signs/boats.json`; `python3 -m tools.signs --preview` letters them into `Assets/StreamingAssets/map/boat-lettering.json` and draws them all on `docs/art/boat-lettering.png`, and a test holds every berth's name to a line in that file.
+
+- **Fellows Morton & Clayton Ltd**, the company carrier of the story bible: motors *Peacock* (built at Saltley in 1915, fleet number 102), *Bream*, *Dory*, *Shad* and *Lamprey* (the company's fish class), and the butty *Kildare* breasted outside *Dory* above Fazeley Junction.
+- **Samuel Barlow Coal Co. Ltd**, the Tamworth coal carrier whose dock was at Glascote: the motor *Beatty*, launched at Northwich in November 1937 and new in service in 1938, below Glascote locks.
+- **Number Ones**: *Providence*, *Mayflower* and *Rose* are horse boats and *Elizabeth* and *Four Sisters* old motors, each lettered with her owner's name and home town on the Coventry. The owners and these five names are made up.
+- **The odd one out** lies shut up below Huddlesford Junction: fresh green paint over both lines, and the old lettering, a company boat called *Linnet*, still to be read through it. *Linnet* is made up too.
+
+Known to be unsure, and one line each to change: *Shad*, the fish class's building in the middle 1930s and *Kildare*'s in 1913 are from memory and were not checked against a source; the fleet numbers are left off because only *Peacock*'s could be checked; how the company set its lines out on the panel is not copied from a photograph; the coal merchant's green and red is a guess; and the lettering is clean paint laid over the cabin side, so it does not take the soot the panel takes. Sources: the Inland Waterways Association's historic boat spotting guide, the encyclopaedia entry for *Peacock*, the National Historic Ships register entry for *Beatty*, and the Canal & River Trust's catalogue of the Peter Nurser photographs of Barlow boats.
 
 ## The bridges
 

@@ -10,11 +10,11 @@ namespace ShallowWater.Game.Boat
         private const double RadiusMetres = 0.009;
         private const int Sides = 5;
 
-        public static void Build(SurfaceShapes surfaces)
+        public static void Build(SurfaceShapes surfaces, BoatForm form)
         {
-            for (var span = 1; span < SparrowForm.ClothSpans; span++)
+            for (var span = 1; span < form.ClothSpans; span++)
             {
-                var along = SparrowForm.CabinFrontAlong + span * Sheeting.SpanMetres;
+                var along = form.CabinFrontAlong + span * form.ClothSpanMetres;
                 surfaces.Add(Surface.Rope, Tube.Along(OverTheCloths(along), RadiusMetres, Sides));
             }
         }
