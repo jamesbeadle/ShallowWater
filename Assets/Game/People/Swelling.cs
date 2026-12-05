@@ -2,12 +2,12 @@ using System;
 
 namespace ShallowWater.Game.People
 {
-    public readonly struct SkullBump
+    public readonly struct Swelling
     {
         private const double FaceForward = Math.PI / 2;
         private const double FullTurnRadians = 2 * Math.PI;
 
-        public SkullBump(double metres, double fromTheFrontRadians, double heightMetres, double spreadRadians, double spreadMetres)
+        public Swelling(double metres, double fromTheFrontRadians, double heightMetres, double spreadRadians, double spreadMetres)
         {
             Metres = metres;
             FromTheFrontRadians = fromTheFrontRadians;

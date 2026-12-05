@@ -82,6 +82,11 @@ namespace ShallowWater.Unity.Looks
             { Surface.Eyes, PeopleLooks.Eyes },
             { Surface.Cap, PeopleLooks.Cap },
             { Surface.Boots, PeopleLooks.Boots },
+            { Surface.Lips, PeopleLooks.Lips },
+            { Surface.EyeWhites, PeopleLooks.EyeWhites },
+            { Surface.GreyHair, PeopleLooks.GreyHair },
+            { Surface.BootSoles, PeopleLooks.BootSoles },
+            { Surface.Laces, PeopleLooks.Laces },
             { Surface.WoodlandFloor, () => WeatheredLook.Of(WoodsPalette.LeafLitter, Weathering.LeafLitter) },
         };
 

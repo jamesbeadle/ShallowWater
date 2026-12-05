@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using ShallowWater.Game.Ground;
 using ShallowWater.Game.Shapes;
 
@@ -5,51 +8,48 @@ namespace ShallowWater.Game.People
 {
     public static class Boot
     {
-        private const double AnkleRadiusMetres = 0.052;
-        private const double SoleBottomMetres = -AskewForm.AnkleAboveTheSoleMetres;
-        private const double SoleTopMetres = SoleBottomMetres + 0.02;
-        private const double HeelTopMetres = SoleBottomMetres + 0.038;
+        private const double AnkleRadiusMetres = 0.05;
+        private const double GroundMetres = -AskewForm.AnkleAboveTheSoleMetres;
+        private const double TreadTopMetres = GroundMetres + 0.009;
+        private const double WeltTopMetres = GroundMetres + 0.016;
+        private const double WeltProudMetres = 0.004;
+        private const double MiddleAheadMetres = 0.06;
         private const double HeelFrontMetres = -0.005;
-        private const double HeelHalfWidthMetres = 0.047;
-        private const int Sides = 10;
+        private const double TreadBackMetres = 0.035;
+        private const double FullTurnRadians = 2 * Math.PI;
+        private const int Sides = 20;
+        private const int Rings = 10;
         private static readonly WorldPoint Ankle = new WorldPoint(0, 0, 0);
-        private static readonly WorldPoint ToeCap = new WorldPoint(0, -0.038, 0.17);
-        private static readonly Offset ToeCapShape = new Offset(0.04, 0.024, 0.032);
+        private static readonly WorldPoint Middle = new WorldPoint(0, 0, MiddleAheadMetres);
 
-        private static readonly GroundPoint[] Outline =
+        private static readonly BodyForm Upper = new BodyForm(new[]
         {
-            new GroundPoint(-0.03, -AskewForm.HeelBehindTheAnkleMetres), new GroundPoint(0.03, -AskewForm.HeelBehindTheAnkleMetres), new GroundPoint(0.048, -0.04),
-            new GroundPoint(0.052, 0.08), new GroundPoint(0.046, 0.14), new GroundPoint(0.028, AskewForm.ToeAheadOfTheAnkleMetres),
-            new GroundPoint(-0.028, AskewForm.ToeAheadOfTheAnkleMetres), new GroundPoint(-0.046, 0.14), new GroundPoint(-0.052, 0.08), new GroundPoint(-0.048, -0.04)
-        };
-
-        private static readonly WorldPoint[] Upper =
-        {
-            new WorldPoint(0, -0.008, -0.035), new WorldPoint(0, -0.022, 0.06), new WorldPoint(0, -0.036, 0.16)
-        };
-
-        private static readonly double[] UpperRadii = { 0.05, 0.046, 0.036 };
+            new BodySection(-0.05, 0.128, 0.05, 0.128), new BodySection(-0.04, 0.13, 0.052, 0.13), new BodySection(-0.02, 0.126, 0.051, 0.127),
+            new BodySection(-0.005, 0.112, 0.049, 0.124), new BodySection(0.01, 0.07, 0.047, 0.12), new BodySection(0.025, 0.035, 0.045, 0.115),
+            new BodySection(0.045, 0.002, 0.038, 0.106)
+        });
 
         public static SurfaceShapes Shaped()
         {
             var boot = new SurfaceShapes();
-            boot.Add(Surface.Boots, Ball.Of(Ankle, AnkleRadiusMetres, Sides));
-            boot.AddBlock(Surface.Boots, new GroundRing(Outline), SoleBottomMetres, SoleTopMetres);
-            boot.AddBlock(Surface.Boots, Heel(), SoleBottomMetres, HeelTopMetres);
-            boot.Add(Surface.Boots, TaperedTube.Along(Upper, UpperRadii, Sides));
-            boot.Add(Surface.Boots, Ball.Shaped(ToeCap, ToeCapShape, Sides));
+            boot.Add(Surface.Boots, Ball.Of(Ankle, AnkleRadiusMetres, AskewForm.LimbSides));
+            boot.Add(Surface.Boots, Upper.Skin(Middle, Sides, Rings));
+            var welt = Outline().ToList();
+            boot.AddBlock(Surface.BootSoles, new GroundRing(welt), TreadTopMetres, WeltTopMetres);
+            boot.AddBlock(Surface.BootSoles, new GroundRing(welt.Where(corner => corner.North >= TreadBackMetres)), GroundMetres, TreadTopMetres);
+            boot.AddBlock(Surface.BootSoles, new GroundRing(welt.Where(corner => corner.North <= HeelFrontMetres)), GroundMetres, TreadTopMetres);
+            BootLaces.Thread(boot);
             return boot;
         }
 
-        private static GroundRing Heel()
+        private static IEnumerable<GroundPoint> Outline()
         {
-            var back = -AskewForm.HeelBehindTheAnkleMetres;
-            var corners = new[]
+            return Enumerable.Range(0, Sides).Select(corner =>
             {
-                new GroundPoint(-HeelHalfWidthMetres, back), new GroundPoint(HeelHalfWidthMetres, back),
-                new GroundPoint(HeelHalfWidthMetres, HeelFrontMetres), new GroundPoint(-HeelHalfWidthMetres, HeelFrontMetres)
-            };
-            return new GroundRing(corners);
+                var around = FullTurnRadians * corner / Sides;
+                var radius = Upper.RadiusAt(Upper.BottomMetres, around) + WeltProudMetres;
+                return new GroundPoint(radius * Math.Cos(around), MiddleAheadMetres + radius * Math.Sin(around));
+            });
         }
     }
 }

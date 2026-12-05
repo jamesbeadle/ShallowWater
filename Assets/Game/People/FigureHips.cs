@@ -1,44 +1,23 @@
-using System;
 using ShallowWater.Game.Shapes;
 
 namespace ShallowWater.Game.People
 {
     public static class FigureHips
     {
-        private const double BackOfTheWaist = Math.PI;
-        private const double RoundTheBack = Math.PI;
-        private const double BeltRadiusMetres = 0.198;
-        private const double BeltButtonRadiusMetres = 0.012;
-        private const double BeltButtonsHalfWidthMetres = 0.1;
+        private const int Rings = 6;
         private static readonly WorldPoint Hips = new WorldPoint(0, 0, 0);
-        private static readonly Offset BodyShape = new Offset(1, 1, AskewForm.BodyDepthShare);
 
-        private static readonly ProfilePoint[] SeatProfile =
+        private static readonly BodyForm SeatForm = new BodyForm(new[]
         {
-            new ProfilePoint(0.15, -0.12), new ProfilePoint(0.165, 0), new ProfilePoint(0.17, 0.1), new ProfilePoint(0.165, AskewForm.WaistAboveTheHipsMetres)
-        };
-
-        private static readonly ProfilePoint[] HalfBelt =
-        {
-            new ProfilePoint(BeltRadiusMetres, AskewForm.WaistAboveTheHipsMetres - 0.045), new ProfilePoint(BeltRadiusMetres, AskewForm.WaistAboveTheHipsMetres - 0.005)
-        };
+            new BodySection(-0.1, 0.05, 0.07, 0.06), new BodySection(-0.06, 0.092, 0.132, 0.106), new BodySection(0, 0.112, 0.166, 0.126),
+            new BodySection(0.1, 0.114, 0.16, 0.12), new BodySection(AskewForm.WaistAboveTheHipsMetres, 0.112, 0.154, 0.112)
+        });
 
         public static SurfaceShapes Seat(Outfit outfit)
         {
             var hips = new SurfaceShapes();
-            hips.Add(outfit.Trousers, Scaled.Of(Lathe.Turned(Hips, SeatProfile, AskewForm.RoundSides), BodyShape));
-            if (!outfit.IsDoubleBreasted) return hips;
-            hips.Add(outfit.Coat, Scaled.Of(Lathe.TurnedThrough(Hips, HalfBelt, AskewForm.RoundSides, BackOfTheWaist, BackOfTheWaist + RoundTheBack), BodyShape));
-            BeltButtons(hips);
+            hips.Add(outfit.Trousers, SeatForm.Skin(Hips, AskewForm.RoundSides, Rings));
             return hips;
-        }
-
-        private static void BeltButtons(SurfaceShapes hips)
-        {
-            var height = AskewForm.WaistAboveTheHipsMetres - 0.025;
-            var back = -Math.Sqrt(BeltRadiusMetres * BeltRadiusMetres - BeltButtonsHalfWidthMetres * BeltButtonsHalfWidthMetres) * AskewForm.BodyDepthShare;
-            hips.Add(Surface.Buttons, Ball.Of(new WorldPoint(-BeltButtonsHalfWidthMetres, height, back), BeltButtonRadiusMetres, AskewForm.FeatureSides));
-            hips.Add(Surface.Buttons, Ball.Of(new WorldPoint(BeltButtonsHalfWidthMetres, height, back), BeltButtonRadiusMetres, AskewForm.FeatureSides));
         }
     }
 }
