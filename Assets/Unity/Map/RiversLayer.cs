@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using ShallowWater.Game.Rivers;
+using ShallowWater.Game.Walking;
 using ShallowWater.Unity.Looks;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -18,6 +19,13 @@ namespace ShallowWater.Unity.Map
             if (!MapFiles.Has(MapLayers.River)) return waters;
             foreach (var record in MapLines.Records(MapLayers.River)) AddWater(waters, record);
             return waters;
+        }
+
+        public static WaterLines Channels()
+        {
+            var channels = new WaterLines();
+            foreach (var water in OnTheMap()) channels.Add(water.Line, water.ReachMetres);
+            return channels;
         }
 
         public static void Lay()
