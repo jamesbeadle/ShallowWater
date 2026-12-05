@@ -28,13 +28,14 @@ namespace ShallowWater.Game.Boat
             new ProfilePoint(0.05, 0.42), new ProfilePoint(0.05, ExhaustTopMetres), new ProfilePoint(0, ExhaustTopMetres)
         };
 
-        public static void Build(SurfaceShapes surfaces)
+        public static void Build(SurfaceShapes surfaces, BoatForm form)
         {
             surfaces.Add(Surface.BoatIron, Lathe.Turned(ChimneyFoot, Chimney, RoundSides));
             foreach (var band in ChimneyBandsMetres) Band(surfaces, ChimneyFoot, band);
+            Chain.Hang(surfaces, ChainFromTheFoot.From(ChimneyFoot), ChainHook);
+            if (!form.HasEngine) return;
             surfaces.Add(Surface.BoatIron, Lathe.Turned(ExhaustFoot, Exhaust, RoundSides));
             Band(surfaces, ExhaustFoot, ExhaustBandMetres);
-            Chain.Hang(surfaces, ChainFromTheFoot.From(ChimneyFoot), ChainHook);
         }
 
         private static void Band(SurfaceShapes surfaces, WorldPoint foot, double heightMetres)

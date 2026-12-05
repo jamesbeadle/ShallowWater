@@ -10,6 +10,7 @@ namespace ShallowWater.Game.Trapped
     {
         private const double OffTheBankMetres = 0.3;
         private const double ChordReachMetres = 8;
+        private const double BetweenTheHullsMetres = 0.12;
         private const double SideStationMetres = 4.25;
 
         public static BoatMotion Against(BerthSlot slot, CanalPound pound)
@@ -22,6 +23,12 @@ namespace ShallowWater.Game.Trapped
             var hull = new BoatMotion(pound.GroundPointAt(new WaterPosition(slot.Along, across)), alongTheBank.Bearing);
             hull.Shift(hull.Starboard * (slot.WaterSide * TooCloseBy(hull, slot, pound)));
             return hull;
+        }
+
+        public static BoatMotion Abreast(BoatMotion inside, double waterSide)
+        {
+            var abeam = inside.Starboard * (waterSide * (BoatSize.BeamMetres + BetweenTheHullsMetres));
+            return new BoatMotion(inside.Position + abeam, inside.Bearing);
         }
 
         private static double TooCloseBy(BoatMotion hull, BerthSlot slot, CanalPound pound)

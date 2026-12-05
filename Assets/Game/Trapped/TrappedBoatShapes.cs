@@ -5,10 +5,10 @@ namespace ShallowWater.Game.Trapped
 {
     public static class TrappedBoatShapes
     {
-        public static SurfaceShapes MooredAtTheOrigin()
+        public static SurfaceShapes MooredAtTheOrigin(BoatForm form)
         {
             var surfaces = new SurfaceShapes();
-            foreach (var painted in SparrowShapes.MooredAtTheOrigin().BySurface)
+            foreach (var painted in BoatShapes.MooredAtTheOrigin(form).BySurface)
             {
                 var isTheNamedCabin = painted.Key == Surface.Cabin;
                 surfaces.Add(isTheNamedCabin ? Surface.PlainCabin : painted.Key, painted.Value);

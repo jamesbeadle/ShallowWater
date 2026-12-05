@@ -17,17 +17,22 @@ namespace ShallowWater.Game.Boat
 
         public static HullPoint On(double side)
         {
-            return new HullPoint(Along, side * (Hull.HalfBeamAt(Along) - InFromTheSideMetres));
+            return On(side, HullLines.OfAMotor);
+        }
+
+        public static HullPoint On(double side, HullLines lines)
+        {
+            return new HullPoint(Along, side * (lines.HalfBeamAt(Along) - InFromTheSideMetres));
         }
 
         public static double TieMetres => Hull.DeckAt(Along) + TieAboveTheDeckMetres;
 
-        public static void Build(SurfaceShapes surfaces)
+        public static void Build(SurfaceShapes surfaces, HullLines lines)
         {
             var deck = Hull.DeckAt(Along);
             foreach (var side in Sides)
             {
-                var dolly = On(side);
+                var dolly = On(side, lines);
                 var foot = new WorldPoint(dolly.ToStarboard, deck, dolly.Ahead);
                 surfaces.Add(Surface.BoatIron, Lathe.Turned(foot, Shape, RoundSides));
             }
