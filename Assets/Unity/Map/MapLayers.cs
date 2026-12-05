@@ -13,5 +13,6 @@ namespace ShallowWater.Unity.Map
         public const string Inns = "inns";
         public const string InnSigns = "inn-signs";
         public const string Villages = "villages";
+        public const string Bridges = "bridges";
     }
 }

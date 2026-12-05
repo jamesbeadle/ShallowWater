@@ -7,6 +7,7 @@ namespace ShallowWater.Unity.Looks
         public const string Weathered = "Shallow Water/Weathered";
         public const string Stone = "Shallow Water/Stone";
         public const string Brick = "Shallow Water/Brick";
+        public const string Arch = "Shallow Water/Arch";
         public const string Slate = "Shallow Water/Slate";
         public const string Window = "Shallow Water/Window";
         public const string Door = "Shallow Water/Door";

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using ShallowWater.Game.Walking;
 
 namespace ShallowWater.Game.Roads
@@ -12,7 +13,7 @@ namespace ShallowWater.Game.Roads
         {
             foreach (var road in roads)
             {
-                foreach (var span in road.Whole.Pieces(PieceMetres)) yield return new FloorStrip(road.Beside(span, OnTheCentreline), road.HalfWidthMetres, road.HeightMetres);
+                foreach (var span in road.OnTheGround.SelectMany(laid => laid.Pieces(PieceMetres))) yield return new FloorStrip(road.Beside(span, OnTheCentreline), road.HalfWidthMetres, road.HeightMetres);
                 foreach (var side in RoadShapes.Sides)
                 {
                     foreach (var strip in Margins(road, side, surroundings)) yield return strip;

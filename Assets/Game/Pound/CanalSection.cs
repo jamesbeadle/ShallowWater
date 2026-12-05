@@ -8,10 +8,10 @@ namespace ShallowWater.Game.Pound
     {
         public const double SoftEdgeWidthMetres = 0.6;
         private const double StoneFaceWidthMetres = 0;
-        private const double CopingWidthMetres = 0.5;
-        private const double DirtPathFromCentreMetres = 7.4;
-        private const double DirtPathWidthMetres = 1.8;
-        private const double PavedPathWidthMetres = 2.8;
+        public const double CopingWidthMetres = 0.5;
+        public const double DirtPathFromCentreMetres = 7.4;
+        public const double DirtPathWidthMetres = 1.8;
+        public const double PavedPathWidthMetres = 2.8;
         private const double GrassFromCentreMetres = 13;
         private const double OuterSlopeWidthMetres = 1.5;
         private const double VergeBeyondTheSlopeMetres = 3;
