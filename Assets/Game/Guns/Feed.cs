@@ -9,6 +9,7 @@ namespace ShallowWater.Game.Guns
 
         public Cartridges Cartridges { get; }
         public abstract bool IsLoaded { get; }
+        public abstract bool IsEmpty { get; }
         public abstract string Words { get; }
 
         public abstract void Work(double seconds);

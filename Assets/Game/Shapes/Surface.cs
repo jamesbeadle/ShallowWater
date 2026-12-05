@@ -98,6 +98,7 @@ namespace ShallowWater.Game.Shapes
         Fur,
         GunStock,
         GunMetal,
+        GunSling,
         SignBoard,
         SignBlack,
         SignCream,

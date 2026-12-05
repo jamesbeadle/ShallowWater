@@ -14,6 +14,7 @@ namespace ShallowWater.Unity.Player
         private static readonly HudPrompt Done = new HudPrompt("E", "Done");
         private static readonly HudPrompt Shoulder = new HudPrompt("Z", "Shoulder the rifle");
         private static readonly HudPrompt Lower = new HudPrompt("Z", "Lower the rifle");
+        private static readonly HudPrompt Steady = new HudPrompt("Shift", "Hold his breath");
         private static readonly HudPrompt Fire = new HudPrompt(KeyGlyphs.Either(Space, KeyGlyphs.LeftMouse), "Fire");
         private static readonly Dictionary<Rifle, HudPrompt> TakeUp = new Dictionary<Rifle, HudPrompt>();
 
@@ -28,6 +29,7 @@ namespace ShallowWater.Unity.Player
             var takeUpTheOther = TakeUpThe(marksman.Slung);
             if (marksman.CanAim) shown.Add(takeUpTheOther);
             if (marksman.IsAiming) shown.Add(Fire);
+            if (marksman.IsAiming) shown.Add(Steady);
             if (marksman.IsAiming) shown.Add(Lower);
             return shown;
         }

@@ -47,8 +47,13 @@ namespace ShallowWater.Game.Wildlife
             foreach (var quarry in Alive)
             {
                 var isWithinHearing = Offset.Between(shotFrom, quarry.Position).Length < hearingMetres;
-                if (isWithinHearing) quarry.Startle(random);
+                if (isWithinHearing) quarry.Hear(shotFrom, random);
             }
+        }
+
+        public void Flush(Quarry quarry, WorldPoint danger)
+        {
+            if (Has(quarry)) quarry.Flush(danger, random);
         }
 
         private void Stock(Stocking stocking)
