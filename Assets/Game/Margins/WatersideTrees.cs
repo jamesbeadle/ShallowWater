@@ -17,7 +17,7 @@ namespace ShallowWater.Game.Margins
         private const double LeanSpreadRadians = 0.5;
         private const double Half = 0.5;
 
-        public static IReadOnlyList<Tree> Along(Offside offside, IReadOnlyList<Area> woods)
+        public static IReadOnlyList<Tree> Along(Bank offside, IReadOnlyList<Area> woods)
         {
             var random = new Random(Seed);
             var trees = new List<Tree>();

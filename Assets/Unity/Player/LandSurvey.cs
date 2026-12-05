@@ -4,6 +4,7 @@ using ShallowWater.Game.Locks;
 using ShallowWater.Game.Pound;
 using ShallowWater.Game.Walking;
 using ShallowWater.Unity.Map;
+using ShallowWater.Unity.Margins;
 using ShallowWater.Unity.World;
 
 namespace ShallowWater.Unity.Player
@@ -23,6 +24,7 @@ namespace ShallowWater.Unity.Player
             obstacles.AddFootprints(scenery.Footings);
             obstacles.AddFootprints(LockShapes.Footings(pound));
             obstacles.AddHedges(scenery.Hedges);
+            obstacles.AddHedges(MarginsLayer.Thickets(pound, scenery.Yard));
             var relief = new Relief(MapAreas.ReadIfPresent(MapLayers.Woods), MapAreas.ReadIfPresent(MapLayers.Villages), scenery.Floors);
             return new Land(pound, water, obstacles, relief);
         }

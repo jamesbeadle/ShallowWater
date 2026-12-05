@@ -10,9 +10,11 @@ namespace ShallowWater.Unity.Looks
         private const float Reed = 0;
         private const float ReedmacePlant = 1;
         private const float SedgePlant = 2;
+        private const float RushPlant = 3;
         private const float ReedsStillGreen = 0.3f;
         private const float ReedmaceStillGreen = 0.45f;
         private const float SedgeStillGreen = 0.75f;
+        private const float RushStillGreen = 0.85f;
 
         public static Material Reeds()
         {
@@ -27,6 +29,11 @@ namespace ShallowWater.Unity.Looks
         public static Material Sedge()
         {
             return Made(MarginPalette.Sedge, SedgePlant, SedgeStillGreen);
+        }
+
+        public static Material Rush()
+        {
+            return Made(MarginPalette.Rush, RushPlant, RushStillGreen);
         }
 
         private static Material Made(Tones tones, float plant, float stillGreen)
