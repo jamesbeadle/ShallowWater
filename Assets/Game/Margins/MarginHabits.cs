@@ -23,5 +23,6 @@ namespace ShallowWater.Game.Margins
         };
 
         public static readonly IReadOnlyList<MarginHabit> All = new[] { Reed, Reedmace, Sedge };
+        public static readonly IReadOnlyList<MarginHabit> OfABrook = new[] { Sedge };
     }
 }

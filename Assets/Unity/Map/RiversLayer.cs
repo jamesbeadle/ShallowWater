@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using ShallowWater.Game.Ground;
+using ShallowWater.Game.Pound;
 using ShallowWater.Game.Rivers;
 using ShallowWater.Game.Walking;
 using ShallowWater.Unity.Looks;
@@ -28,14 +30,17 @@ namespace ShallowWater.Unity.Map
             return channels;
         }
 
-        public static void Lay()
+        public static LaidRivers Lay(Pound pound, IReadOnlyList<GroundLine> footpaths)
         {
-            if (!OptionalLayer.IsPresent(MapLayers.River)) return;
-            var system = RiverSystem.Of(OnTheMap());
+            var system = RiverSystem.Of(OnTheMap(), BrookCoverings.Over(pound));
+            var laid = new LaidRivers(system, Footbridges.Over(system, footpaths));
+            if (!OptionalLayer.IsPresent(MapLayers.River)) return laid;
             var surfaces = RiverShapes.Of(system);
+            foreach (var bridge in laid.Footbridges) FootbridgeShapes.AddTo(surfaces, bridge);
             var built = surfaces.BySurface.Select(surface => ShapeMeshes.Build($"{LayerName} {surface.Key}", surface.Value, RiverFinishes.For(surface.Key)));
             var channels = Gatherings.Of(LayerName, Solidity.Hardened(built));
             Gatherings.Within(channels.transform, OpeningOver(system));
+            return laid;
         }
 
         private static GameObject OpeningOver(RiverSystem system)

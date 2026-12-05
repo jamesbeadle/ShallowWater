@@ -20,6 +20,7 @@ namespace ShallowWater.Game.Fields
 
         public IReadOnlyList<Field> Fields => fields;
         public IReadOnlyList<Hedgerow> Hedgerows => hedgerows;
+        public IReadOnlyList<FootpathLine> Footpaths { get; private set; }
 
         public static FieldPlan Of(Farmland farmland)
         {
@@ -27,7 +28,8 @@ namespace ShallowWater.Game.Fields
             var farms = FarmBlocks.Across(farmland, plan.random);
             var farmIndexes = new HashSet<int>(farms.Select(farm => farm.Index));
             foreach (var farm in farms) plan.LayOut(farm, farmIndexes);
-            HedgeGaps.Open(plan.hedgerows, FootpathLines.Of(farms), plan.random);
+            plan.Footpaths = FootpathLines.Of(farms);
+            HedgeGaps.Open(plan.hedgerows, plan.Footpaths, plan.random);
             return plan;
         }
 

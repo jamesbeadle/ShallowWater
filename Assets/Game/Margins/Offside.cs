@@ -10,7 +10,7 @@ using CanalPound = ShallowWater.Game.Pound.Pound;
 
 namespace ShallowWater.Game.Margins
 {
-    public sealed class Offside
+    public sealed class Offside : IWaterside
     {
         private const double Side = -PoundLimits.TowpathSide;
         private const double HalfTurnRadians = Math.PI;
@@ -26,6 +26,8 @@ namespace ShallowWater.Game.Margins
             wildSpans = PoundStretches.Of(pound).Where(IsLeftToGrow).Select(stretch => stretch.Span).ToList();
         }
 
+        public IReadOnlyList<MarginHabit> Habits => MarginHabits.All;
+
         public IEnumerable<double> WildAlongs(double stepMetres, double clearOfCrossingsMetres)
         {
             var steps = wildSpans.SelectMany(span => Steps(span, stepMetres));
@@ -39,6 +41,16 @@ namespace ShallowWater.Game.Margins
             var upTheSlope = Shares.Between(fromTheWaterMetres, 0, CanalSection.SoftEdgeWidthMetres);
             var height = Heights.WaterMetres + (Heights.BankTopMetres - Heights.WaterMetres) * upTheSlope;
             return new WorldPoint(place.East, height, place.North);
+        }
+
+        public WorldPoint TreeFootAt(double along, double fromTheWaterMetres)
+        {
+            return PointAt(along, fromTheWaterMetres);
+        }
+
+        public MarginGrowth GrowthAt(double along)
+        {
+            return MarginGrowth.At(along);
         }
 
         public double BearingToTheWater(double along)
