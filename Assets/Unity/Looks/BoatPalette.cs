@@ -9,6 +9,10 @@ namespace ShallowWater.Unity.Looks
         public static readonly Color CoachLine = new Color(0.78f, 0.68f, 0.42f);
         public static readonly Color Lettering = new Color(0.76f, 0.68f, 0.5f);
         public static readonly Color LetterShade = new Color(0.35f, 0.1f, 0.07f);
+        public static readonly Color NumberOneRed = new Color(0.36f, 0.11f, 0.08f);
+        public static readonly Color NumberOneBlue = new Color(0.09f, 0.15f, 0.27f);
+        public static readonly Color NumberOneGreen = new Color(0.1f, 0.19f, 0.13f);
+        public static readonly Color NumberOneGrainedOak = new Color(0.42f, 0.29f, 0.14f);
         public static readonly Color Primer = new Color(0.36f, 0.2f, 0.14f);
         public static readonly Color Soot = new Color(0.05f, 0.045f, 0.04f);
         public static readonly Color Tar = new Color(0.045f, 0.045f, 0.045f);

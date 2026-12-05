@@ -9,7 +9,7 @@ namespace ShallowWater.Game.Pound
 {
     public static class Bollards
     {
-        private const double SpacingMetres = 9;
+        public const double SpacingMetres = 9;
         private const double BackFromTheEdgeMetres = 0.3;
         public const double RadiusMetres = 0.12;
         private const double HeightMetres = 0.6;
@@ -39,14 +39,14 @@ namespace ShallowWater.Game.Pound
             return PlacesAlong(mooring.Span).Select(along => CentreAt(pound, along));
         }
 
-        private static IEnumerable<double> PlacesAlong(Span span)
+        public static IEnumerable<double> PlacesAlong(Span span)
         {
             var count = (int)Math.Floor(span.Length / SpacingMetres) + SpacesBesideTheFirst;
             var first = span.Middle - Half * (count - SpacesBesideTheFirst) * SpacingMetres;
             return Enumerable.Range(FirstBollard, count).Select(index => first + index * SpacingMetres);
         }
 
-        private static GroundPoint CentreAt(Pound pound, double along)
+        public static GroundPoint CentreAt(Pound pound, double along)
         {
             var across = PoundLimits.TowpathSide * (pound.HalfWidth + BackFromTheEdgeMetres);
             return pound.GroundPointAt(new WaterPosition(along, across));
