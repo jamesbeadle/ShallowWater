@@ -32,6 +32,7 @@ Shader "Shallow Water/Water"
             #include "AutoLight.cginc"
             #include "Sky.cginc"
             #include "Wake.cginc"
+            #include "Mirror.cginc"
 
             #define WATER_REFLECTANCE 0.02
             #define GLINT_SHARPNESS 900.0
@@ -57,6 +58,7 @@ Shader "Shallow Water/Water"
                 float2 surfacePlace : TEXCOORD1;
                 SHADOW_COORDS(2)
                 UNITY_FOG_COORDS(3)
+                float4 mirrorPlace : TEXCOORD4;
             };
 
             v2f vert (appdata_full v)
@@ -65,15 +67,19 @@ Shader "Shallow Water/Water"
                 o.pos = UnityObjectToClipPos(v.vertex);
                 o.worldPos = mul(unity_ObjectToWorld, v.vertex).xyz;
                 o.surfacePlace = v.texcoord.xy;
+                o.mirrorPlace = ComputeNonStereoScreenPos(o.pos);
                 TRANSFER_SHADOW(o)
                 UNITY_TRANSFER_FOG(o, o.pos);
                 return o;
             }
 
-            float3 Reflection(float3 reflected, float nearTheBank)
+            float3 Reflection(float3 reflected, float nearTheBank, Mirrored mirrored)
             {
                 float3 upward = float3(reflected.x, abs(reflected.y), reflected.z);
-                return lerp(SkyColour(upward), _BankReflection.rgb, nearTheBank);
+                float3 sky = SkyColour(upward);
+                float3 painted = lerp(sky, _BankReflection.rgb, nearTheBank);
+                float3 seen = mirrored.colour + sky * (1.0 - mirrored.cover);
+                return lerp(painted, seen, mirrored.share);
             }
 
             float3 Leaves(float3 colour, float3 light, float2 ground, float nearTheBank)
@@ -103,8 +109,10 @@ Shader "Shallow Water/Water"
                 float facing = saturate(dot(normal, view));
                 float fresnel = WATER_REFLECTANCE + (1.0 - WATER_REFLECTANCE) * pow(1.0 - facing, 5.0);
                 float3 reflected = reflect(-view, normal);
-                float3 colour = lerp(body, Reflection(reflected, nearTheBank * 0.7), fresnel);
-                float glint = pow(saturate(dot(reflected, sun)), GLINT_SHARPNESS) * GLINT_STRENGTH;
+                Mirrored mirrored = MirroredAt(i.worldPos, i.mirrorPlace, reflected, eyeDistance);
+                float3 colour = lerp(body, Reflection(reflected, nearTheBank * 0.7, mirrored), fresnel);
+                float hiddenFromTheSun = mirrored.cover * mirrored.share;
+                float glint = pow(saturate(dot(reflected, sun)), GLINT_SHARPNESS) * GLINT_STRENGTH * (1.0 - hiddenFromTheSun);
                 colour += _LightColor0.rgb * glint * shadow;
                 colour = Leaves(colour, light, i.worldPos.xz, nearTheBank);
                 colour = lerp(colour, _Churned.rgb * light, wake.churn * 0.35);

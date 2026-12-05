@@ -17,6 +17,7 @@ namespace ShallowWater.Unity.Picture
             camera.nearClipPlane = NearestMetres;
             camera.farClipPlane = FarthestMetres;
             camera.gameObject.AddComponent<PictureGrade>();
+            camera.gameObject.AddComponent<WaterMirror>();
         }
     }
 }
