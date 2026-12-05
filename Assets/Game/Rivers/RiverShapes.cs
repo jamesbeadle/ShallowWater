@@ -34,6 +34,7 @@ namespace ShallowWater.Game.Rivers
                 surfaces.Add(Banks[band], SectionSweep.Band(reach.Stations, sections, lastBand - band));
             }
             surfaces.Add(water.WaterSurface, SectionSweep.Water(reach.Stations, sections, waterBand));
+            foreach (var mouth in reach.Mouths) Headwall.AddTo(surfaces, mouth);
         }
 
         private static List<BandEdge[]> SectionsOf(Reach reach)

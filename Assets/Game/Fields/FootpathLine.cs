@@ -18,6 +18,8 @@ namespace ShallowWater.Game.Fields
             this.to = to;
         }
 
+        public GroundLine Line => new GroundLine(new[] { from, to });
+
         public bool IsCrossing(Hedgerow hedgerow, out double alongMetres, out double sine)
         {
             var hedgeRun = hedgerow.To - hedgerow.From;

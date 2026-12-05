@@ -45,6 +45,16 @@ namespace ShallowWater.Game.Margins
             Sedge = Grown(Noise(along, SedgeTussockMetres, SedgeSalt), SedgeGrows) * (1 - Reeds * ReedsOverTheSedge);
         }
 
+        private MarginGrowth(MarginGrowth grown, double treeShare)
+        {
+            Reeds = grown.Reeds;
+            Reedmace = grown.Reedmace;
+            Sedge = grown.Sedge;
+            Rush = grown.Rush;
+            Trees = grown.Trees * treeShare;
+            Pollards = grown.Pollards * treeShare;
+        }
+
         public double Reeds { get; }
         public double Reedmace { get; }
         public double Sedge { get; }
@@ -60,6 +70,11 @@ namespace ShallowWater.Game.Margins
         public static MarginGrowth KeptLow(double sedge, double rush)
         {
             return new MarginGrowth(sedge, rush);
+        }
+
+        public MarginGrowth WithFewerTrees(double treeShare)
+        {
+            return new MarginGrowth(this, treeShare);
         }
 
         public double Of(MarginPlant plant)

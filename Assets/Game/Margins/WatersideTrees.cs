@@ -19,15 +19,20 @@ namespace ShallowWater.Game.Margins
 
         public static IReadOnlyList<Tree> Along(Bank offside, IReadOnlyList<Area> woods)
         {
+            return Along(offside, woods, MarginGrowth.At);
+        }
+
+        public static IReadOnlyList<Tree> Along(IWaterside offside, IReadOnlyList<Area> woods, Func<double, MarginGrowth> growthAt)
+        {
             var random = new Random(Seed);
             var trees = new List<Tree>();
             var nextAt = double.MinValue;
             foreach (var along in offside.WildAlongs(StepMetres, ClearOfCrossingsMetres).Where(along => along >= nextAt))
             {
-                var stand = StandAt(MarginGrowth.At(along), random);
+                var stand = StandAt(growthAt(along), random);
                 if (stand == null) continue;
                 nextAt = along + stand.SpacingMetres * (1 + random.NextDouble());
-                var foot = offside.PointAt(along, stand.FromTheWaterMetres * (1 + random.NextDouble() * stand.Stagger));
+                var foot = offside.TreeFootAt(along, stand.FromTheWaterMetres * (1 + random.NextDouble() * stand.Stagger));
                 var isInAWood = woods.Any(wood => wood.IsAround(foot.Place));
                 if (isInAWood) continue;
                 trees.Add(Planted(stand, foot.Place, offside.BearingToTheWater(along), random).StandingAt(foot.Height));

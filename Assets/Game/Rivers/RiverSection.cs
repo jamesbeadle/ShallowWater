@@ -27,12 +27,12 @@ namespace ShallowWater.Game.Rivers
 
         public static BandEdge[] Across(Watercourse water, Station station)
         {
-            var left = Side(water, station, LeftSide);
-            var right = Side(water, station, RightSide);
+            var left = BankOf(water, station, LeftSide);
+            var right = BankOf(water, station, RightSide);
             return new[] { left[3], left[2], left[1], left[0], right[0], right[1], right[2], right[3] };
         }
 
-        private static BandEdge[] Side(Watercourse water, Station station, double side)
+        public static BandEdge[] BankOf(Watercourse water, Station station, double side)
         {
             if (station.IsOpenOn(side)) return OpenTo(water, station, side);
             var width = water.WidthMetres;

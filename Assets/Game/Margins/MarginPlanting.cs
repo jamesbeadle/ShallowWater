@@ -22,7 +22,12 @@ namespace ShallowWater.Game.Margins
             return Grown(towpathSide, MarginHabits.UnderTheTowingLine, TowpathFringe.At, new Random(TowpathSeed));
         }
 
-        private static IReadOnlyList<MarginTuft> Grown(Bank bank, IReadOnlyList<MarginHabit> habits, Func<double, MarginGrowth> growthAt, Random random)
+        public static IReadOnlyList<MarginTuft> Along(IWaterside waterside, IReadOnlyList<MarginHabit> habits, Func<double, MarginGrowth> growthAt)
+        {
+            return Grown(waterside, habits, growthAt, new Random(Seed));
+        }
+
+        private static IReadOnlyList<MarginTuft> Grown(IWaterside bank, IReadOnlyList<MarginHabit> habits, Func<double, MarginGrowth> growthAt, Random random)
         {
             var tufts = new List<MarginTuft>();
             foreach (var along in bank.WildAlongs(StepMetres, ClearOfCrossingsMetres))
@@ -33,14 +38,14 @@ namespace ShallowWater.Game.Margins
             return tufts;
         }
 
-        private static IEnumerable<MarginTuft> Tufts(Bank bank, double along, MarginHabit habit, double share, Random random)
+        private static IEnumerable<MarginTuft> Tufts(IWaterside bank, double along, MarginHabit habit, double share, Random random)
         {
             var expected = habit.TuftsPerMetre * share * StepMetres;
             var count = (int)Math.Floor(expected + random.NextDouble());
             for (var tuft = 0; tuft < count; tuft++) yield return Tuft(bank, along + random.NextDouble() * StepMetres, habit, share, random);
         }
 
-        private static MarginTuft Tuft(Bank bank, double along, MarginHabit habit, double share, Random random)
+        private static MarginTuft Tuft(IWaterside bank, double along, MarginHabit habit, double share, Random random)
         {
             var fromTheWater = habit.FromTheWaterMetres + random.NextDouble() * habit.BandMetres * share;
             var vigour = share * (GrownTallShare + (1 - GrownTallShare) * random.NextDouble());

@@ -118,6 +118,7 @@ namespace ShallowWater.Game.Shapes
         ArchRing,
         ArchSoffit,
         CorrugatedIron,
-        BarnShadow
+        BarnShadow,
+        CulvertShadow
     }
 }

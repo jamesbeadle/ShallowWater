@@ -17,6 +17,8 @@ namespace ShallowWater.Unity.Player
             PoundWater.AddTo(water, pound);
             foreach (var canal in MapLines.ReadIfPresent(MapLayers.Canal)) water.Add(canal, PoundLimits.ChannelHalfWidthMetres);
             foreach (var river in RiversLayer.OnTheMap().Where(course => !course.IsABrook)) water.Add(river.Line, river.ReachMetres);
+            var rivers = scenery.Rivers;
+            rivers.BarTheBrooks(water);
             var obstacles = new Obstacles();
             obstacles.AddFootprints(Buildings.Footings(MapAreas.ReadIfPresent(MapLayers.Buildings)));
             obstacles.AddFootprints(Inns.Footings(InnSites.ReadIfPresent()));

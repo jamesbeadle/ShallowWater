@@ -10,7 +10,7 @@ using CanalPound = ShallowWater.Game.Pound.Pound;
 
 namespace ShallowWater.Game.Margins
 {
-    public sealed class Bank
+    public sealed class Bank : IWaterside
     {
         private const double HalfTurnRadians = Math.PI;
 
@@ -50,6 +50,11 @@ namespace ShallowWater.Game.Margins
             var upTheSlope = Shares.Between(fromTheWaterMetres, 0, CanalSection.SoftEdgeWidthMetres);
             var height = Heights.WaterMetres + (Heights.BankTopMetres - Heights.WaterMetres) * upTheSlope;
             return new WorldPoint(place.East, height, place.North);
+        }
+
+        public WorldPoint TreeFootAt(double along, double fromTheWaterMetres)
+        {
+            return PointAt(along, fromTheWaterMetres);
         }
 
         public double BearingToTheWater(double along)
