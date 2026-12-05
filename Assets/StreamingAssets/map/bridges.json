@@ -19,7 +19,7 @@
 {"name":"Dunstall Farm Bridge","number":0,"road":-1,"east":865.1,"north":-1412.4,"isLimewashed":false},
 {"name":"Sutton Road Bridge","number":0,"road":2,"east":1517.3,"north":-1915.2,"isLimewashed":false},
 {"name":"Bonehill Road Bridge","number":0,"road":-1,"east":1832.6,"north":-2419.1,"isLimewashed":false},
-{"name":"Tamworth Road Bridge","number":76,"road":4,"east":2615.4,"north":-3060.8,"isLimewashed":false},
-{"name":"Kettlebrook Barn Bridge","number":75,"road":-1,"east":3323.1,"north":-2371.8,"isLimewashed":false},
+{"name":"Tamworth Road Bridge","number":76,"road":4,"east":2615.6,"north":-3060.8,"isLimewashed":false},
+{"name":"Kettlebrook Barn Bridge","number":75,"road":-1,"east":3323.3,"north":-2371.7,"isLimewashed":false},
 {"name":"Kettlebrook Bridge","number":74,"road":3,"east":3523.0,"north":-2261.8,"isLimewashed":false}
 ]}
