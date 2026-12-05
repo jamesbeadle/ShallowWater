@@ -1,18 +1,15 @@
 using System.Collections.Generic;
 using System.Linq;
+using ShallowWater.Game.Barns;
 using ShallowWater.Game.Ground;
-using ShallowWater.Game.People;
 using ShallowWater.Game.Shapes;
+using ShallowWater.Game.Steadings;
 
 namespace ShallowWater.Game.Farmyard
 {
     public sealed class FarmyardShapes
     {
-        private const int HeapSides = 12;
-        private const double HeapDepthShare = 0.8;
         private const double OnTheFloor = 0;
-        private static readonly Offset MuckHeapShape = new Offset(
-            FarmyardPlan.MuckHeapRadiusMetres, FarmyardPlan.MuckHeapHeightMetres, FarmyardPlan.MuckHeapRadiusMetres * HeapDepthShare);
 
         private readonly PostAndRail fence;
 
@@ -20,11 +17,13 @@ namespace ShallowWater.Game.Farmyard
         {
             Yard = yard;
             fence = new PostAndRail(yard);
+            Steading = HomeFarm.Behind(yard);
         }
 
         public Farmyard Yard { get; }
+        public Steading Steading { get; }
         public SurfaceShapes Shapes { get; } = new SurfaceShapes();
-        public IEnumerable<GroundRing> Footings => fence.Footings.Concat(FarmyardPlan.Mounds(Yard));
+        public IEnumerable<GroundRing> Footings => fence.Footings.Concat(FarmyardPlan.Mounds(Yard)).Concat(SteadingFootings.Of(Steading));
 
         public IEnumerable<WorldPoint> Perches
         {
@@ -42,19 +41,14 @@ namespace ShallowWater.Game.Farmyard
             farmyard.Floor();
             farmyard.fence.Fence(farmyard.Shapes);
             foreach (var foot in FarmyardPlan.RickFeet(yard)) Hayrick.Stand(farmyard.Shapes, yard.Raised(foot, OnTheFloor));
-            farmyard.MuckHeap();
+            Midden.Heap(farmyard.Shapes, yard.Raised(FarmyardPlan.MuckHeapFoot(yard), OnTheFloor));
+            SteadingShapes.Raise(farmyard.Shapes, farmyard.Steading);
             return farmyard;
         }
 
         private void Floor()
         {
             Shapes.Add(Surface.Lane, Extrusion.Roof(Yard.Outline, Yard.FloorMetres));
-        }
-
-        private void MuckHeap()
-        {
-            var foot = Yard.Raised(FarmyardPlan.MuckHeapFoot(Yard), OnTheFloor);
-            Shapes.Add(Surface.Bank, Ball.Shaped(foot, MuckHeapShape, HeapSides));
         }
     }
 }

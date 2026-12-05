@@ -116,6 +116,8 @@ namespace ShallowWater.Game.Shapes
         WillowLeaves,
         Rush,
         ArchRing,
-        ArchSoffit
+        ArchSoffit,
+        CorrugatedIron,
+        BarnShadow
     }
 }
