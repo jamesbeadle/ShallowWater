@@ -119,6 +119,11 @@ namespace ShallowWater.Game.Shapes
         ArchSoffit,
         CorrugatedIron,
         BarnShadow,
-        CulvertShadow
+        CulvertShadow,
+        Lips,
+        EyeWhites,
+        GreyHair,
+        BootSoles,
+        Laces
     }
 }

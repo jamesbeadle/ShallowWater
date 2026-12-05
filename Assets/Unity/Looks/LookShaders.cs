@@ -5,6 +5,7 @@ namespace ShallowWater.Unity.Looks
     public static class LookShaders
     {
         public const string Weathered = "Shallow Water/Weathered";
+        public const string Cloth = "Shallow Water/Cloth";
         public const string Stone = "Shallow Water/Stone";
         public const string Brick = "Shallow Water/Brick";
         public const string Arch = "Shallow Water/Arch";

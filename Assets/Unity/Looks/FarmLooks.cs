@@ -13,8 +13,8 @@ namespace ShallowWater.Unity.Looks
 
         private static readonly Dictionary<Surface, Func<Material>> BySurface = new Dictionary<Surface, Func<Material>>
         {
-            { Surface.Tweed, () => WeatheredLook.Aboard(FarmPalette.Tweed, Weathering.Cloth, WornIn) },
-            { Surface.Corduroy, () => WeatheredLook.Aboard(FarmPalette.Corduroy, Weathering.Cloth, Sooted) },
+            { Surface.Tweed, () => ClothLook.Worn(FarmPalette.Tweed, Weave.Herringbone, WornIn) },
+            { Surface.Corduroy, () => ClothLook.Worn(FarmPalette.Corduroy, Weave.Corduroy, Sooted) },
             { Surface.Straw, () => WeatheredLook.Of(FarmPalette.Straw, Weathering.Tarpaulin) },
             { Surface.Thatch, () => WeatheredLook.Of(FarmPalette.Thatch, Weathering.LeafLitter) },
             { Surface.Feathers, () => WeatheredLook.Aboard(FarmPalette.Feathers, Weathering.Gloss, Clean) },

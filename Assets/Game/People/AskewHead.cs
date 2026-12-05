@@ -8,9 +8,10 @@ namespace ShallowWater.Game.People
         {
             var head = new SurfaceShapes();
             head.Add(Surface.Skin, AskewSkull.Skin());
-            head.Add(Surface.Stubble, AskewSkull.Stubble());
-            head.Add(Surface.Hair, AskewSkull.Hair());
+            AskewHair.Shadow(head);
+            AskewHair.Grow(head);
             AskewFace.Feature(head);
+            AskewEars.Hang(head);
             AskewCap.Wear(head);
             return head;
         }
