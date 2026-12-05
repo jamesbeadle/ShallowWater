@@ -17,6 +17,7 @@ from .mouths import Joiner, mouthsOn
 from .set_backs import SET_BACK_METRES_BY_LAYER, Obstacle, obstacle
 from .standing_rows import BLOCKS, metresOf, standingRows
 from .street_frontage import Street
+from .watercourses import settledCurves
 
 TRACED_FOLDER = Path("docs") / "map" / "traced"
 LINES = "lines"
@@ -24,6 +25,7 @@ AREAS = "areas"
 VILLAGES = "villages"
 ROADS = "roads"
 SPACING_METRES = 10
+WIDTH = "width"
 POINTS_PER_OBSTACLE = 12
 SHARED_POINT = 1
 
@@ -66,9 +68,21 @@ def innRecord(inn: Inn) -> dict:
     return record
 
 
+def tracedLine(feature: dict, curve: list[tuple[float, float]]) -> dict:
+    record = lineRecord(feature["kind"], flatDecimetres(curve))
+    if WIDTH in feature:
+        record[WIDTH] = feature[WIDTH]
+    return record
+
+
+def tracedLines(features: list[dict]) -> list[dict]:
+    curves = settledCurves(features, SPACING_METRES)
+    return [tracedLine(feature, curve) for feature, curve in zip(features, curves)]
+
+
 def tracedLayer(tracing: dict, tracings: dict[str, dict], inns: list[Inn], obstacles: list[Obstacle]) -> tuple[str, list[dict]]:
     if LINES in tracing:
-        return LINES, [lineRecord(feature["kind"], flatDecimetres(curveOf(feature))) for feature in tracing[LINES]]
+        return LINES, tracedLines(tracing[LINES])
     if INNS in tracing:
         return AREAS, [innRecord(inn) for inn in inns]
     if BLOCKS in tracing:

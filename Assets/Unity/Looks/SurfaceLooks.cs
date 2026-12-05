@@ -13,7 +13,9 @@ namespace ShallowWater.Unity.Looks
         private static readonly Dictionary<Surface, Func<Material>> BySurface = new Dictionary<Surface, Func<Material>>
         {
             { Surface.Water, WaterLook.Canal },
-            { Surface.River, WaterLook.River },
+            { Surface.River, RiverLook.Tame },
+            { Surface.Brook, RiverLook.Brook },
+            { Surface.RiverShoal, () => WeatheredLook.Of(RiverPalette.Shoal, Weathering.Gravel) },
             { Surface.Grass, () => WeatheredLook.Of(CountryPalette.Grass, Weathering.Turf) },
             { Surface.Bank, () => WeatheredLook.Of(CountryPalette.Bank, Weathering.Mud) },
             { Surface.Towpath, () => WeatheredLook.Of(CountryPalette.Towpath, Weathering.Dirt) },
