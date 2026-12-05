@@ -1,4 +1,5 @@
 using ShallowWater.Unity.Looks;
+using ShallowWater.Unity.Picture;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -12,6 +13,7 @@ namespace ShallowWater.Unity.World
         public static void Falling(Camera eye)
         {
             var drizzle = new GameObject(DrizzleName);
+            drizzle.layer = PictureLayers.Weather;
             drizzle.transform.SetParent(eye.transform, false);
             var filter = drizzle.AddComponent<MeshFilter>();
             filter.sharedMesh = QuadCloud.Made(DrizzleLook.Streaks, Reach);
