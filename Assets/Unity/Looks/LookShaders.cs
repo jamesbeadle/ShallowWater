@@ -13,6 +13,7 @@ namespace ShallowWater.Unity.Looks
         public const string Hedge = "Shallow Water/Hedge";
         public const string Foliage = "Shallow Water/Foliage";
         public const string Bark = "Shallow Water/Bark";
+        public const string Reeds = "Shallow Water/Reeds";
         public const string Paintwork = "Shallow Water/Paintwork";
         public const string HullPlates = "Shallow Water/Hull Plates";
         public const string Rope = "Shallow Water/Rope";
@@ -22,6 +23,8 @@ namespace ShallowWater.Unity.Looks
         public const string Fields = "Shallow Water/Fields";
         public const string Crops = "Shallow Water/Crops";
         public const string Water = "Shallow Water/Water";
+        public const string River = "Shallow Water/River";
+        public const string GroundOpening = "Shallow Water/Ground Opening";
         public const string Sky = "Shallow Water/Sky";
         public const string Grade = "Hidden/Shallow Water/Grade";
         public const string Radar = "Hidden/Shallow Water/Radar";

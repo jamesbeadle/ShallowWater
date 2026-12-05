@@ -46,6 +46,16 @@ namespace ShallowWater.Unity.Looks
             return Made(WoodsPalette.HazelBark, BarkPatterns.HazelSmooth);
         }
 
+        public static Material Alder()
+        {
+            return Made(WoodsPalette.AlderBark, BarkPatterns.AlderFissures);
+        }
+
+        public static Material Willow()
+        {
+            return Made(WoodsPalette.WillowBark, BarkPatterns.WillowRidges);
+        }
+
         private static Material Made(Tones tones, BarkPattern pattern)
         {
             var material = LookShaders.Made(LookShaders.Bark);
