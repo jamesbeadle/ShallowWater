@@ -96,6 +96,12 @@ namespace ShallowWater.Game.Shapes
         Fur,
         GunStock,
         GunMetal,
-        SignBoard
+        SignBoard,
+        SignBlack,
+        SignCream,
+        SignGold,
+        SignRed,
+        SignGreen,
+        SignBlue
     }
 }
