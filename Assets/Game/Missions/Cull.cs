@@ -4,9 +4,10 @@ namespace ShallowWater.Game.Missions
 {
     public sealed class Cull
     {
-        public Cull(int quarryCount)
+        public Cull(int quarryCount, int alreadyKilled)
         {
             QuarryCount = quarryCount;
+            Killed = alreadyKilled;
         }
 
         public int QuarryCount { get; }

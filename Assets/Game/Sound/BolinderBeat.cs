@@ -17,11 +17,23 @@ namespace ShallowWater.Game.Sound
         private const double PuffDecayPerSecond = 11;
         private const double PuffShare = 0.45;
         private const double PuffSmoothing = 0.06;
+        private const double CoughPuffDecayPerSecond = 5;
+        private const double CoughPuffShare = 3;
         private const double Loudest = 0.7;
         private const double FullTurnRadians = 2 * Math.PI;
         private const int Seed = 1912;
 
         public static float[] Samples(int samplesPerSecond)
+        {
+            return Stroke(samplesPerSecond, PuffShare, PuffDecayPerSecond);
+        }
+
+        public static float[] Cough(int samplesPerSecond)
+        {
+            return Stroke(samplesPerSecond, CoughPuffShare, CoughPuffDecayPerSecond);
+        }
+
+        private static float[] Stroke(int samplesPerSecond, double puffShare, double puffDecayPerSecond)
         {
             var count = (int)(LengthSeconds * samplesPerSecond);
             var random = new Random(Seed);
@@ -32,7 +44,7 @@ namespace ShallowWater.Game.Sound
                 var time = (double)index / samplesPerSecond;
                 puff += (random.NextDouble() * 2 - 1 - puff) * PuffSmoothing;
                 var attack = Math.Min(1, time / AttackSeconds);
-                samples[index] = (float)(attack * (Engine(time) + puff * PuffShare * Math.Exp(-time * PuffDecayPerSecond)));
+                samples[index] = (float)(attack * (Engine(time) + puff * puffShare * Math.Exp(-time * puffDecayPerSecond)));
             }
             return Loudness.Set(samples, Loudest);
         }
