@@ -20,7 +20,7 @@ namespace ShallowWater.Unity.Helm
         public ThrottleNotch Notch => throttle.Notch;
         public float RudderShare => Motion == null ? 0 : (float)Motion.Rudder;
         public float ThrustShare => Motion == null ? 0 : (float)Motion.ThrustShare;
-        public float EngineTurns => Motion == null ? 0 : (float)Motion.EngineTurns;
+        public EngineState EngineState => Motion == null ? default : Motion.EngineState;
         public float SpeedShare => Motion == null ? 0 : (float)(Motion.SpeedMetresPerSecond / BoatHandling.TopSpeedMetresPerSecond);
         public float SwingRadiansPerSecond => Motion == null ? 0 : (float)Motion.SwingRadiansPerSecond;
 
