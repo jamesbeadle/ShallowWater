@@ -15,3 +15,5 @@
 set -euo pipefail
 
 python3 -m unittest discover -s tools/refactor/audit/tests -t .
+
+(cd tests && python3 ../tools/dotnet_sdk dotnet test ShallowWater.Tests)
