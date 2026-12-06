@@ -474,9 +474,9 @@ The titles, years and ground are the story bible's. The hours are this kit's pro
 | `promo/` | The nine promotional images | JPEG |
 | `fonts/` | Cabin Italic, the one face the game does not already hold | WOFF2, with its licence |
 
-**Whose it is.** Every image in this kit was drawn in code from the game's own tokens and the title picture's own formula. No image generator and no stock picture was used. The five typefaces are under the SIL Open Font Licence, which allows them in a logo and in a product that is sold.
+**Whose it is.** Every image in this kit was drawn in code that Claude wrote, from the game's own tokens and the title picture's own formula. No image-generating model and no stock picture was used. The five typefaces are under the SIL Open Font Licence, which allows them in a logo and in a product that is sold.
 
-**How it was made.** A Python port of the title's painted backdrop drew the picture at each shape, and the lockups were set from the fonts' own outlines. That generator is not in this repository, because it is not written to the standard the repository's audit holds code to. It is kept in the project's library, under `brand/source/`.
+**How it was made.** Claude wrote a Python port of the title's painted backdrop, which drew the picture at each shape, and set the lockups from the fonts' own outlines. That generator is not in this repository, because it is not written to the standard the repository's audit holds code to. It is kept in the project's library, under `brand/source/`.
 
 **Still to decide.** Four things in this kit go further than what the game already had. Each can be taken or left without touching the rest.
 
