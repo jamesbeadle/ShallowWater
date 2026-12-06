@@ -6,13 +6,17 @@ Sources: the tokens in `Assets/Unity/Resources/Hud/Brand.uss`, the HUD and title
 
 Everything below is a token in `Brand.uss`, declared once on `.hud-screen`. Every other stylesheet reads the tokens and none states a colour, a typeface or a duration of its own. The painted backdrop reads the seven dusk tones from the same sheet (`DuskLook` hands them to the shader), so a change to `--sunset` moves the wordmark and the painted sun together.
 
+## Beyond the interface
+
+This sheet is the interface. The rest of the brand is the brand kit in `docs/brand/README.md`: the logo and its lockups, the emblem, the rules for a picture, the voice, and the finished key art, store assets and promotional images. The kit names every colour by its token here and states none of its own. The one exception is the working palettes it proposes for later chapters, which become tokens when a chapter is built.
+
 ## Palette
 
 | Token | Brand name | Role — use for | Never for |
 | --- | --- | --- | --- |
 | `--night` | Night | The darkest tone of a painted picture, and the curtain a whole screen fades through | Words; the surface of a card (that is oilskin) |
 | `--umber` | Umber | Painted pictures only: near silhouettes, brick in shadow | The interface |
-| `--oxblood` | Oxblood | Painted pictures only: the high sky, the far wood, the shade under cloud | The interface |
+| `--oxblood` | Oxblood | Painted pictures: the high sky, the far wood, the shade under cloud. Proposed by the brand kit for print outside the game: the second ink on paper, for the name and one display line | The interface; words on a dark ground |
 | `--brick` | Brick | Painted pictures only: the low sky, lit masonry, haze | The interface: it sits too near signal red to mean anything there |
 | `--ember` | Ember | The one mark that says where you are on a title page, the dash beside the entry in focus; the sun's glow in a painted picture | Words; a second mark in the same view |
 | `--sunset` | Sunset | The wordmark, a title page's heading, and the entry in focus on a title menu | The HUD in play, whose accent is brass; running text |
@@ -101,7 +105,7 @@ The screen is 1080 units tall at every size and shape (`HudLayout`, matched to t
 
 ## Unmapped
 
-- **Tokens with no role in the interface.** `--umber`, `--oxblood` and `--brick` are read only by the painted backdrop.
+- **Tokens with no role in the interface.** `--umber`, `--oxblood` and `--brick` are read only by the painted backdrop. The brand kit's print colourway of the logo also uses `--oxblood`, on paper, outside the game.
 - **Raw values that are not tokens.** Every type size (from 11 to 204), tracking, radius and padding is written in its component's sheet: there is no size or spacing scale yet. The title's arrival is staggered by two delays written in its sheets, 0.35 s for the menu and 0.6 s for the footer.
 - **Colours outside this sheet.** The world is lit from its own palettes (`SkyPalette` and its neighbours in `Assets/Unity/Looks`, described in `docs/graphics.md`). They light a scene and are tuned by eye; the twilight sky there was matched to the poster, not to these tokens.
 - **Keys only.** The hints show keyboard keys and the mouse, in play and on the title. There are no gamepad glyphs yet.
